@@ -1,3 +1,5 @@
+use crate::app_error::AppError;
+use crate::process_output::forward_process_output;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
@@ -12,8 +14,6 @@ use std::{
     thread,
     time::Duration,
 };
-use crate::app_error::AppError;
-use crate::process_output::forward_process_output;
 
 static WATCH_PROCESSES: OnceLock<Mutex<BTreeMap<String, Child>>> = OnceLock::new();
 static LOG_PROCESSES: OnceLock<Mutex<BTreeMap<String, Child>>> = OnceLock::new();
@@ -116,14 +116,28 @@ fn start_watch_process(
     let stderr = child.stderr.take();
     let project_directory = project.directory.clone();
 
-	// Lecture de stdout et stderr
-	// Et "forward" de ces logs vers le front
+    // Lecture de stdout et stderr
+    // Et "forward" de ces logs vers le front
     if let Some(stdout) = stdout {
-        forward_process_output(stdout, app.clone(), project_directory.clone(), "watch", None, "stdout");
+        forward_process_output(
+            stdout,
+            app.clone(),
+            project_directory.clone(),
+            "watch",
+            None,
+            "stdout",
+        );
     }
-    
-	if let Some(stderr) = stderr {
-        forward_process_output(stderr, app.clone(), project_directory.clone(), "watch", None, "stderr");
+
+    if let Some(stderr) = stderr {
+        forward_process_output(
+            stderr,
+            app.clone(),
+            project_directory.clone(),
+            "watch",
+            None,
+            "stderr",
+        );
     }
 
     watch_processes()
@@ -297,10 +311,7 @@ fn compose_base_args(project: &ComposeProject) -> Vec<String> {
         args.push(env_file.to_string_lossy().to_string());
     }
 
-    args.extend([
-        "--project-directory".to_string(),
-        project.directory.clone(),
-    ]);
+    args.extend(["--project-directory".to_string(), project.directory.clone()]);
 
     for file in &project.compose_files {
         args.push("--file".to_string());
@@ -340,6 +351,18 @@ fn run_docker(args: &[String]) -> Result<Output, crate::app_error::AppError> {
     Ok(output)
 }
 
+fn purge_compose_images(
+    project: &ComposeProject,
+    app: tauri::AppHandle,
+) -> Result<String, crate::app_error::AppError> {
+    if project.status == "running" {
+        return Err("Arrêtez l’environnement avant de purger ses images.".into());
+    }
+
+    let mut args = compose_base_args(project);
+    args.extend(["down".to_string(), "--rmi".to_string(), "all".to_string()]);
+    run_docker_streaming(&args, app, project.directory.clone(), "purge")
+}
 
 #[cfg(unix)]
 fn terminate_process_tree(child: &mut Child) -> Result<(), String> {
@@ -355,7 +378,9 @@ fn terminate_process_tree(child: &mut Child) -> Result<(), String> {
     if status.success() {
         Ok(())
     } else {
-        child.kill().map_err(|error| format!("Impossible d'interrompre Docker : {error}"))
+        child
+            .kill()
+            .map_err(|error| format!("Impossible d'interrompre Docker : {error}"))
     }
 }
 
@@ -370,7 +395,9 @@ fn terminate_process_tree(child: &mut Child) -> Result<(), String> {
     if status.success() {
         Ok(())
     } else {
-        child.kill().map_err(|error| format!("Impossible d'interrompre Docker : {error}"))
+        child
+            .kill()
+            .map_err(|error| format!("Impossible d'interrompre Docker : {error}"))
     }
 }
 
@@ -412,10 +439,24 @@ fn run_docker_streaming(
         })?;
 
     let stdout = child.stdout.take().map(|reader| {
-        forward_process_output(reader, app.clone(), project_directory.clone(), "action", Some(operation.to_string()), "stdout")
+        forward_process_output(
+            reader,
+            app.clone(),
+            project_directory.clone(),
+            "action",
+            Some(operation.to_string()),
+            "stdout",
+        )
     });
     let stderr = child.stderr.take().map(|reader| {
-        forward_process_output(reader, app, project_directory.clone(), "action", Some(operation.to_string()), "stderr")
+        forward_process_output(
+            reader,
+            app,
+            project_directory.clone(),
+            "action",
+            Some(operation.to_string()),
+            "stderr",
+        )
     });
 
     let child = Arc::new(Mutex::new(child));
@@ -472,11 +513,15 @@ fn run_docker_streaming(
     if cancelled.load(Ordering::Acquire) {
         return Err("Opération annulée.".into());
     }
-    let status = status.ok_or_else(|| AppError::from("Le processus Docker s'est arrêté sans résultat."))?;
+    let status =
+        status.ok_or_else(|| AppError::from("Le processus Docker s'est arrêté sans résultat."))?;
     if !status.success() {
         let details = output_lines.join("\n");
         return Err(AppError::from(if details.trim().is_empty() {
-            format!("Docker a quitté avec le code {}.", status.code().unwrap_or(-1))
+            format!(
+                "Docker a quitté avec le code {}.",
+                status.code().unwrap_or(-1)
+            )
         } else {
             details
         }));
@@ -499,7 +544,9 @@ fn output_text(output: Output) -> String {
     }
 }
 
-pub(crate) fn compose_services(project: &ComposeProject) -> Result<Vec<String>, crate::app_error::AppError> {
+pub(crate) fn compose_services(
+    project: &ComposeProject,
+) -> Result<Vec<String>, crate::app_error::AppError> {
     let mut args = compose_base_args(project);
     args.extend(["config".to_string(), "--services".to_string()]);
     let output = run_docker(&args)?;
@@ -515,9 +562,15 @@ pub(crate) fn compose_services(project: &ComposeProject) -> Result<Vec<String>, 
     Ok(services)
 }
 
-pub(crate) fn compose_watch_services(project: &ComposeProject) -> Result<Vec<String>, crate::app_error::AppError> {
+pub(crate) fn compose_watch_services(
+    project: &ComposeProject,
+) -> Result<Vec<String>, crate::app_error::AppError> {
     let mut args = compose_base_args(project);
-    args.extend(["config".to_string(), "--format".to_string(), "json".to_string()]);
+    args.extend([
+        "config".to_string(),
+        "--format".to_string(),
+        "json".to_string(),
+    ]);
     let output = run_docker(&args)?;
     let config: Value = serde_json::from_slice(&output.stdout)
         .map_err(|error| format!("Configuration Compose JSON invalide : {error}"))?;
@@ -525,16 +578,21 @@ pub(crate) fn compose_watch_services(project: &ComposeProject) -> Result<Vec<Str
 }
 
 fn watched_service_names(config: &Value) -> Vec<String> {
-    let mut watched = config.get("services")
+    let mut watched = config
+        .get("services")
         .and_then(Value::as_object)
         .map(|services| {
-            services.iter().filter_map(|(name, service)| {
-                let has_watch = service.get("develop")
-                    .and_then(|develop| develop.get("watch"))
-                    .and_then(Value::as_array)
-                    .is_some_and(|rules| !rules.is_empty());
-                has_watch.then(|| name.clone())
-            }).collect::<Vec<_>>()
+            services
+                .iter()
+                .filter_map(|(name, service)| {
+                    let has_watch = service
+                        .get("develop")
+                        .and_then(|develop| develop.get("watch"))
+                        .and_then(Value::as_array)
+                        .is_some_and(|rules| !rules.is_empty());
+                    has_watch.then(|| name.clone())
+                })
+                .collect::<Vec<_>>()
         })
         .unwrap_or_default();
     watched.sort();
@@ -550,17 +608,29 @@ fn project_status_from_output(text: &str) -> String {
     if let Ok(value) = serde_json::from_str::<Value>(text) {
         if let Some(rows) = value.as_array() {
             for row in rows {
-                if let Some(state) = row.get("State").or_else(|| row.get("Status")).and_then(Value::as_str) {
+                if let Some(state) = row
+                    .get("State")
+                    .or_else(|| row.get("Status"))
+                    .and_then(Value::as_str)
+                {
                     states.push(state.to_ascii_lowercase());
                 }
             }
-        } else if let Some(state) = value.get("State").or_else(|| value.get("Status")).and_then(Value::as_str) {
+        } else if let Some(state) = value
+            .get("State")
+            .or_else(|| value.get("Status"))
+            .and_then(Value::as_str)
+        {
             states.push(state.to_ascii_lowercase());
         }
     } else {
         for line in text.lines() {
             if let Ok(row) = serde_json::from_str::<Value>(line) {
-                if let Some(state) = row.get("State").or_else(|| row.get("Status")).and_then(Value::as_str) {
+                if let Some(state) = row
+                    .get("State")
+                    .or_else(|| row.get("Status"))
+                    .and_then(Value::as_str)
+                {
                     states.push(state.to_ascii_lowercase());
                 }
             }
@@ -569,7 +639,10 @@ fn project_status_from_output(text: &str) -> String {
 
     if states.is_empty() {
         "unknown".to_string()
-    } else if states.iter().any(|state| state == "running" || state.starts_with("up ")) {
+    } else if states
+        .iter()
+        .any(|state| state == "running" || state.starts_with("up "))
+    {
         "running".to_string()
     } else {
         "stopped".to_string()
@@ -593,7 +666,9 @@ fn project_status(project: &ComposeProject) -> String {
     project_status_from_output(&String::from_utf8_lossy(&output.stdout))
 }
 
-pub fn scan_directory(root_directory: &str) -> Result<Vec<ComposeProject>, crate::app_error::AppError> {
+pub fn scan_directory(
+    root_directory: &str,
+) -> Result<Vec<ComposeProject>, crate::app_error::AppError> {
     let root = PathBuf::from(root_directory)
         .canonicalize()
         .map_err(|error| format!("Dossier inaccessible : {error}"))?;
@@ -641,8 +716,14 @@ pub fn scan_directory(root_directory: &str) -> Result<Vec<ComposeProject>, crate
             name,
             directory: directory.to_string_lossy().to_string(),
             relative_directory,
-            compose_files: files.iter().map(|file| file.to_string_lossy().to_string()).collect(),
-            available_compose_files: files.iter().map(|file| file.to_string_lossy().to_string()).collect(),
+            compose_files: files
+                .iter()
+                .map(|file| file.to_string_lossy().to_string())
+                .collect(),
+            available_compose_files: files
+                .iter()
+                .map(|file| file.to_string_lossy().to_string())
+                .collect(),
             services: Vec::new(),
             status: "unknown".to_string(),
             root_directory: root.to_string_lossy().to_string(),
@@ -687,7 +768,9 @@ fn resolve_project(
 
 #[tauri::command]
 #[specta::specta]
-pub async fn pick_compose_directory(app: tauri::AppHandle) -> Result<Option<String>, crate::app_error::AppError> {
+pub async fn pick_compose_directory(
+    app: tauri::AppHandle,
+) -> Result<Option<String>, crate::app_error::AppError> {
     tauri::async_runtime::spawn_blocking(move || {
         use tauri_plugin_dialog::DialogExt;
 
@@ -702,13 +785,17 @@ pub async fn pick_compose_directory(app: tauri::AppHandle) -> Result<Option<Stri
             .transpose()
     })
     .await
-    .map_err(|error| crate::app_error::AppError::from(format!("Le sélecteur de dossier a échoué : {error}")))?
+    .map_err(|error| {
+        crate::app_error::AppError::from(format!("Le sélecteur de dossier a échoué : {error}"))
+    })?
     .map_err(crate::app_error::AppError::from)
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn scan_compose_directory(root_directory: String) -> Result<Vec<ComposeProject>, crate::app_error::AppError> {
+pub async fn scan_compose_directory(
+    root_directory: String,
+) -> Result<Vec<ComposeProject>, crate::app_error::AppError> {
     tauri::async_runtime::spawn_blocking(move || scan_directory(&root_directory))
         .await
         .map_err(|error| format!("L'analyse du dossier a échoué : {error}"))?
@@ -751,6 +838,7 @@ pub async fn run_compose_action(
                 args.extend(selected_services);
                 run_docker_streaming(&args, app.clone(), project.directory.clone(), "build")
             }
+            "purge" => purge_compose_images(&project, app.clone()),
             _ => Err("Action non autorisée.".into()),
         }
     })
@@ -775,7 +863,8 @@ pub async fn cancel_compose_operation(
             return Err("Aucune opération annulable n'est en cours pour ce projet.".into());
         };
 
-        let mut child = operation.child
+        let mut child = operation
+            .child
             .lock()
             .map_err(|_| "Processus Docker indisponible pour l'annulation.".to_string())?;
         if child
@@ -868,7 +957,9 @@ pub async fn start_compose_logs(
 
 #[tauri::command]
 #[specta::specta]
-pub async fn stop_compose_logs(project_directory: String) -> Result<(), crate::app_error::AppError> {
+pub async fn stop_compose_logs(
+    project_directory: String,
+) -> Result<(), crate::app_error::AppError> {
     tauri::async_runtime::spawn_blocking(move || {
         if project_directory.trim().is_empty() {
             return Err("Répertoire de projet invalide.".into());
@@ -1079,7 +1170,12 @@ pub async fn run_compose_service_action(
         };
         let mut args = compose_base_args(&project);
         args.extend([verb.to_string(), service]);
-        run_docker_streaming(&args, app.clone(), project.directory.clone(), &format!("service_{verb}"))
+        run_docker_streaming(
+            &args,
+            app.clone(),
+            project.directory.clone(),
+            &format!("service_{verb}"),
+        )
     })
     .await
     .map_err(|e| format!("Action service échouée : {e}"))?
@@ -1111,15 +1207,27 @@ mod tests {
 
     #[test]
     fn recognizes_supported_compose_yaml_names() {
-        for file in ["compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml",
-            "compose.override.yaml", "docker-compose.prod.yml"] {
+        for file in [
+            "compose.yaml",
+            "compose.yml",
+            "docker-compose.yaml",
+            "docker-compose.yml",
+            "compose.override.yaml",
+            "docker-compose.prod.yml",
+        ] {
             assert!(is_compose_file_name(file), "{file} should be recognized");
         }
     }
 
     #[test]
     fn ignores_non_compose_and_non_yaml_files() {
-        for file in ["config.yaml", "compose.yaml.example", "docker-compose.json", "compose.txt", "my-compose.yaml"] {
+        for file in [
+            "config.yaml",
+            "compose.yaml.example",
+            "docker-compose.json",
+            "compose.txt",
+            "my-compose.yaml",
+        ] {
             assert!(!is_compose_file_name(file), "{file} should be ignored");
         }
     }
@@ -1135,10 +1243,18 @@ mod tests {
     #[test]
     fn validates_required_optional_and_duplicate_service_selections() {
         let project = project();
-        assert_eq!(validate_selected_services(&project, &[], false).unwrap(), Vec::<String>::new());
+        assert_eq!(
+            validate_selected_services(&project, &[], false).unwrap(),
+            Vec::<String>::new()
+        );
         assert!(validate_selected_services(&project, &[], true).is_err());
         assert_eq!(
-            validate_selected_services(&project, &["api".into(), "api".into(), "worker".into()], true).unwrap(),
+            validate_selected_services(
+                &project,
+                &["api".into(), "api".into(), "worker".into()],
+                true
+            )
+            .unwrap(),
             vec!["api".to_string(), "worker".to_string()]
         );
         assert!(validate_selected_services(&project, &["unknown".into()], false).is_err());
@@ -1161,9 +1277,18 @@ mod tests {
     #[test]
     fn determines_project_status_from_compose_json_output() {
         assert_eq!(project_status_from_output(""), "stopped");
-        assert_eq!(project_status_from_output(r#"[{"State":"running"},{"State":"exited"}]"#), "running");
-        assert_eq!(project_status_from_output(r#"{"Status":"Up 2 minutes"}"#), "running");
-        assert_eq!(project_status_from_output("{\"State\":\"exited\"}\n{\"State\":\"created\"}"), "stopped");
+        assert_eq!(
+            project_status_from_output(r#"[{"State":"running"},{"State":"exited"}]"#),
+            "running"
+        );
+        assert_eq!(
+            project_status_from_output(r#"{"Status":"Up 2 minutes"}"#),
+            "running"
+        );
+        assert_eq!(
+            project_status_from_output("{\"State\":\"exited\"}\n{\"State\":\"created\"}"),
+            "stopped"
+        );
         assert_eq!(project_status_from_output("not json"), "unknown");
     }
 

@@ -12,7 +12,7 @@ export type PersistedComposeProject = ComposeProject & {
 export type DockerEngineStatusWithChecking = DockerEngineStatus & {
 	checking?: boolean;
 };
-export type ComposeAction = "start" | "stop" | "restart" | "pull" | "build";
+export type ComposeAction = "start" | "stop" | "restart" | "pull" | "build" | "purge";
 export interface BuildInfo {
 	version: string;
 	commit: string;

@@ -64,7 +64,7 @@ export class ProjectEnvironmentService {
 		}
 
 		this.busyDirectory.set(project.directory);
-		if (action !== "start" && action !== "restart") this.cancellableDirectory.set(project.directory);
+		if (action !== "start" && action !== "restart" && action !== "purge") this.cancellableDirectory.set(project.directory);
 		this.setNotice("info", this.actionProgress(action, project.name));
 		try {
 			const result = await this.docker.runAction(project.rootDirectory, project.directory, action, services);
@@ -116,7 +116,7 @@ export class ProjectEnvironmentService {
 	private actionProgress(action: ComposeAction, name: string): string {
 		const labels: Record<ComposeAction, string> = {
 			start: "Démarrage", stop: "Arrêt", restart: "Redémarrage",
-			pull: "Récupération des images", build: "Construction des images",
+			pull: "Récupération des images", build: "Construction des images", purge: "Purge des images",
 		};
 		return action === "pull" || action === "build"
 			? labels[action] + " pour " + name + "…"
@@ -126,7 +126,7 @@ export class ProjectEnvironmentService {
 	private actionSuccess(action: ComposeAction, name: string): string {
 		const labels: Record<ComposeAction, string> = {
 			start: "démarré", stop: "arrêté", restart: "redémarré",
-			pull: "images récupérées", build: "images construites",
+			pull: "images récupérées", build: "images construites", purge: "images purgées",
 		};
 		return name + " : " + labels[action] + ".";
 	}

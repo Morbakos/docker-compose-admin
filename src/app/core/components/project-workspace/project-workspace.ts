@@ -23,6 +23,8 @@ export class ProjectWorkspace {
 	});
 	readonly containers = signal<ComposeContainer[]>([]);
 	readonly containersLoading = signal(false);
+	private readonly loadedContainerDirectories = signal(new Set<string>());
+	readonly initialContainersLoading = computed(() => this.containersLoading() && !this.loadedContainerDirectories().has(this.project().directory));
 	readonly containerLoadError = output<string>();
 	private readonly docker = inject(DockerService);
 	readonly selectedServices = input<string[]>([]);
@@ -64,7 +66,10 @@ export class ProjectWorkspace {
 					if (!cancelled) this.containerLoadError.emit(error instanceof Error ? error.message : String(error));
 				})
 				.finally(() => {
-					if (!cancelled) this.containersLoading.set(false);
+					if (!cancelled) {
+						this.loadedContainerDirectories.update((directories) => new Set(directories).add(project.directory));
+						this.containersLoading.set(false);
+					}
 				});
 		});
 	}
@@ -72,6 +77,13 @@ export class ProjectWorkspace {
 	@HostListener("document:keydown.escape")
 	closeMonitoringOnEscape(): void {
 		this.monitoringOpen.set(false);
+	}
+
+	purgeImages(): void {
+		const project = this.project();
+		if (project.status === "running" || this.busy()) return;
+		if (!window.confirm("Purger « " + project.name + " » ? Les conteneurs et le réseau Compose seront supprimés avec toutes les images utilisées par ce projet. Les volumes (et leurs données) seront conservés. Les images partagées peuvent aussi être utilisées par d’autres projets.")) return;
+		this.projectAction.emit("purge");
 	}
 
 	openApp(): void {

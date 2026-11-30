@@ -91,6 +91,18 @@ describe("ProjectEnvironmentService", () => {
 		expect(environment.cancellableDirectory()).toBeNull();
 	});
 
+	it("purges project images without requiring a selected service or exposing cancellation", async () => {
+		const docker = { runAction: vi.fn().mockResolvedValue("Images purged") };
+		const { environment, registry } = await setup(docker);
+		registry.projects.update((projects) => projects.map((item) => ({ ...item, selectedServices: [] })));
+
+		await environment.runAction("purge");
+
+		expect(docker.runAction).toHaveBeenCalledWith(project.rootDirectory, project.directory, "purge", []);
+		expect(environment.notice()?.text).toBe("Images purged");
+		expect(environment.cancellableDirectory()).toBeNull();
+	});
+
 	it("does not expose cancellation for Compose Watch startup", async () => {
 		const operation = deferred<string>();
 		const docker = {

@@ -1,7 +1,9 @@
+import { By } from "@angular/platform-browser";
 import { TestBed } from "@angular/core/testing";
 import { describe, expect, it, vi } from "vitest";
 import type { ComposeOutput } from "@services";
 import { DockerService, SseService } from "@services";
+import { ActionConsole } from "../action-console/action-console";
 import { LogsPanel } from "./logs-panel";
 
 describe("LogsPanel", () => {
@@ -39,6 +41,12 @@ describe("LogsPanel", () => {
 
 		expect(fixture.componentInstance.lines().map((line) => line.line)).toEqual(["database unavailable"]);
 		expect(fixture.componentInstance.lines()[0]?.stream).toBe("stderr");
+
+		fixture.debugElement.query(By.directive(ActionConsole)).triggerEventHandler("clear", undefined);
+		expect(fixture.componentInstance.lines()).toEqual([]);
+		emit?.({ projectDirectory: "/work/app", source: "container", stream: "stdout", line: "new log", timestamp: 4 });
+		expect(fixture.componentInstance.lines().map((line) => line.line)).toEqual(["new log"]);
+
 		fixture.destroy();
 		await Promise.resolve();
 		expect(unlisten).toHaveBeenCalled();

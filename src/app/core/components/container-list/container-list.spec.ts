@@ -25,7 +25,7 @@ describe("ContainerList", () => {
 		fixture.destroy();
 	});
 
-	it("shows a loading message while containers are being fetched", async () => {
+	it("shows the initial loading message while containers are first fetched", async () => {
 		await TestBed.configureTestingModule({ imports: [ContainerList] }).compileComponents();
 		const fixture = TestBed.createComponent(ContainerList);
 		fixture.componentRef.setInput("containers", []);

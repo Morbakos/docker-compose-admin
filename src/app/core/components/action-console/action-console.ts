@@ -11,10 +11,11 @@ import {
 	viewChild,
 } from "@angular/core";
 import type { ComposeOutput } from "@services";
+import { LucideIcon } from "../lucide-icon/lucide-icon";
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [DatePipe],
+	imports: [DatePipe, LucideIcon],
 	selector: "app-action-console",
 	styleUrl: "./action-console.scss",
 	templateUrl: "./action-console.html",

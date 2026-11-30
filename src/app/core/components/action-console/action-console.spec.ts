@@ -22,7 +22,7 @@ describe("ActionConsole", () => {
 		fixture.componentInstance.clear.subscribe(clear);
 		expect(fixture.nativeElement.textContent).toContain("Construction des images");
 		expect(fixture.nativeElement.textContent).toContain("image build failed");
-		fixture.nativeElement.querySelector("button").click();
+		fixture.nativeElement.querySelector(".clear-action").click();
 		expect(clear).toHaveBeenCalledOnce();
 		expect(fixture.componentInstance.entries()).toBe(entries);
 	});

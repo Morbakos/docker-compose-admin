@@ -18,12 +18,14 @@
 	<button class="secondary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('restart')"><app-lucide-icon name="rotate-cw" /> Redémarrer</button>
 	<button class="secondary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('build')"><app-lucide-icon name="hammer" /> Construire les images</button>
 	<button class="secondary" type="button" [disabled]="busy()" (click)="projectAction.emit('pull')"><app-lucide-icon name="download" /> Récupérer les images</button>
+	<button class="secondary purge" type="button" [disabled]="busy() || project().status === 'running'" title="Supprime conteneurs, réseau et images Compose ; conserve les volumes" (click)="purgeImages()"><app-lucide-icon name="trash-2" /> Purger les images</button>
 	<span class="action-spacer"></span>
 	<button class="open-app" type="button" [disabled]="!applicationUrl()" (click)="openApp()">Ouvrir l’application <app-lucide-icon name="external-link" /></button>
 </div>
+<app-logs-panel class="workspace-logs" [rootDirectory]="project().rootDirectory" [projectDirectory]="project().directory" />
 <app-service-selection [services]="project().services" [selected]="selectedServices()" [watchServices]="watchServices()" (toggled)="serviceToggle.emit($event)" (selectAll)="selectAll.emit()" (clear)="clearSelection.emit()" />
 <div class="lower-grid">
-	<app-container-list [containers]="containers()" [loading]="containersLoading()" [busy]="busy()" (action)="serviceAction.emit($event)" />
+	<app-container-list [containers]="containers()" [loading]="initialContainersLoading()" [busy]="busy()" (action)="serviceAction.emit($event)" />
 	<aside class="project-info">
 		<h2>Configuration Compose</h2>
 		<p class="compose-help">Sélectionnez les fichiers à fusionner. Leur ordre définit les priorités de configuration, sans modifier les fichiers eux-mêmes.</p>
@@ -63,6 +65,5 @@
 		<div class="monitoring-content">
 			<app-compose-progress [projectDirectory]="project().directory" title="Démarrage et synchronisation" />
 			<app-compose-progress [projectDirectory]="project().directory" source="action" title="Activité des opérations" [isRunning]="busy()" [cancellable]="cancellable()" (cancelRequested)="cancelAction.emit()" />
-			<app-logs-panel [rootDirectory]="project().rootDirectory" [projectDirectory]="project().directory" />
 		</div>
 </div>

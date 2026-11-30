@@ -10,7 +10,7 @@
 			@if (cancellable() && isRunning()) {
 				<button type="button" class="cancel-action" (click)="cancelRequested.emit()">■ Annuler l’action</button>
 			}
-			<button type="button" (click)="clear.emit()" [disabled]="entries().length === 0" aria-label="Vider les logs">⌫ Vider</button>
+			<button type="button" class="clear-action" (click)="clear.emit()" [disabled]="entries().length === 0" aria-label="Vider les logs" title="Effacer les lignes affichées"><app-lucide-icon name="trash-2" /> Vider</button>
 			<button type="button" (click)="toggleFullscreen()" [attr.aria-label]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'">
 				{{ fullscreen() ? '↙ Réduire' : '⛶ Plein écran' }}
 			</button>

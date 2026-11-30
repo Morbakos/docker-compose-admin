@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 
-export type LucideIconName = "layers" | "play" | "square" | "rotate-cw" | "hammer" | "download" | "external-link" | "monitor" | "scroll-text";
+export type LucideIconName = "layers" | "plus" | "play" | "square" | "rotate-cw" | "hammer" | "download" | "external-link" | "monitor" | "scroll-text" | "trash-2";
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,6 +14,7 @@ export type LucideIconName = "layers" | "play" | "square" | "rotate-cw" | "hamme
 					<path d="m3 12 9 5 9-5" />
 					<path d="m3 17 9 5 9-5" />
 				}
+				@case ("plus") { <path d="M12 5v14M5 12h14" /> }
 				@case ("play") { <polygon points="6 3 20 12 6 21 6 3" /> }
 				@case ("square") { <rect x="4" y="4" width="16" height="16" rx="2" /> }
 				@case ("rotate-cw") {
@@ -35,6 +36,7 @@ export type LucideIconName = "layers" | "play" | "square" | "rotate-cw" | "hamme
 				@case ("monitor") {
 					<rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" />
 				}
+				@case ("trash-2") { <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" /> }
 				@case ("scroll-text") {
 					<path d="M8 2h12v20H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z" />
 					<path d="M4 6h4M4 18h4M12 7h4M12 11h4M12 15h4" />
