@@ -49,7 +49,15 @@ describe("ProjectWorkspace", () => {
 		fixture.detectChanges();
 		await vi.waitFor(() => expect(docker.getContainers).toHaveBeenCalledOnce());
 
-		const actionBar = fixture.nativeElement.querySelector(".action-bar") as HTMLElement;
+		const host = fixture.nativeElement as HTMLElement;
+		const actionBar = host.querySelector(".action-bar") as HTMLElement;
+		const servicesPanel = host.querySelector(".services-panel") as HTMLElement;
+		const composePanel = host.querySelector(".compose-panel") as HTMLElement;
+		const logsPanel = host.querySelector(".workspace-logs") as HTMLElement;
+		expect(servicesPanel).toBeTruthy();
+		expect(composePanel).toBeTruthy();
+		expect(servicesPanel.compareDocumentPosition(logsPanel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(composePanel.compareDocumentPosition(logsPanel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(actionBar.querySelectorAll(".action-group-label")).toHaveLength(3);
 		expect(actionBar.textContent).toContain("Environnement");
 		expect(actionBar.textContent).toContain("Images");
