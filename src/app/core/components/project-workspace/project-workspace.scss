@@ -133,11 +133,11 @@ h1 {
 .action-spacer {
 	flex: 1;
 }
-.lower-grid {
+.workspace-configuration {
 	display: grid;
-	grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+	grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
 	gap: 18px;
-	align-items: start;
+	align-items: stretch;
 }
 .project-info {
 	padding: 21px;
@@ -209,19 +209,13 @@ h1 {
 }
 .file-order-actions button:disabled { opacity: .35; cursor: default; }
 @media (max-width: 1180px) {
-	.lower-grid {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	}
-	.project-info {
-		grid-column: 1 / -1;
+	.workspace-configuration {
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
 	}
 }
 @media (max-width: 760px) {
-	.lower-grid {
+	.workspace-configuration {
 		grid-template-columns: 1fr;
-	}
-	.project-info {
-		grid-column: auto;
 	}
 }
 @media (max-width: 900px) {
