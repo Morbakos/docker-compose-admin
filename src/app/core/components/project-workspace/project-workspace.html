@@ -39,21 +39,19 @@
 	<span class="action-spacer"></span>
 	<button class="open-app" type="button" [disabled]="!applicationUrl()" (click)="openApp()">Ouvrir l’application <app-lucide-icon name="external-link" /></button>
 </div>
-<app-logs-panel class="workspace-logs" [rootDirectory]="project().rootDirectory" [projectDirectory]="project().directory" />
-<app-service-selection [services]="project().services" [selected]="selectedServices()" [watchServices]="watchServices()" (toggled)="serviceToggle.emit($event)" (selectAll)="selectAll.emit()" (clear)="clearSelection.emit()" />
-<div class="lower-grid">
-	<app-container-list [containers]="containers()" [loading]="initialContainersLoading()" [busy]="busy()" (action)="serviceAction.emit($event)" />
-	<aside class="project-info">
-		<h2>Configuration Compose</h2>
-		<p class="compose-help">Sélectionnez les fichiers à fusionner. Leur ordre définit les priorités de configuration, sans modifier les fichiers eux-mêmes.</p>
+<div class="workspace-configuration">
+	<app-service-selection class="services-panel" [services]="project().services" [selected]="selectedServices()" [watchServices]="watchServices()" (toggled)="serviceToggle.emit($event)" (selectAll)="selectAll.emit()" (clear)="clearSelection.emit()" />
+	<aside class="project-info compose-panel">
+		<h2>Fichiers Compose</h2>
+		<p class="compose-help">L’ordre de ces fichiers définit la configuration finale, sans modifier les fichiers du projet.</p>
 		<div class="compose-file-list">
 			@for (file of orderedComposeFiles(); track file) {
 				<div class="compose-file-choice" [class.active]="project().composeFiles.includes(file)">
 					<label>
 						<input type="checkbox" [checked]="project().composeFiles.includes(file)"
 							[disabled]="project().composeFiles.length === 1 && project().composeFiles.includes(file)"
-							(change)="toggleComposeFile(file, $any($event.target).checked)" />
-						<span [title]="file">{{ file }}</span>
+						(change)="toggleComposeFile(file, $any($event.target).checked)" />
+					<span [title]="file">{{ file }}</span>
 					</label>
 					@if (project().composeFiles.includes(file)) {
 						<div class="file-order-actions">
@@ -67,3 +65,5 @@
 		<div class="info-row"><span>Fichiers actifs</span><strong>{{ project().composeFiles.length }}</strong></div>
 	</aside>
 </div>
+<app-logs-panel class="workspace-logs" [rootDirectory]="project().rootDirectory" [projectDirectory]="project().directory" />
+<app-container-list class="workspace-containers" [containers]="containers()" [loading]="initialContainersLoading()" [busy]="busy()" (action)="serviceAction.emit($event)" />
