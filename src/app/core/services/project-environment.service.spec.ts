@@ -108,23 +108,24 @@ describe("ProjectEnvironmentService", () => {
 		expect(environment.cancellableDirectory()).toBeNull();
 	});
 
-	it("does not expose cancellation for Compose Watch startup", async () => {
+	it("allows cancellation during Compose Watch startup", async () => {
 		const operation = deferred<string>();
 		const docker = {
 			runAction: vi.fn().mockReturnValue(operation.promise),
-			cancelComposeOperation: vi.fn(),
+			cancelComposeOperation: vi.fn().mockResolvedValue(undefined),
 		};
 		const { environment } = await setup(docker);
 
 		const running = environment.runAction("start");
 		expect(environment.busyDirectory()).toBe(project.directory);
-		expect(environment.cancellableDirectory()).toBeNull();
+		expect(environment.cancellableDirectory()).toBe(project.directory);
 
 		await environment.cancelAction();
-		expect(docker.cancelComposeOperation).not.toHaveBeenCalled();
+		expect(docker.cancelComposeOperation).toHaveBeenCalledWith(project.directory);
 
 		operation.resolve("Started");
 		await running;
+		expect(environment.cancellableDirectory()).toBeNull();
 	});
 
 	it("preserves structured backend error codes when displaying action failures", async () => {
