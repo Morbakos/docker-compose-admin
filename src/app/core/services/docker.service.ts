@@ -85,6 +85,9 @@ export class DockerService {
 	): Promise<string> {
 		return commands.runComposeAction(rootDirectory, projectDirectory, action, services);
 	}
+	cancelComposeOperation(projectDirectory: string): Promise<void> {
+		return invoke<void>("cancel_compose_operation", { projectDirectory });
+	}
 	openExternalUrl(url: string): Promise<void> {
 		return openUrl(url);
 	}

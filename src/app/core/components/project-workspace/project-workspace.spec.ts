@@ -60,6 +60,34 @@ describe("ProjectWorkspace", () => {
 		fixture.destroy();
 	});
 
+	it("opens the monitoring dashboard without adding log panels to the workspace", async () => {
+		const docker = {
+			getContainers: vi.fn().mockResolvedValue([]),
+			listenComposeOutput: vi.fn().mockResolvedValue(() => undefined),
+			startComposeLogs: vi.fn().mockResolvedValue(undefined),
+			stopComposeLogs: vi.fn().mockResolvedValue(undefined),
+		};
+		await TestBed.configureTestingModule({
+			imports: [ProjectWorkspace],
+			providers: [{ provide: DockerService, useValue: docker }],
+		}).compileComponents();
+
+		const fixture = TestBed.createComponent(ProjectWorkspace);
+		fixture.componentRef.setInput("project", project);
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector(".monitoring-overlay").hasAttribute("hidden")).toBe(true);
+		expect(fixture.nativeElement.querySelectorAll(".monitoring-content app-compose-progress").length).toBe(2);
+
+		fixture.componentInstance.monitoringOpen.set(true);
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector(".monitoring-overlay").hasAttribute("hidden")).toBe(false);
+
+		document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+		fixture.detectChanges();
+		expect(fixture.componentInstance.monitoringOpen()).toBe(false);
+		fixture.destroy();
+	});
+
 	it("derives the application URL from the first published TCP port", async () => {
 		const docker = {
 			getContainers: vi.fn().mockResolvedValue([container]),

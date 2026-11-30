@@ -4,7 +4,7 @@
 			<div
 				class="brand-mark"
 				aria-hidden="true">
-				▦
+				<app-lucide-icon name="layers" />
 			</div>
 			<div><strong>Compose Admin</strong><span>Environnement local</span></div>
 		</div>
@@ -18,14 +18,14 @@
 						class="sidebar-project"
 						[class.current]="selectedProject()?.directory === project.directory"
 						type="button"
-						(click)="selectProject(project.directory)">
+						(click)="selectProject(project.directory)" [disabled]="busyDirectory() !== null">
 						<span class="mini-status" [class.is-running]="isRunning(project)"></span>
 						<span>{{ project.name }}</span>
 						@if (!project.accessible) { <span title="Dossier introuvable">⚠</span> }
 					</button>
 					<button class="remove-project" type="button" title="Retirer de Compose Admin"
 						[attr.aria-label]="'Retirer ' + project.name + ' de Compose Admin'"
-						(click)="removeProject(project)">×</button>
+						(click)="removeProject(project)" [disabled]="busyDirectory() !== null">×</button>
 				</div>
 			} @empty {
 				<p class="sidebar-empty">Aucun projet enregistré</p>
@@ -35,7 +35,7 @@
 			class="add-project"
 			type="button"
 			(click)="chooseDirectory()"
-			[disabled]="choosingDirectory()">
+			[disabled]="choosingDirectory() || busyDirectory() !== null">
 			＋ Ajouter un projet
 		</button>
 		<div class="sidebar-footer">
@@ -80,7 +80,7 @@
 					class="refresh-button"
 					type="button"
 					(click)="refreshProjects()"
-					[disabled]="scanning()">
+					[disabled]="scanning() || busyDirectory() !== null">
 					↻ Actualiser
 				</button>
 			</div>
@@ -108,8 +108,10 @@
 					[project]="project"
 					[selectedServices]="selectedServices()"
 					[watchServices]="project.watchServices"
-					[busy]="busyDirectory() === project.directory"
+					[busy]="busyDirectory() !== null"
+					[cancellable]="cancellableDirectory() !== null"
 					(projectAction)="runAction($event)"
+					(cancelAction)="cancelAction()"
 					(serviceToggle)="toggleService($event)"
 					(composeFilesChange)="saveComposeFiles(project, $event)"
 					(selectAll)="selectAllServices()"
@@ -145,7 +147,7 @@
 						class="welcome-button"
 						type="button"
 						(click)="chooseDirectory()"
-						[disabled]="choosingDirectory()">
+						[disabled]="choosingDirectory() || busyDirectory() !== null">
 						{{ choosingDirectory() ? "Ouverture…" : "Choisir le dossier du projet" }}
 					</button>
 				</div>

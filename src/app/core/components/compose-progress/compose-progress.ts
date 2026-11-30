@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal } from "@angular/core";
 import { SseService, type ComposeOutput } from "@services";
 import { appendComposeOutput } from "../compose-output-buffer";
 import { ActionConsole } from "../action-console/action-console";
@@ -15,6 +15,8 @@ export class ComposeProgress {
 	readonly source = input<ComposeOutput["source"]>("watch");
 	readonly title = input("Activité au démarrage");
 	readonly isRunning = input(false);
+	readonly cancellable = input(false);
+	readonly cancelRequested = output<void>();
 	readonly lines = signal<ComposeOutput[]>([]);
 	private readonly sse = inject(SseService);
 

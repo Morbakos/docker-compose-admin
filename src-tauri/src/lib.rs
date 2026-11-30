@@ -13,6 +13,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         compose::pick_compose_directory,
         compose::scan_compose_directory,
         compose::run_compose_action,
+        compose::cancel_compose_operation,
         compose::start_compose_logs,
         compose::stop_compose_logs,
         docker::get_docker_engine_status,

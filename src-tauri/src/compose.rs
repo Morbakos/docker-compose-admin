@@ -5,13 +5,29 @@ use std::{
     fs,
     path::{Path, PathBuf},
     process::{Child, Command, Output, Stdio},
-    sync::{Mutex, OnceLock},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc, Mutex, OnceLock,
+    },
+    thread,
+    time::Duration,
 };
 use crate::app_error::AppError;
 use crate::process_output::forward_process_output;
 
 static WATCH_PROCESSES: OnceLock<Mutex<BTreeMap<String, Child>>> = OnceLock::new();
 static LOG_PROCESSES: OnceLock<Mutex<BTreeMap<String, Child>>> = OnceLock::new();
+
+struct ActiveOperation {
+    child: Arc<Mutex<Child>>,
+    cancelled: Arc<AtomicBool>,
+}
+
+static ACTIVE_OPERATIONS: OnceLock<Mutex<BTreeMap<String, ActiveOperation>>> = OnceLock::new();
+
+fn active_operations() -> &'static Mutex<BTreeMap<String, ActiveOperation>> {
+    ACTIVE_OPERATIONS.get_or_init(|| Mutex::new(BTreeMap::new()))
+}
 
 fn watch_processes() -> &'static Mutex<BTreeMap<String, Child>> {
     WATCH_PROCESSES.get_or_init(|| Mutex::new(BTreeMap::new()))
@@ -325,18 +341,67 @@ fn run_docker(args: &[String]) -> Result<Output, crate::app_error::AppError> {
 }
 
 
+#[cfg(unix)]
+fn terminate_process_tree(child: &mut Child) -> Result<(), String> {
+    let process_group = format!("-{}", child.id());
+    let status = Command::new("kill")
+        .arg("-TERM")
+        .arg("--")
+        .arg(process_group)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map_err(|error| format!("Impossible d'interrompre le groupe Docker : {error}"))?;
+    if status.success() {
+        Ok(())
+    } else {
+        child.kill().map_err(|error| format!("Impossible d'interrompre Docker : {error}"))
+    }
+}
+
+#[cfg(windows)]
+fn terminate_process_tree(child: &mut Child) -> Result<(), String> {
+    let status = Command::new("taskkill")
+        .args(["/PID", &child.id().to_string(), "/T", "/F"])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map_err(|error| format!("Impossible d'interrompre l'arborescence Docker : {error}"))?;
+    if status.success() {
+        Ok(())
+    } else {
+        child.kill().map_err(|error| format!("Impossible d'interrompre Docker : {error}"))
+    }
+}
+
 fn run_docker_streaming(
     args: &[String],
     app: tauri::AppHandle,
     project_directory: String,
     operation: &str,
 ) -> Result<String, crate::app_error::AppError> {
-    let mut child = Command::new("docker")
+    {
+        let active = active_operations()
+            .lock()
+            .map_err(|_| "Gestionnaire des opérations indisponible.".to_string())?;
+        if active.contains_key(&project_directory) {
+            return Err("Une opération est déjà en cours pour ce projet.".into());
+        }
+    }
+
+    let mut command = Command::new("docker");
+    command
         .args(args)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .env("BUILDKIT_PROGRESS", "plain")
+        .env("BUILDKIT_PROGRESS", "plain");
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        command.process_group(0);
+    }
+    let mut child = command
         .spawn()
         .map_err(|error| {
             if error.kind() == std::io::ErrorKind::NotFound {
@@ -350,10 +415,53 @@ fn run_docker_streaming(
         forward_process_output(reader, app.clone(), project_directory.clone(), "action", Some(operation.to_string()), "stdout")
     });
     let stderr = child.stderr.take().map(|reader| {
-        forward_process_output(reader, app, project_directory, "action", Some(operation.to_string()), "stderr")
+        forward_process_output(reader, app, project_directory.clone(), "action", Some(operation.to_string()), "stderr")
     });
 
-    let status = child.wait().map_err(|error| crate::app_error::AppError::from(format!("Impossible d'attendre la fin de Docker : {error}")))?;
+    let child = Arc::new(Mutex::new(child));
+    let cancelled = Arc::new(AtomicBool::new(false));
+    {
+        let mut active = active_operations()
+            .lock()
+            .map_err(|_| "Gestionnaire des opérations indisponible.".to_string())?;
+        if active.contains_key(&project_directory) {
+            if let Ok(mut process) = child.lock() {
+                let _ = terminate_process_tree(&mut process);
+                let _ = process.wait();
+            }
+            return Err("Une opération est déjà en cours pour ce projet.".into());
+        }
+        active.insert(
+            project_directory.clone(),
+            ActiveOperation {
+                child: Arc::clone(&child),
+                cancelled: Arc::clone(&cancelled),
+            },
+        );
+    }
+
+    let status = loop {
+        if cancelled.load(Ordering::Acquire) {
+            if let Ok(mut process) = child.lock() {
+                let _ = process.wait();
+            }
+            break None;
+        }
+        let result = child
+            .lock()
+            .map_err(|_| "Suivi du processus Docker indisponible.".to_string())?
+            .try_wait()
+            .map_err(|error| format!("Impossible de suivre Docker : {error}"))?;
+        if let Some(status) = result {
+            break Some(status);
+        }
+        thread::sleep(Duration::from_millis(100));
+    };
+
+    if let Ok(mut active) = active_operations().lock() {
+        active.remove(&project_directory);
+    }
+
     let mut output_lines = Vec::new();
     for handle in [stdout, stderr].into_iter().flatten() {
         if let Ok(mut lines) = handle.join() {
@@ -361,6 +469,10 @@ fn run_docker_streaming(
         }
     }
 
+    if cancelled.load(Ordering::Acquire) {
+        return Err("Opération annulée.".into());
+    }
+    let status = status.ok_or_else(|| AppError::from("Le processus Docker s'est arrêté sans résultat."))?;
     if !status.success() {
         let details = output_lines.join("\n");
         return Err(AppError::from(if details.trim().is_empty() {
@@ -644,6 +756,42 @@ pub async fn run_compose_action(
     })
     .await
     .map_err(|error| format!("L'action Docker a échoué : {error}"))?
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn cancel_compose_operation(
+    project_directory: String,
+) -> Result<(), crate::app_error::AppError> {
+    tauri::async_runtime::spawn_blocking(move || {
+        if project_directory.trim().is_empty() {
+            return Err("Répertoire de projet invalide.".into());
+        }
+
+        let active = active_operations()
+            .lock()
+            .map_err(|_| "Gestionnaire des opérations indisponible.".to_string())?;
+        let Some(operation) = active.get(&project_directory) else {
+            return Err("Aucune opération annulable n'est en cours pour ce projet.".into());
+        };
+
+        let mut child = operation.child
+            .lock()
+            .map_err(|_| "Processus Docker indisponible pour l'annulation.".to_string())?;
+        if child
+            .try_wait()
+            .map_err(|error| format!("Impossible de vérifier l'état de Docker : {error}"))?
+            .is_some()
+        {
+            return Err("L'opération est déjà terminée.".into());
+        }
+
+        operation.cancelled.store(true, Ordering::Release);
+        terminate_process_tree(&mut child).map_err(crate::app_error::AppError::from)?;
+        Ok(())
+    })
+    .await
+    .map_err(|error| format!("Annulation de l'opération impossible : {error}"))?
 }
 
 #[tauri::command]

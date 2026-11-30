@@ -2,5 +2,7 @@
 	[title]="title()"
 	[entries]="lines()"
 	[isRunning]="isRunning()"
+	[cancellable]="cancellable()"
 	(clear)="clearLogs()"
+	(cancelRequested)="cancelRequested.emit()"
 />

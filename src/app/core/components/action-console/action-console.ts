@@ -25,7 +25,9 @@ export class ActionConsole {
 	readonly entries = input.required<ComposeOutput[]>();
 	readonly error = input<string | null>(null);
 	readonly isRunning = input(false);
+	readonly cancellable = input(false);
 	readonly clear = output<void>();
+	readonly cancelRequested = output<void>();
 	readonly fullscreen = signal(false);
 
 	private readonly consoleElement = viewChild<ElementRef<HTMLElement>>("console");

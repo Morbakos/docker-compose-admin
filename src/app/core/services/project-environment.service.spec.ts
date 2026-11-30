@@ -70,6 +70,46 @@ describe("ProjectEnvironmentService", () => {
 		expect(environment.notice()?.text).toBe("Stopped");
 	});
 
+	it("requests cancellation only while a cancellable Compose action is active", async () => {
+		const operation = deferred<string>();
+		const docker = {
+			runAction: vi.fn().mockReturnValue(operation.promise),
+			cancelComposeOperation: vi.fn().mockResolvedValue(undefined),
+		};
+		const { environment } = await setup(docker);
+
+		const running = environment.runAction("build");
+		expect(environment.cancellableDirectory()).toBe(project.directory);
+
+		await environment.cancelAction();
+
+		expect(docker.cancelComposeOperation).toHaveBeenCalledWith(project.directory);
+		expect(environment.notice()?.text).toContain("Annulation demandée");
+
+		operation.resolve("Build finished");
+		await running;
+		expect(environment.cancellableDirectory()).toBeNull();
+	});
+
+	it("does not expose cancellation for Compose Watch startup", async () => {
+		const operation = deferred<string>();
+		const docker = {
+			runAction: vi.fn().mockReturnValue(operation.promise),
+			cancelComposeOperation: vi.fn(),
+		};
+		const { environment } = await setup(docker);
+
+		const running = environment.runAction("start");
+		expect(environment.busyDirectory()).toBe(project.directory);
+		expect(environment.cancellableDirectory()).toBeNull();
+
+		await environment.cancelAction();
+		expect(docker.cancelComposeOperation).not.toHaveBeenCalled();
+
+		operation.resolve("Started");
+		await running;
+	});
+
 	it("preserves structured backend error codes when displaying action failures", async () => {
 		const docker = {
 			runAction: vi.fn().mockRejectedValue({

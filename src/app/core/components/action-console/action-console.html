@@ -7,6 +7,9 @@
 			<span class="line-count">{{ entries().length }} lignes</span>
 		</div>
 		<div class="console-actions">
+			@if (cancellable() && isRunning()) {
+				<button type="button" class="cancel-action" (click)="cancelRequested.emit()">■ Annuler l’action</button>
+			}
 			<button type="button" (click)="clear.emit()" [disabled]="entries().length === 0" aria-label="Vider les logs">⌫ Vider</button>
 			<button type="button" (click)="toggleFullscreen()" [attr.aria-label]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'">
 				{{ fullscreen() ? '↙ Réduire' : '⛶ Plein écran' }}

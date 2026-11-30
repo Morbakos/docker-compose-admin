@@ -16,7 +16,9 @@ impl AppError {
 
     fn classify(details: &str) -> (&'static str, &'static str) {
         let value = details.to_lowercase();
-        if value.contains("docker cli introuvable") || value.contains("executable file not found") || value.contains("command not found: docker") {
+        if value.contains("opération annulée") || value.contains("operation annulée") {
+            ("OPERATION_CANCELLED", "L'opération a été annulée.")
+        } else if value.contains("docker cli introuvable") || value.contains("executable file not found") || value.contains("command not found: docker") {
             ("DOCKER_CLI_NOT_FOUND", "Docker semble ne pas être installé ou accessible.")
         } else if value.contains("permission denied") || value.contains("access denied") || value.contains("operation not permitted") {
             ("DOCKER_PERMISSION_DENIED", "Compose Admin ne parvient pas à accéder à Docker. Vérifiez les autorisations.")
@@ -79,6 +81,13 @@ impl std::error::Error for AppError {}
 #[cfg(test)]
 mod tests {
     use super::AppError;
+
+    #[test]
+    fn maps_cancelled_operations_to_a_non_error_status() {
+        let error = AppError::from("Opération annulée.".to_string());
+        assert_eq!(error.code, "OPERATION_CANCELLED");
+        assert_eq!(error.message, "L'opération a été annulée.");
+    }
 
     #[test]
     fn maps_docker_daemon_failures_to_a_stable_code_and_safe_message() {

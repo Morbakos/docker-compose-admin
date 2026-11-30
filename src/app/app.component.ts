@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from "@angular/core";
 import type { ComposeAction, ComposeContainer, PersistedComposeProject } from "./core/services/docker.service";
 import { ProjectWorkspace } from "./core/components/project-workspace/project-workspace";
+import { LucideIcon } from "./core/components/lucide-icon/lucide-icon";
 import { ProjectEnvironmentService } from "./core/services/project-environment.service";
 import { ProjectCatalogFacade } from "./core/services/project-catalog.facade";
 import { ApplicationUpdateService } from "./core/services/application-update.service";
@@ -9,7 +10,7 @@ import { DockerEngineMonitorService } from "./core/services/docker-engine-monito
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	selector: "app-root",
-	imports: [ProjectWorkspace],
+	imports: [ProjectWorkspace, LucideIcon],
 	templateUrl: "./app.component.html",
 	styleUrl: "./app.component.css",
 })
@@ -25,6 +26,7 @@ export class AppComponent {
 	readonly selectedServices = this.catalog.selectedServices;
 	readonly choosingDirectory = this.catalog.choosingDirectory;
 	readonly busyDirectory = this.environment.busyDirectory;
+	readonly cancellableDirectory = this.environment.cancellableDirectory;
 	readonly notice = this.environment.notice;
 	readonly buildInfo = this.updates.buildInfo;
 	readonly availableUpdate = this.updates.availableUpdate;
@@ -94,6 +96,10 @@ export class AppComponent {
 
 	runAction(action: ComposeAction): Promise<void> {
 		return this.environment.runAction(action);
+	}
+
+	cancelAction(): Promise<void> {
+		return this.environment.cancelAction();
 	}
 
 	openApplication(url: string): Promise<void> {

@@ -18,6 +18,7 @@ export class ProjectEnvironmentService {
 	private readonly errorCatalog = inject(AppErrorCatalogService);
 
 	readonly busyDirectory = signal<string | null>(null);
+	readonly cancellableDirectory = signal<string | null>(null);
 	readonly notice = signal<AppNotice | null>(null);
 	readonly selectedProject = this.registry.selectedProject;
 	readonly selectedServices = this.registry.selectedServices;
@@ -46,7 +47,7 @@ export class ProjectEnvironmentService {
 			this.setNotice("success", result || "Service " + container.service + " : " + action + " effectué.");
 			await this.refreshAfterAction();
 		} catch (error) {
-			this.setNotice("error", error);
+			this.handleActionError(error);
 		} finally {
 			this.busyDirectory.set(null);
 		}
@@ -63,15 +64,28 @@ export class ProjectEnvironmentService {
 		}
 
 		this.busyDirectory.set(project.directory);
+		if (action !== "start" && action !== "restart") this.cancellableDirectory.set(project.directory);
 		this.setNotice("info", this.actionProgress(action, project.name));
 		try {
 			const result = await this.docker.runAction(project.rootDirectory, project.directory, action, services);
 			this.setNotice("success", result || this.actionSuccess(action, project.name));
 			await this.refreshAfterAction();
 		} catch (error) {
-			this.setNotice("error", error);
+			this.handleActionError(error);
 		} finally {
 			this.busyDirectory.set(null);
+			this.cancellableDirectory.set(null);
+		}
+	}
+
+	async cancelAction(): Promise<void> {
+		const directory = this.cancellableDirectory();
+		if (!directory) return;
+		try {
+			await this.docker.cancelComposeOperation(directory);
+			this.setNotice("info", "Annulation demandée. Attente de l’arrêt du processus…");
+		} catch (error) {
+			this.setNotice("error", error);
 		}
 	}
 
@@ -81,6 +95,14 @@ export class ProjectEnvironmentService {
 		} catch (error) {
 			this.setNotice("error", error);
 		}
+	}
+
+	private handleActionError(error: unknown): void {
+		if (typeof error === "object" && error !== null && "code" in error && error.code === "OPERATION_CANCELLED") {
+			this.setNotice("info", "Opération annulée.");
+			return;
+		}
+		this.setNotice("error", error);
 	}
 
 	private async refreshAfterAction(): Promise<void> {

@@ -1301,3 +1301,68 @@ app-root {
 	font-size: 10px;
 	font-weight: 700;
 }
+
+/* Project monitoring overlay */
+.monitoring-launcher {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 20px;
+	border: 1px solid #e5eaf1;
+	border-radius: 13px;
+	background: #fff;
+}
+.monitoring-launcher strong { color: #27364d; font-size: 14px; }
+.monitoring-launcher p { margin: 4px 0 0; color: #8995a7; font-size: 12px; }
+.monitoring-launcher button,
+.monitoring-header button {
+	min-height: 38px;
+	padding: 0 14px;
+	border: 1px solid #d5e0ef;
+	border-radius: 8px;
+	color: #315d9f;
+	background: #f5f8ff;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 650;
+	cursor: pointer;
+}
+.monitoring-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1100;
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	background: #f4f6fa;
+	overflow: hidden;
+}
+.monitoring-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 0 0 16px;
+	border-bottom: 1px solid #dfe5ee;
+}
+.monitoring-header h2 { margin: 4px 0 0; color: #1d2b42; font-size: 22px; }
+.monitoring-content {
+	flex: 1;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 16px;
+	padding-top: 16px;
+	overflow: auto;
+	align-content: start;
+}
+.monitoring-content app-logs-panel { grid-column: 1 / -1; }
+.monitoring-content app-compose-progress { min-width: 0; }
+.monitoring-overlay[hidden] { display: none; }
+@media (max-width: 760px) {
+	.monitoring-overlay { padding: 12px; }
+	.monitoring-content { grid-template-columns: 1fr; }
+	.monitoring-content app-logs-panel { grid-column: auto; }
+	.monitoring-launcher { align-items: flex-start; flex-direction: column; }
+}
