@@ -10,15 +10,23 @@
 	<span class="status" [class.running]="project().status === 'running'"><i></i>{{ project().status === 'running' ? 'En cours' : project().status === 'stopped' ? 'Arrêté' : 'État inconnu' }}</span>
 </div>
 <div class="action-bar">
-	@if (project().status === 'running') {
-	<button class="primary stop" type="button" [disabled]="busy()" (click)="projectAction.emit('stop')"><app-lucide-icon name="square" /> Arrêter l’environnement</button>
-	} @else {
-	<button class="primary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('start')"><app-lucide-icon name="play" /> Démarrer l’environnement</button>
-	}
-	<button class="secondary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('restart')"><app-lucide-icon name="rotate-cw" /> Redémarrer</button>
-	<button class="secondary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('build')"><app-lucide-icon name="hammer" /> Construire les images</button>
-	<button class="secondary" type="button" [disabled]="busy()" (click)="projectAction.emit('pull')"><app-lucide-icon name="download" /> Récupérer les images</button>
-	<button class="secondary purge" type="button" [disabled]="busy() || project().status === 'running'" title="Supprime conteneurs, réseau et images Compose ; conserve les volumes" (click)="purgeImages()"><app-lucide-icon name="trash-2" /> Purger les images</button>
+	<div class="action-group environment-actions" aria-label="Actions sur l’environnement">
+		@if (cancellable()) {
+			<button class="cancel-action" type="button" (click)="cancelAction.emit()"><app-lucide-icon name="stop-circle" /> Annuler l’opération</button>
+		} @else if (project().status === 'running') {
+			<button class="primary stop" type="button" [disabled]="busy()" (click)="projectAction.emit('stop')"><app-lucide-icon name="square" /> Arrêter</button>
+		} @else {
+			<button class="primary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('start')"><app-lucide-icon name="play" /> Démarrer</button>
+		}
+		<button class="secondary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('restart')"><app-lucide-icon name="rotate-cw" /> Redémarrer</button>
+	</div>
+	<div class="action-group image-actions" aria-label="Gestion des images">
+		<button class="secondary" type="button" [disabled]="busy() || selectedServices().length === 0" (click)="projectAction.emit('build')"><app-lucide-icon name="hammer" /> Construire</button>
+		<button class="secondary" type="button" [disabled]="busy()" (click)="projectAction.emit('pull')"><app-lucide-icon name="download" /> Récupérer</button>
+	</div>
+	<div class="action-group maintenance-actions" aria-label="Maintenance">
+		<button class="secondary purge" type="button" [disabled]="busy() || project().status === 'running'" title="Supprime conteneurs, réseau et images Compose ; conserve les volumes" (click)="purgeImages()"><app-lucide-icon name="trash-2" /> Purger</button>
+	</div>
 	<span class="action-spacer"></span>
 	<button class="open-app" type="button" [disabled]="!applicationUrl()" (click)="openApp()">Ouvrir l’application <app-lucide-icon name="external-link" /></button>
 </div>

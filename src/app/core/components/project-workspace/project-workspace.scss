@@ -76,6 +76,9 @@ h1 {
 	border-radius: 13px;
 	background: #fff;
 }
+.action-group { display: flex; align-items: center; gap: 7px; padding-right: 10px; border-right: 1px solid #e8edf4; }
+.action-group:last-of-type { border-right: 0; }
+.action-bar .cancel-action { display: inline-flex; align-items: center; gap: 7px; border-color: #efc8c3; color: #a33f38; background: #fff3f1; }
 .action-bar button {
 	min-height: 39px;
 	padding: 0 14px;
