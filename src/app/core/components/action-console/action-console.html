@@ -3,8 +3,8 @@
 		<div class="console-title">
 			<strong>{{ title() }}</strong>
 			@if (description()) { <span>{{ description() }}</span> }
-			@if (isRunning()) { <span class="activity-indicator">En cours</span> }
-			<span class="line-count">{{ entries().length }} lignes</span>
+			@if (isRunning()) { <span class="activity-indicator">En direct</span> }
+			<span class="line-count">{{ visibleEntries().length }} / {{ entries().length }} lignes</span>
 		</div>
 		<div class="console-actions">
 			@if (cancellable() && isRunning()) {
@@ -16,15 +16,42 @@
 			</button>
 		</div>
 	</header>
+	<nav class="source-filters" aria-label="Filtrer l’activité">
+		<button type="button" [class.active]="selectedSource() === 'all'" (click)="selectedSource.set('all')">Tout</button>
+		<button type="button" [class.active]="selectedSource() === 'action'" (click)="selectedSource.set('action')">Opérations</button>
+		<button type="button" [class.active]="selectedSource() === 'watch'" (click)="selectedSource.set('watch')">Démarrage et synchronisation</button>
+		<button type="button" [class.active]="selectedSource() === 'container'" (click)="selectedSource.set('container')">Application</button>
+	</nav>
 	@if (error(); as message) { <p class="error-message">{{ message }}</p> }
 	<div class="console-output" #console>
-		@for (entry of entries(); track $index) {
-			<div class="log-line" [class.error]="entry.stream === 'stderr'">
-				<span class="timestamp">{{ entry.timestamp | date:'HH:mm:ss' }}</span>
-				<span class="message">{{ entry.line }}</span>
-			</div>
+		@for (item of activityItems(); track item.key) {
+			@if (item.kind === 'operation') {
+				<details class="operation-entry" [class.warning]="item.severity === 'warning'" [class.error]="item.severity === 'error'" [open]="item.severity === 'error'">
+					<summary>
+						<span class="activity-icon"><app-lucide-icon [name]="item.severity === 'normal' ? 'scroll-text' : 'alert-triangle'" /></span>
+						<span class="activity-title">{{ operationLabel(item.operation) }}</span>
+						<span class="activity-meta">{{ item.entries.length }} lignes · détails techniques</span>
+						<span class="timestamp">{{ item.entries[0].timestamp | date:'HH:mm:ss' }}</span>
+					</summary>
+					<div class="operation-output">
+						@for (entry of item.entries; track $index) {
+							<div class="log-line">
+								<span class="timestamp">{{ entry.timestamp | date:'HH:mm:ss' }}</span>
+								<span class="stream-label">{{ entry.stream === 'stderr' ? 'stderr' : 'stdout' }}</span>
+								<span class="message">{{ entry.line }}</span>
+							</div>
+						}
+					</div>
+				</details>
+			} @else {
+				<div class="log-line activity-line" [class.warning]="item.severity === 'warning'" [class.error]="item.severity === 'error'">
+					<span class="timestamp">{{ item.entry.timestamp | date:'HH:mm:ss' }}</span>
+					<span class="source-label" [class.watch]="item.entry.source === 'watch'">{{ sourceLabel(item.entry.source) }}</span>
+					<span class="message">{{ item.entry.line }}</span>
+				</div>
+			}
 		} @empty {
-			<p class="empty-state">{{ isRunning() ? 'En attente des premiers messages…' : 'Aucun message pour le moment.' }}</p>
+			<p class="empty-state">{{ entries().length ? 'Aucun message dans cette catégorie.' : isRunning() ? 'En attente des premiers messages…' : 'Aucun message pour le moment.' }}</p>
 		}
 	</div>
 </section>

@@ -58,20 +58,3 @@
 		<div class="info-row"><span>Fichiers actifs</span><strong>{{ project().composeFiles.length }}</strong></div>
 	</aside>
 </div>
-<section class="monitoring-launcher">
-	<div>
-		<strong>Suivi de l’environnement</strong>
-		<p>Consultez les journaux et l’activité en temps réel dans un espace dédié.</p>
-	</div>
-	<button type="button" (click)="monitoringOpen.set(true)"><app-lucide-icon name="monitor" /> Ouvrir la supervision</button>
-</section>
-<div class="monitoring-overlay" [hidden]="!monitoringOpen()" role="dialog" aria-modal="true" aria-label="Supervision de l’environnement">
-		<header class="monitoring-header">
-			<div><span class="eyebrow">SUPERVISION</span><h2>{{ project().name }}</h2></div>
-			<button type="button" (click)="monitoringOpen.set(false)"><app-lucide-icon name="x" /> Fermer</button>
-		</header>
-		<div class="monitoring-content">
-			<app-compose-progress [projectDirectory]="project().directory" title="Démarrage et synchronisation" />
-			<app-compose-progress [projectDirectory]="project().directory" source="action" title="Activité des opérations" [isRunning]="busy()" [cancellable]="cancellable()" (cancelRequested)="cancelAction.emit()" />
-		</div>
-</div>

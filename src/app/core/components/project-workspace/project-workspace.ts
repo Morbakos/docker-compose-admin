@@ -1,16 +1,15 @@
-import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inject, input, output, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from "@angular/core";
 import { ServiceSelection } from "../service-selection/service-selection";
 import { ContainerList } from "../container-list/container-list";
 import { LogsPanel } from "../logs-panel/logs-panel";
 import type { ComposeProject, ComposeContainer } from "@bindings";
 import { ComposeAction, DockerService } from "@services";
-import { ComposeProgress } from "../compose-progress/compose-progress";
 import { LucideIcon } from "../lucide-icon/lucide-icon";
 import { findApplicationUrl, orderComposeFiles } from "./workspace-configuration";
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [ServiceSelection, ContainerList, LogsPanel, ComposeProgress, LucideIcon],
+	imports: [ServiceSelection, ContainerList, LogsPanel, LucideIcon],
 	selector: "app-project-workspace",
 	styleUrl: "./project-workspace.scss",
 	templateUrl: "./project-workspace.html",
@@ -36,7 +35,6 @@ export class ProjectWorkspace {
 	});
 	readonly projectAction = output<ComposeAction>();
 	readonly cancelAction = output<void>();
-	readonly monitoringOpen = signal(false);
 	readonly serviceToggle = output<string>();
 	readonly composeFilesChange = output<string[]>();
 	readonly selectAll = output<void>();
@@ -72,11 +70,6 @@ export class ProjectWorkspace {
 					}
 				});
 		});
-	}
-
-	@HostListener("document:keydown.escape")
-	closeMonitoringOnEscape(): void {
-		this.monitoringOpen.set(false);
 	}
 
 	purgeImages(): void {

@@ -25,6 +25,14 @@ describe("ActionConsole", () => {
 		fixture.nativeElement.querySelector(".clear-action").click();
 		expect(clear).toHaveBeenCalledOnce();
 		expect(fixture.componentInstance.entries()).toBe(entries);
+		expect(fixture.nativeElement.textContent).toContain("Construction");
+		fixture.nativeElement.querySelector('.source-filters button:nth-child(2)').click();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.textContent).toContain("image build failed");
+		expect(fixture.nativeElement.textContent).not.toContain("Aucun message dans cette catégorie");
+		fixture.nativeElement.querySelector('.source-filters button:nth-child(3)').click();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.textContent).toContain("Aucun message dans cette catégorie.");
 	});
 	it("exposes cancellation and toggles fullscreen on the console", async () => {
 		await TestBed.configureTestingModule({ imports: [ActionConsole] }).compileComponents();

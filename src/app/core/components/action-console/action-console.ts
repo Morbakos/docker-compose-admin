@@ -2,6 +2,7 @@ import { DatePipe } from "@angular/common";
 import {
 	afterRenderEffect,
 	ChangeDetectionStrategy,
+	computed,
 	Component,
 	ElementRef,
 	HostListener,
@@ -12,6 +13,7 @@ import {
 } from "@angular/core";
 import type { ComposeOutput } from "@services";
 import { LucideIcon } from "../lucide-icon/lucide-icon";
+import { groupConsoleEntries } from "./console-activity";
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,6 +32,12 @@ export class ActionConsole {
 	readonly clear = output<void>();
 	readonly cancelRequested = output<void>();
 	readonly fullscreen = signal(false);
+	readonly selectedSource = signal<"all" | ComposeOutput["source"]>("all");
+	readonly visibleEntries = computed(() => {
+		const source = this.selectedSource();
+		return source === "all" ? this.entries() : this.entries().filter((entry) => entry.source === source);
+	});
+	readonly activityItems = computed(() => groupConsoleEntries(this.visibleEntries()));
 
 	private readonly consoleElement = viewChild<ElementRef<HTMLElement>>("console");
 
@@ -40,6 +48,15 @@ export class ActionConsole {
 			const element = this.consoleElement()?.nativeElement;
 			if (element) element.scrollTop = element.scrollHeight;
 		});
+	}
+
+	sourceLabel(source: ComposeOutput["source"]): string {
+		return source === "container" ? "Application" : source === "watch" ? "Démarrage / Watch" : "Opération";
+	}
+
+	operationLabel(operation: string | undefined): string {
+		const labels: Record<string, string> = { build: "Construction", pull: "Récupération", stop: "Arrêt", purge: "Purge" };
+		return operation ? labels[operation] ?? operation : "";
 	}
 
 	toggleFullscreen(): void {

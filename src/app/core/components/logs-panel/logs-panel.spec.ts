@@ -36,11 +36,13 @@ describe("LogsPanel", () => {
 
 		expect(docker.startComposeLogs).toHaveBeenCalledWith("/work", "/work/app");
 		emit?.({ projectDirectory: "/work/other", source: "container", stream: "stdout", line: "ignored", timestamp: 1 });
-		emit?.({ projectDirectory: "/work/app", source: "watch", stream: "stdout", line: "ignored", timestamp: 2 });
-		emit?.({ projectDirectory: "/work/app", source: "container", stream: "stderr", line: "database unavailable", timestamp: 3 });
+		emit?.({ projectDirectory: "/work/app", source: "watch", stream: "stdout", line: "watch ready", timestamp: 2 });
+		emit?.({ projectDirectory: "/work/app", source: "action", operation: "build", stream: "stdout", line: "image built", timestamp: 3 });
+		emit?.({ projectDirectory: "/work/app", source: "container", stream: "stderr", line: "database unavailable", timestamp: 4 });
 
-		expect(fixture.componentInstance.lines().map((line) => line.line)).toEqual(["database unavailable"]);
-		expect(fixture.componentInstance.lines()[0]?.stream).toBe("stderr");
+		expect(fixture.componentInstance.lines().map((line) => line.line)).toEqual(["watch ready", "image built", "database unavailable"]);
+		expect(fixture.componentInstance.lines().map((line) => line.source)).toEqual(["watch", "action", "container"]);
+		expect(fixture.componentInstance.lines()[2]?.stream).toBe("stderr");
 
 		fixture.debugElement.query(By.directive(ActionConsole)).triggerEventHandler("clear", undefined);
 		expect(fixture.componentInstance.lines()).toEqual([]);

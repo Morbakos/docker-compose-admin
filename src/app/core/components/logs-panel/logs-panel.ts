@@ -31,7 +31,7 @@ export class LogsPanel {
 			this.error.set(null);
 
 			this.sse.listenComposeOutput((output) => {
-				this.lines.update((current) => appendComposeOutput(current, output, projectDirectory, "container"));
+				this.lines.update((current) => appendComposeOutput(current, output, projectDirectory, output.source));
 			}).then(async (stopListening) => {
 				if (cancelled) {
 					stopListening();
