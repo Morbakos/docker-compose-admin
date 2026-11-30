@@ -11,7 +11,8 @@
 		"tauri": "tauri",
 		"lint": "ng lint",
 		"format-lint": "bun format:fix && bun lint",
-		"test": "bun test tests && ng test --watch=false"
+		"test": "bun test tests && ng test --watch=false",
+		"visual:preview": "bun scripts/visual-preview.mjs"
 	},
 	"private": true,
 	"dependencies": {
@@ -36,9 +37,10 @@
 		"@tauri-apps/cli": "^2",
 		"angular-eslint": "22.8.0",
 		"eslint": "^10.14.0",
+		"jsdom": "^27.2.0",
+		"playwright": "^1.65.1",
 		"typescript": "~6.0.3",
 		"typescript-eslint": "8.72.2",
-		"jsdom": "^27.2.0",
 		"vitest": "^4.0.8"
 	}
 }
