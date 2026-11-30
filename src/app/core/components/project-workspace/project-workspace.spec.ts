@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { describe, expect, it, vi } from "vitest";
 import type { ComposeContainer, ComposeProject } from "@bindings";
-import { DockerService } from "@services";
+import { DockerService, SseService } from "@services";
 import { ProjectWorkspace } from "./project-workspace";
 
 const project: ComposeProject = {
@@ -37,13 +37,25 @@ describe("ProjectWorkspace", () => {
 		};
 		await TestBed.configureTestingModule({
 			imports: [ProjectWorkspace],
-			providers: [{ provide: DockerService, useValue: docker }],
+			providers: [
+				{ provide: DockerService, useValue: docker },
+				{ provide: SseService, useValue: { listenComposeOutput: vi.fn().mockResolvedValue(() => undefined) } },
+			],
 		}).compileComponents();
 
 		const fixture = TestBed.createComponent(ProjectWorkspace);
 		fixture.componentRef.setInput("project", project);
+		fixture.componentRef.setInput("cancellable", true);
 		fixture.detectChanges();
 		await vi.waitFor(() => expect(docker.getContainers).toHaveBeenCalledOnce());
+
+		const actionBar = fixture.nativeElement.querySelector(".action-bar") as HTMLElement;
+		expect(actionBar.querySelectorAll(".action-group-label")).toHaveLength(3);
+		expect(actionBar.textContent).toContain("Environnement");
+		expect(actionBar.textContent).toContain("Images");
+		expect(actionBar.textContent).toContain("Maintenance");
+		expect(actionBar.querySelector(".environment-actions .cancel-action")?.textContent).toContain("Annuler l’opération");
+		expect(actionBar.querySelector(".image-actions button")?.textContent).toContain("Construire");
 
 		expect(fixture.componentInstance.orderedComposeFiles()).toEqual([
 			"/work/example/compose.yaml",
@@ -69,7 +81,10 @@ describe("ProjectWorkspace", () => {
 		};
 		await TestBed.configureTestingModule({
 			imports: [ProjectWorkspace],
-			providers: [{ provide: DockerService, useValue: docker }],
+			providers: [
+				{ provide: DockerService, useValue: docker },
+				{ provide: SseService, useValue: { listenComposeOutput: vi.fn().mockResolvedValue(() => undefined) } },
+			],
 		}).compileComponents();
 
 		const fixture = TestBed.createComponent(ProjectWorkspace);
