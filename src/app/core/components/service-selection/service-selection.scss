@@ -2,9 +2,9 @@
 	display: block;
 }
 .services-card {
-	padding: 24px;
+	padding: 20px 22px;
 	border: 1px solid #dfe7f2;
-	border-radius: 16px;
+	border-radius: 14px;
 	background: #fff;
 	box-shadow: 0 5px 18px #233c5b08;
 }
@@ -57,28 +57,26 @@ h2 {
 }
 .service-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-	gap: 10px;
+	grid-template-columns: minmax(0, 1fr);
 }
 .service-choice {
 	display: flex;
 	min-width: 0;
 	align-items: center;
 	gap: 11px;
-	padding: 15px;
-	border: 1px solid #e2e8f1;
-	border-radius: 10px;
-	background: #fbfcfe;
+	padding: 10px 6px;
+	border: 0;
+	border-bottom: 1px solid #e8edf4;
+	border-radius: 0;
+	background: #fff;
 	cursor: pointer;
 	transition: 0.15s;
 }
 .service-choice:hover {
-	border-color: #a9c1e8;
 	background: #f7faff;
 }
 .service-choice.checked {
-	border-color: #8eafe4;
-	background: #f1f6ff;
+	background: #f8faff;
 }
 .service-choice input {
 	position: absolute;
