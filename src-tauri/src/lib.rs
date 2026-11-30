@@ -5,6 +5,7 @@ mod docker;
 mod project_manager;
 mod process_output;
 
+#[cfg(debug_assertions)]
 use specta_typescript::Typescript;
 use tauri_specta::{collect_commands, Builder};
 

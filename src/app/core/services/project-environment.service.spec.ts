@@ -91,13 +91,18 @@ describe("ProjectEnvironmentService", () => {
 		expect(environment.cancellableDirectory()).toBeNull();
 	});
 
-	it("purges project images without requiring a selected service or exposing cancellation", async () => {
-		const docker = { runAction: vi.fn().mockResolvedValue("Images purged") };
+	it("purges project images without requiring a selected service and supports cancellation", async () => {
+		const operation = deferred<string>();
+		const docker = { runAction: vi.fn().mockReturnValue(operation.promise), cancelComposeOperation: vi.fn().mockResolvedValue(undefined) };
 		const { environment, registry } = await setup(docker);
 		registry.projects.update((projects) => projects.map((item) => ({ ...item, selectedServices: [] })));
 
-		await environment.runAction("purge");
-
+		const running = environment.runAction("purge");
+		expect(environment.cancellableDirectory()).toBe(project.directory);
+		await environment.cancelAction();
+		expect(docker.cancelComposeOperation).toHaveBeenCalledWith(project.directory);
+		operation.resolve("Images purged");
+		await running;
 		expect(docker.runAction).toHaveBeenCalledWith(project.rootDirectory, project.directory, "purge", []);
 		expect(environment.notice()?.text).toBe("Images purged");
 		expect(environment.cancellableDirectory()).toBeNull();

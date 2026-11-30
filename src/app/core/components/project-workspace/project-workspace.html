@@ -40,8 +40,8 @@
 					</label>
 					@if (project().composeFiles.includes(file)) {
 						<div class="file-order-actions">
-							<button type="button" title="Monter" aria-label="Monter le fichier" [disabled]="project().composeFiles.indexOf(file) === 0" (click)="moveComposeFile(file, -1)">↑</button>
-							<button type="button" title="Descendre" aria-label="Descendre le fichier" [disabled]="project().composeFiles.indexOf(file) === project().composeFiles.length - 1" (click)="moveComposeFile(file, 1)">↓</button>
+							<button type="button" title="Monter" aria-label="Monter le fichier" [disabled]="project().composeFiles.indexOf(file) === 0" (click)="moveComposeFile(file, -1)"><app-lucide-icon name="chevron-up" /></button>
+							<button type="button" title="Descendre" aria-label="Descendre le fichier" [disabled]="project().composeFiles.indexOf(file) === project().composeFiles.length - 1" (click)="moveComposeFile(file, 1)"><app-lucide-icon name="chevron-down" /></button>
 						</div>
 					}
 				</div>
@@ -60,7 +60,7 @@
 <div class="monitoring-overlay" [hidden]="!monitoringOpen()" role="dialog" aria-modal="true" aria-label="Supervision de l’environnement">
 		<header class="monitoring-header">
 			<div><span class="eyebrow">SUPERVISION</span><h2>{{ project().name }}</h2></div>
-			<button type="button" (click)="monitoringOpen.set(false)">× Fermer</button>
+			<button type="button" (click)="monitoringOpen.set(false)"><app-lucide-icon name="x" /> Fermer</button>
 		</header>
 		<div class="monitoring-content">
 			<app-compose-progress [projectDirectory]="project().directory" title="Démarrage et synchronisation" />

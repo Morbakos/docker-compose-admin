@@ -64,7 +64,7 @@ export class ProjectEnvironmentService {
 		}
 
 		this.busyDirectory.set(project.directory);
-		if (action !== "start" && action !== "restart" && action !== "purge") this.cancellableDirectory.set(project.directory);
+		if (action !== "start" && action !== "restart") this.cancellableDirectory.set(project.directory);
 		this.setNotice("info", this.actionProgress(action, project.name));
 		try {
 			const result = await this.docker.runAction(project.rootDirectory, project.directory, action, services);

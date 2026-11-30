@@ -26,4 +26,21 @@ describe("ActionConsole", () => {
 		expect(clear).toHaveBeenCalledOnce();
 		expect(fixture.componentInstance.entries()).toBe(entries);
 	});
+	it("exposes cancellation and toggles fullscreen on the console", async () => {
+		await TestBed.configureTestingModule({ imports: [ActionConsole] }).compileComponents();
+		const fixture = TestBed.createComponent(ActionConsole);
+		fixture.componentRef.setInput("title", "Operation");
+		fixture.componentRef.setInput("entries", []);
+		fixture.componentRef.setInput("isRunning", true);
+		fixture.componentRef.setInput("cancellable", true);
+		fixture.detectChanges();
+		const cancel = vi.fn();
+		fixture.componentInstance.cancelRequested.subscribe(cancel);
+		fixture.nativeElement.querySelector(".cancel-action").click();
+		expect(cancel).toHaveBeenCalledOnce();
+		fixture.nativeElement.querySelector(".console-actions button:last-child").click();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector(".action-console").classList.contains("is-fullscreen")).toBe(true);
+	});
+
 });

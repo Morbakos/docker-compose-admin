@@ -532,17 +532,6 @@ fn run_docker_streaming(
     Ok(String::new())
 }
 
-fn output_text(output: Output) -> String {
-    let stdout = String::from_utf8_lossy(&output.stdout).trim().to_string();
-    let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
-
-    match (stdout.is_empty(), stderr.is_empty()) {
-        (false, false) => format!("{stdout}\n{stderr}"),
-        (false, true) => stdout,
-        (true, false) => stderr,
-        (true, true) => "Commande exécutée.".to_string(),
-    }
-}
 
 pub(crate) fn compose_services(
     project: &ComposeProject,

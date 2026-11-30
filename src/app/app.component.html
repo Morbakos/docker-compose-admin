@@ -21,11 +21,11 @@
 						(click)="selectProject(project.directory)" [disabled]="busyDirectory() !== null">
 						<span class="mini-status" [class.is-running]="isRunning(project)"></span>
 						<span>{{ project.name }}</span>
-						@if (!project.accessible) { <span title="Dossier introuvable">⚠</span> }
+						@if (!project.accessible) { <app-lucide-icon name="alert-triangle" title="Dossier introuvable" /> }
 					</button>
 					<button class="remove-project" type="button" title="Retirer de Compose Admin"
 						[attr.aria-label]="'Retirer ' + project.name + ' de Compose Admin'"
-						(click)="removeProject(project)" [disabled]="busyDirectory() !== null">×</button>
+						(click)="removeProject(project)" [disabled]="busyDirectory() !== null"><app-lucide-icon name="x" /></button>
 				</div>
 			} @empty {
 				<p class="sidebar-empty">Aucun projet enregistré</p>
@@ -81,7 +81,7 @@
 					type="button"
 					(click)="refreshProjects()"
 					[disabled]="scanning() || busyDirectory() !== null">
-					↻ Actualiser
+					<app-lucide-icon name="refresh-cw" /> Actualiser
 				</button>
 			</div>
 		</header>
@@ -98,7 +98,7 @@
 						type="button"
 						(click)="clearNotice()"
 						aria-label="Fermer le message">
-						×
+						<app-lucide-icon name="x" />
 					</button>
 				</div>
 			}
@@ -122,7 +122,7 @@
 				/>
 				} @else {
 					<div class="welcome-state">
-						<div class="welcome-icon">⚠</div>
+						<div class="welcome-icon"><app-lucide-icon name="alert-triangle" /></div>
 						<h1>Projet inaccessible</h1>
 						<p>Le dossier « {{ project.directory }} » est introuvable ou ne contient plus de configuration Compose reconnue.</p>
 						<button class="welcome-button" type="button" (click)="removeProject(project)">Retirer de Compose Admin</button>
@@ -130,13 +130,13 @@
 				}
 			} @else if (scanning()) {
 				<div class="welcome-state">
-					<div class="welcome-icon">◌</div>
+					<div class="welcome-icon"><app-lucide-icon name="loader-circle" /></div>
 					<h1>Analyse de votre projet…</h1>
 					<p>Recherche des fichiers de configuration.</p>
 				</div>
 			} @else {
 				<div class="welcome-state">
-					<div class="welcome-icon">▦</div>
+					<div class="welcome-icon"><app-lucide-icon name="layout-grid" /></div>
 					<span class="eyebrow">VOTRE ENVIRONNEMENT LOCAL</span>
 					<h1>Un espace dédié à votre application.</h1>
 					<p>
