@@ -43,7 +43,7 @@ fn configured_updater(app: &AppHandle) -> Result<tauri_plugin_updater::Updater, 
         .endpoints(vec![Url::parse(UPDATE_ENDPOINT).map_err(|error| error.to_string())?])
         .map_err(|error| error.to_string())?
         .build()
-        .map_err(|error| error.to_string())
+        .map_err(|error| crate::app_error::AppError::from(error.to_string()))
 }
 
 #[tauri::command]
