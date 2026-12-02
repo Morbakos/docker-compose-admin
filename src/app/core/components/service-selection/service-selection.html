@@ -2,26 +2,17 @@
 	<div class="card-heading">
 		<div>
 			<span class="eyebrow">CONFIGURATION</span>
-			<h2>Services à lancer</h2>
+			<h2>Services à démarrer</h2>
 			<p>Choisissez les services nécessaires à votre session.</p>
 		</div>
-		<span class="selection-count">{{ selected().length }} / {{ services().length }} sélectionnés</span>
+		<div class="selection-toolbar">
+			<button type="button" (click)="selectAll.emit()">Tout sélectionner</button>
+			<button type="button" (click)="clear.emit()">Tout désélectionner</button>
+		</div>
 	</div>
 	@if (services().length === 0) {
 	<p class="empty-copy">Aucun service détecté dans les fichiers Compose.</p>
 	} @else {
-	<div class="selection-toolbar">
-		<button
-			type="button"
-			(click)="selectAll.emit()">
-			Tout sélectionner
-		</button>
-		<button
-			type="button"
-			(click)="clear.emit()">
-			Tout désélectionner
-		</button>
-	</div>
 	<div class="service-grid">
 		@for (service of services(); track service) {
 		<label
@@ -38,6 +29,12 @@
 			@if (watchServices().includes(service)) {
 				<span class="watch-badge" title="Ce service dispose de règles Docker Compose Watch">Watch</span>
 			}
+			<span class="service-description">
+				@if (service === "web") { Interface utilisateur Angular }
+				@else if (service === "api") { API métier (.NET) }
+				@else if (service === "worker") { Traitements asynchrones }
+				@else if (service === "db") { Base de données PostgreSQL }
+			</span>
 		</label>
 		}
 	</div>

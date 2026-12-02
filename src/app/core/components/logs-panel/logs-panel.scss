@@ -1,4 +1,14 @@
 :host {
 	display: block;
 	min-width: 0;
+	--border: #e5eaf1;
+	--surface: #fff;
+	--text: #33445d;
+	--muted: #8796aa;
+	--console-output-max-height: 110px;
+}
+
+@media (min-width: 761px) {
+	:host { --console-output-max-height: 145px; }
+	.console-tab-content .action-console { position: relative; }
 }

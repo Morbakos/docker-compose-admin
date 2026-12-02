@@ -20,16 +20,43 @@ export class ProjectWorkspace {
 		const project = this.project();
 		return orderComposeFiles(project.availableComposeFiles, project.composeFiles);
 	});
+	readonly showAllComposeFiles = signal(true);
+	readonly visibleComposeFiles = computed(() =>
+		this.showAllComposeFiles() ? this.orderedComposeFiles() : this.project().composeFiles,
+	);
 	readonly containers = signal<ComposeContainer[]>([]);
+	readonly consoleTab = signal<"logs" | "services" | "resources" | "details">("logs");
+	readonly runningContainers = computed(() => this.containers().filter((container) => container.state === "running"));
+	readonly resourceSummary = computed(() => {
+		const containers = this.runningContainers();
+		return {
+			measured: containers.filter((container) => container.cpu !== null || container.memory !== null).length,
+			total: containers.length,
+		};
+	});
 	readonly containersLoading = signal(false);
 	private readonly loadedContainerDirectories = signal(new Set<string>());
-	readonly initialContainersLoading = computed(() => this.containersLoading() && !this.loadedContainerDirectories().has(this.project().directory));
+	readonly initialContainersLoading = computed(
+		() => this.containersLoading() && !this.loadedContainerDirectories().has(this.project().directory),
+	);
 	readonly containerLoadError = output<string>();
 	private readonly docker = inject(DockerService);
 	readonly selectedServices = input<string[]>([]);
 	readonly watchServices = input<string[]>([]);
 	readonly busy = input(false);
 	readonly cancellable = input(false);
+	readonly activeComposeFiles = computed(() => this.project().composeFiles);
+
+	isPrimaryComposeFile(file: string): boolean {
+		const name = file.split(/[\\/]/).at(-1);
+		return (
+			name === "compose.yaml" ||
+			name === "compose.yml" ||
+			name === "docker-compose.yaml" ||
+			name === "docker-compose.yml"
+		);
+	}
+
 	readonly applicationUrl = computed(() => {
 		return findApplicationUrl(this.containers());
 	});
@@ -49,23 +76,29 @@ export class ProjectWorkspace {
 		effect((onCleanup) => {
 			const project = this.project();
 			let cancelled = false;
-			onCleanup(() => { cancelled = true; });
+			onCleanup(() => {
+				cancelled = true;
+			});
 			this.containers.set([]);
 			if (!project.accessible) {
 				this.containersLoading.set(false);
 				return;
 			}
 			this.containersLoading.set(true);
-			void this.docker.getContainers(project.rootDirectory, project.directory)
+			void this.docker
+				.getContainers(project.rootDirectory, project.directory)
 				.then((containers) => {
 					if (!cancelled) this.containers.set(containers);
 				})
 				.catch((error: unknown) => {
-					if (!cancelled) this.containerLoadError.emit(error instanceof Error ? error.message : String(error));
+					if (!cancelled)
+						this.containerLoadError.emit(error instanceof Error ? error.message : String(error));
 				})
 				.finally(() => {
 					if (!cancelled) {
-						this.loadedContainerDirectories.update((directories) => new Set(directories).add(project.directory));
+						this.loadedContainerDirectories.update((directories) =>
+							new Set(directories).add(project.directory),
+						);
 						this.containersLoading.set(false);
 					}
 				});
@@ -75,13 +108,24 @@ export class ProjectWorkspace {
 	purgeImages(): void {
 		const project = this.project();
 		if (project.status === "running" || this.busy()) return;
-		if (!window.confirm("Purger « " + project.name + " » ? Les conteneurs et le réseau Compose seront supprimés avec toutes les images utilisées par ce projet. Les volumes (et leurs données) seront conservés. Les images partagées peuvent aussi être utilisées par d’autres projets.")) return;
+		if (
+			!window.confirm(
+				"Purger « " +
+					project.name +
+					" » ? Les conteneurs et le réseau Compose seront supprimés avec toutes les images utilisées par ce projet. Les volumes (et leurs données) seront conservés. Les images partagées peuvent aussi être utilisées par d’autres projets.",
+			)
+		)
+			return;
 		this.projectAction.emit("purge");
 	}
 
 	openApp(): void {
 		const url = this.applicationUrl();
 		if (url) this.openApplication.emit(url);
+	}
+
+	toggleComposeFileVisibility(): void {
+		this.showAllComposeFiles.update((showAll) => !showAll);
 	}
 
 	toggleComposeFile(file: string, checked: boolean): void {

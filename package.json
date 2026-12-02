@@ -12,7 +12,8 @@
 		"lint": "ng lint",
 		"format-lint": "bun format:fix && bun lint",
 		"test": "bun test tests && ng test --watch=false",
-		"visual:preview": "bun scripts/visual-preview.mjs"
+		"visual:preview": "bun scripts/visual-preview.mjs",
+		"visual:test": "bun scripts/visual-preview.mjs --assert-reference"
 	},
 	"private": true,
 	"dependencies": {

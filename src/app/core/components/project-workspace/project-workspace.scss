@@ -95,14 +95,14 @@ h1 {
 .action-bar .action-group-buttons button { white-space: nowrap; }
 .action-bar .cancel-action { display: inline-flex; align-items: center; gap: 7px; border-color: #efc8c3; color: #a33f38; background: #fff3f1; }
 .action-bar button {
-	min-height: 39px;
-	padding: 0 14px;
+	min-height: 34px;
+	padding: 0 8px;
 	border: 1px solid #e0e7f0;
 	border-radius: 8px;
 	color: #596a82;
 	background: #fff;
 	font: inherit;
-	font-size: 13px;
+	font-size: 12px;
 	font-weight: 650;
 	cursor: pointer;
 }
@@ -139,7 +139,7 @@ h1 {
 	gap: 18px;
 	align-items: stretch;
 }
-.project-info {
+.compose-panel {
 	padding: 21px;
 	border: 1px solid #e5eaf1;
 	border-radius: 14px;
@@ -246,3 +246,6 @@ h1 {
 	.action-group-buttons button { flex: 1; }
 	.action-bar > .open-app { flex: 1 1 100%; margin: 0; }
 }
+
+
+:host { gap: 8px; }

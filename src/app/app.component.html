@@ -4,14 +4,15 @@
 			<div
 				class="brand-mark"
 				aria-hidden="true">
-				<app-lucide-icon name="layers" />
+				<app-lucide-icon name="box" />
 			</div>
 			<div><strong>Compose Admin</strong><span>Environnement local</span></div>
 		</div>
-		<div class="sidebar-label">
-			MES PROJETS <span class="project-count">{{ projects().length }}</span>
-		</div>
-		<div class="sidebar-projects">
+		<nav class="sidebar-navigation" aria-label="Navigation principale">
+			<a class="nav-item active" href="#workspace"><app-lucide-icon name="play" /> Environnement</a>
+			<details class="sidebar-project-menu">
+				<summary class="nav-item"><app-lucide-icon name="layout-grid" /> Projets <span class="project-count">{{ projects().length }}</span></summary>
+				<div class="sidebar-projects" id="projects">
 			@for (project of projects(); track project.directory) {
 				<div class="sidebar-project-entry">
 					<button
@@ -30,14 +31,17 @@
 			} @empty {
 				<p class="sidebar-empty">Aucun projet enregistré</p>
 			}
-		</div>
-		<button
-			class="add-project"
+				</div>
+				<button
+					class="add-project"
 			type="button"
 			(click)="chooseDirectory()"
-			[disabled]="choosingDirectory() || busyDirectory() !== null">
-			<app-lucide-icon name="plus" /> Ajouter un projet
-		</button>
+					[disabled]="choosingDirectory() || busyDirectory() !== null">
+					<app-lucide-icon name="plus" /> Ajouter un projet
+				</button>
+			</details>
+			<span class="nav-item is-disabled" aria-disabled="true" title="Préférences non disponibles pour le moment"><app-lucide-icon name="settings" /> Préférences</span>
+		</nav>
 		<div class="sidebar-footer">
 			<span
 				class="connection-indicator"
@@ -104,7 +108,7 @@
 			}
 			@if (selectedProject(); as project) {
 				@if (project.accessible) {
-				<app-project-workspace
+				<app-project-workspace id="workspace"
 					[project]="project"
 					[selectedServices]="selectedServices()"
 					[watchServices]="project.watchServices"

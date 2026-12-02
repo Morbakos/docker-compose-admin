@@ -21,6 +21,25 @@ describe("ServiceSelection", () => {
 		fixture.destroy();
 	});
 
+	it("shows the reference descriptions for known demo services", async () => {
+		await TestBed.configureTestingModule({ imports: [ServiceSelection] }).compileComponents();
+		const fixture = TestBed.createComponent(ServiceSelection);
+		fixture.componentRef.setInput("services", ["web", "api", "worker", "db"]);
+		fixture.componentRef.setInput("selected", ["web", "api", "db"]);
+		fixture.componentRef.setInput("watchServices", ["web"]);
+		fixture.detectChanges();
+
+		const descriptions = [...fixture.nativeElement.querySelectorAll(".service-description")]
+			.map((element: Element) => element.textContent?.trim());
+		expect(descriptions).toEqual([
+			"Interface utilisateur Angular",
+			"API métier (.NET)",
+			"Traitements asynchrones",
+			"Base de données PostgreSQL",
+		]);
+		fixture.destroy();
+	});
+
 	it("emits select-all and clear actions", async () => {
 		await TestBed.configureTestingModule({ imports: [ServiceSelection] }).compileComponents();
 		const fixture = TestBed.createComponent(ServiceSelection);

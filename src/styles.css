@@ -1,3 +1,5 @@
+@import "./styles/workspace-reference.css";
+
 /* Global typography */
 :root {
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -1406,4 +1408,1265 @@ app-root {
 .new-shell .add-project app-lucide-icon {
 	width: 16px;
 	height: 16px;
+}
+
+/* Compose Admin light workspace design */
+:root {
+	color-scheme: light;
+	--ca-ink: #20304a;
+	--ca-muted: #78879d;
+	--ca-line: #e4eaf2;
+	--ca-blue: #3269c8;
+	--ca-blue-soft: #edf4ff;
+	--ca-panel: #fff;
+}
+body,
+.app-shell {
+	background: #f4f7fc;
+	color: var(--ca-ink);
+}
+.sidebar {
+	width: 238px;
+	padding: 25px 16px 18px;
+	color: #536782;
+	background: #eaf1fb;
+	border-right: 1px solid #dfe8f4;
+}
+.brand {
+	padding-bottom: 30px;
+}
+.brand strong {
+	color: #233653;
+}
+.brand span {
+	color: #8091aa;
+}
+.brand-mark {
+	background: #3269c8;
+}
+.sidebar-label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	color: #8191a8;
+	padding: 0 10px 12px;
+}
+.project-count {
+	display: grid;
+	place-items: center;
+	min-width: 21px;
+	height: 21px;
+	border-radius: 7px;
+	color: #58739d;
+	background: #dce8f8;
+	letter-spacing: 0;
+}
+.sidebar-projects {
+	gap: 5px;
+}
+.sidebar-project-entry {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.sidebar-project {
+	min-width: 0;
+	color: #60728c;
+}
+.sidebar-project:hover,
+.sidebar-project.current {
+	color: #285bb0;
+	background: #dce9fb;
+}
+.remove-project {
+	display: grid;
+	width: 27px;
+	height: 27px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 0;
+	border-radius: 7px;
+	color: #8a9ab0;
+	background: transparent;
+	cursor: pointer;
+}
+.remove-project:hover {
+	color: #a54c4c;
+	background: #f9e9e9;
+}
+.add-project {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 14px 2px;
+	min-height: 39px;
+	border: 1px dashed #b7c9e2;
+	border-radius: 9px;
+	color: #3768b5;
+	background: #f4f8fe;
+	font: 600 12px inherit;
+	cursor: pointer;
+}
+.sidebar-footer {
+	border-color: #d6e1ef;
+}
+.connection-copy strong {
+	color: #344965;
+}
+.connection-copy span {
+	color: #7588a3;
+}
+.connection-indicator.is-connected {
+	background: #35ae7b;
+	box-shadow: 0 0 0 3px #35ae7b20;
+}
+.app-build-info {
+	display: grid;
+	gap: 3px;
+	margin-top: 12px;
+	padding: 12px 4px 0;
+	border-top: 1px solid #d6e1ef;
+	color: #73849d;
+	font-size: 11px;
+}
+.app-build-info strong {
+	color: #405674;
+	font-size: 12px;
+}
+.app-build-info button {
+	justify-self: start;
+	margin-top: 5px;
+	border: 0;
+	color: #3269c8;
+	background: transparent;
+	cursor: pointer;
+}
+.main-shell {
+	width: calc(100% - 238px);
+	margin-left: 238px;
+}
+.topbar {
+	min-height: 62px;
+	padding: 0 34px;
+	background: #fff;
+}
+.new-content {
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 28px 34px 22px;
+}
+.refresh-button {
+	border-radius: 8px;
+}
+.page-footer {
+	color: #98a5b7;
+}
+@media (max-width: 900px) {
+	.sidebar {
+		width: 205px;
+		padding-inline: 12px;
+	}
+	.main-shell {
+		width: calc(100% - 205px);
+		margin-left: 205px;
+	}
+	.topbar {
+		padding-inline: 22px;
+	}
+	.new-content {
+		padding: 22px;
+	}
+}
+@media (max-width: 640px) {
+	.app-shell {
+		display: block;
+	}
+	.sidebar {
+		position: relative;
+		inset: auto;
+		width: auto;
+		min-height: 0;
+		padding: 12px 14px;
+	}
+	.brand {
+		padding: 0 4px 12px;
+	}
+	.brand-mark {
+		width: 34px;
+		height: 34px;
+	}
+	.sidebar-label {
+		padding: 5px 5px 7px;
+	}
+	.sidebar-projects {
+		display: flex;
+		overflow-x: auto;
+		padding-bottom: 4px;
+	}
+	.sidebar-project-entry {
+		flex: 0 0 auto;
+	}
+	.sidebar-project {
+		width: auto;
+		max-width: 190px;
+	}
+	.add-project {
+		margin: 7px 0;
+	}
+	.sidebar-footer,
+	.app-build-info {
+		display: none;
+	}
+	.main-shell {
+		width: 100%;
+		margin: 0;
+		min-height: 0;
+	}
+	.topbar {
+		min-height: 54px;
+		padding: 0 14px;
+	}
+	.breadcrumb {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.new-content {
+		padding: 18px 13px;
+	}
+	.local-badge {
+		display: none;
+	}
+}
+
+/* Workspace supervision panels */
+
+.project-title .project-path {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: #8392a8;
+	font-size: 12px;
+}
+.workspace-console {
+	overflow: hidden;
+	border: 1px solid #e2e9f2;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 3px 12px #29466b08;
+}
+.workspace-console-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 19px 21px 14px;
+}
+.workspace-console-heading h2 {
+	margin: 4px 0 2px;
+	color: #263750;
+	font-size: 17px;
+}
+.workspace-console-heading p {
+	margin: 0;
+	color: #8997aa;
+	font-size: 12px;
+}
+.workspace-console-heading .eyebrow {
+	color: #7c91b0;
+	font-size: 9px;
+}
+.console-live {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	color: #72839b;
+	font-size: 11px;
+	white-space: nowrap;
+}
+.console-live i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #40b780;
+}
+.console-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 0 18px;
+	border-bottom: 1px solid #e6ecf3;
+}
+.console-tabs button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 43px;
+	padding: 0 13px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	color: #7c8ba0;
+	background: transparent;
+	font: 600 12px inherit;
+	cursor: pointer;
+}
+.console-tabs button.active {
+	border-bottom-color: #3972cf;
+	color: #2f65bd;
+}
+.console-tabs button span {
+	display: grid;
+	min-width: 18px;
+	height: 18px;
+	place-items: center;
+	border-radius: 6px;
+	color: #7286a4;
+	background: #edf2f8;
+	font-size: 10px;
+}
+.console-tab-content {
+	min-height: 180px;
+}
+.console-tab-content > app-logs-panel,
+.console-tab-content > app-container-list {
+	display: block;
+	padding: 12px 16px 16px;
+}
+.console-tab-content .action-console {
+	border: 0;
+	border-radius: 0;
+	background: #fff;
+	color: #33445d;
+}
+.console-tab-content .console-header {
+	padding: 8px 2px 12px;
+	border-bottom: 1px solid #edf1f6;
+}
+.console-tab-content .console-title > span {
+	color: #8b99ac;
+}
+.console-tab-content .source-filters {
+	padding: 10px 2px;
+	border: 0;
+}
+.console-tab-content .source-filters button {
+	border-color: #e4eaf2;
+	color: #78879c;
+	background: #fff;
+}
+.console-tab-content .source-filters button.active {
+	border-color: #d4e2f8;
+	color: #3269c8;
+	background: #eff5ff;
+}
+.console-tab-content .console-actions button {
+	border-color: #e2e8f0;
+	color: #60718a;
+}
+.console-tab-content .console-output {
+	max-height: 260px;
+	padding: 12px 3px;
+	color: #40516a;
+	background: #f8fafd;
+	border-radius: 8px;
+}
+.console-tab-content .timestamp,
+.console-tab-content .stream-label {
+	color: #8796aa;
+}
+.console-tab-content .operation-entry {
+	border-color: #e5ebf3;
+	background: #fff;
+}
+.resource-view,
+.details-view {
+	padding: 18px 21px 20px;
+}
+.resource-summary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+.resource-summary article {
+	display: grid;
+	gap: 7px;
+	padding: 13px 15px;
+	border: 1px solid #e8edf4;
+	border-radius: 10px;
+	background: #fbfcfe;
+}
+.resource-summary article > span {
+	color: #8291a6;
+	font-size: 11px;
+}
+.resource-summary strong {
+	color: #2c4262;
+	font-size: 22px;
+}
+.resource-summary small {
+	color: #91a0b3;
+	font-size: 12px;
+	font-weight: 500;
+}
+.resource-table {
+	border: 1px solid #e8edf4;
+	border-radius: 9px;
+	overflow: hidden;
+}
+.resource-row {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr 1fr;
+	gap: 12px;
+	padding: 10px 13px;
+	border-top: 1px solid #edf1f6;
+	color: #596b84;
+	font-size: 12px;
+}
+.resource-row:first-child {
+	border-top: 0;
+}
+.resource-row strong {
+	color: #344862;
+}
+.resource-head {
+	color: #8493a8;
+	background: #f7f9fc;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+.resource-note,
+.details-view > p {
+	margin: 13px 0 0;
+	color: #8a98ab;
+	font-size: 11px;
+}
+.tab-empty {
+	padding: 14px;
+	border-radius: 8px;
+	color: #7f8ea3;
+	background: #f7f9fc;
+	font-size: 12px;
+}
+.details-view h3 {
+	margin: 0 0 12px;
+	color: #30435e;
+	font-size: 14px;
+}
+.details-view dl {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 24px;
+	margin: 0;
+}
+.details-view dl > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #edf1f6;
+	font-size: 12px;
+}
+.details-view dt {
+	color: #8391a5;
+}
+.details-view dd {
+	margin: 0;
+	color: #405571;
+	font-weight: 600;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+	.workspace-console-heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+	.console-tabs {
+		overflow-x: auto;
+		padding: 0 9px;
+	}
+	.console-tabs button {
+		flex: 0 0 auto;
+		padding-inline: 9px;
+	}
+	.resource-summary,
+	.details-view dl {
+		grid-template-columns: 1fr;
+	}
+	.resource-row {
+		grid-template-columns: 1.1fr 0.8fr 1fr;
+		gap: 7px;
+		padding-inline: 9px;
+		font-size: 11px;
+	}
+	.console-tab-content > app-logs-panel,
+	.console-tab-content > app-container-list {
+		padding: 8px;
+	}
+	.console-tab-content .console-header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+	.console-tab-content .console-actions {
+		flex-wrap: wrap;
+	}
+}
+@media (max-width: 640px) {
+	.new-shell .sidebar {
+		width: auto;
+		align-items: stretch;
+		padding: 12px 14px;
+	}
+	.new-shell .brand {
+		padding: 0 4px 12px;
+	}
+	.new-shell .brand > div:last-child {
+		display: block;
+	}
+	.new-shell .sidebar-label {
+		display: flex;
+	}
+	.new-shell .sidebar-projects {
+		display: flex;
+		flex-direction: row;
+		overflow-x: auto;
+	}
+	.new-shell .add-project {
+		display: flex;
+	}
+}
+.console-tabs {
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+.console-tabs button {
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+}
+.add-project {
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.compose-file-choice label {
+	flex: 1;
+}
+.compose-order {
+	display: grid;
+	width: 21px;
+	height: 21px;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 6px;
+	color: #3269c8;
+	background: #e8f0fd;
+	font-size: 10px;
+	font-weight: 750;
+}
+.compose-order.inactive {
+	color: #a0adbd;
+	background: #f0f3f7;
+}
+.compose-file-name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.primary-file-badge {
+	flex: 0 0 auto;
+	padding: 3px 6px;
+	border-radius: 5px;
+	color: #597493;
+	background: #eef3f8;
+	font-size: 9px;
+	font-weight: 700;
+}
+.details-view .details-wide {
+	grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+	.new-shell .sidebar-project.current {
+		color: #285bb0;
+		background: #dce9fb;
+	}
+}
+
+.details-compose-files {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding-left: 20px;
+	text-align: left;
+}
+.details-compose-files li {
+	overflow-wrap: anywhere;
+	padding-left: 4px;
+}
+
+/* Action group cards */
+
+.action-group {
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid #e8edf5;
+	border-radius: 10px;
+	background: #fbfcfe;
+}
+.action-group:last-of-type {
+	border-right: 1px solid #e8edf5;
+}
+.action-group-label {
+	color: #8292a8;
+}
+
+/* Action group cards */
+.action-group { min-width: 0; padding: 10px 12px; border: 1px solid #e8edf5; border-radius: 10px; background: #fbfcfe; }
+.action-group:last-of-type { border-right: 1px solid #e8edf5; }
+.action-group-label { color: #8292a8; }
+
+/* Keep the workspace overview and its console visible without wasting vertical space. */
+.new-content {
+	padding-top: 22px;
+	padding-bottom: 16px;
+}
+
+@media (min-width: 761px) {
+	app-project-workspace {
+		gap: 14px;
+	}
+
+	app-project-workspace .project-header {
+		min-height: 0;
+	}
+
+	app-project-workspace .project-icon {
+		width: 46px;
+		height: 46px;
+		font-size: 23px;
+	}
+
+	app-project-workspace .project-title h1 {
+		font-size: 25px;
+	}
+
+	app-project-workspace .action-bar {
+		gap: 8px;
+		padding: 10px;
+	}
+
+	app-project-workspace .action-group {
+		gap: 5px;
+		padding-right: 10px;
+	}
+
+	app-project-workspace .action-bar button {
+		min-height: 34px;
+		padding-inline: 10px;
+		font-size: 12px;
+	}
+
+	app-project-workspace .workspace-configuration {
+		gap: 14px;
+	}
+
+	app-project-workspace .services-card,
+	app-project-workspace .compose-panel {
+		padding: 15px 17px;
+	}
+
+	app-project-workspace .services-card h2 {
+		font-size: 18px;
+	}
+
+	app-project-workspace .services-card .card-heading p {
+		font-size: 12px;
+	}
+
+	app-project-workspace .selection-toolbar {
+		gap: 12px;
+		margin: 12px 0 7px;
+	}
+
+	app-project-workspace .service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 14px;
+	}
+
+	app-project-workspace .service-choice {
+		gap: 8px;
+		padding: 7px 4px;
+	}
+
+	app-project-workspace .service-name {
+		font-size: 12px;
+	}
+
+	app-project-workspace .compose-panel h2 {
+		margin-bottom: 10px;
+		font-size: 16px;
+	}
+
+	app-project-workspace .compose-help {
+		margin-bottom: 9px;
+		font-size: 11px;
+	}
+
+	app-project-workspace .compose-file-list {
+		gap: 5px;
+		margin-bottom: 9px;
+	}
+
+	app-project-workspace .compose-file-choice {
+		padding: 5px 7px;
+	}
+
+	app-project-workspace .workspace-console-heading {
+		padding: 12px 18px 9px;
+	}
+
+	app-project-workspace .workspace-console-heading h2 {
+		font-size: 16px;
+	}
+
+	app-project-workspace .console-tabs button {
+		min-height: 38px;
+	}
+
+	app-project-workspace .console-tab-content {
+		min-height: 0;
+	}
+
+	app-project-workspace .console-tab-content > app-logs-panel {
+		padding: 8px 12px 10px;
+	}
+
+	app-project-workspace .console-tab-content .console-header {
+		padding: 5px 2px 8px;
+	}
+
+	app-project-workspace .console-tab-content .source-filters {
+		padding: 7px 2px;
+	}
+
+	app-project-workspace .console-tab-content .console-output {
+		max-height: 150px;
+		padding-block: 8px;
+	}
+}
+
+@media (max-width: 760px) {
+	.new-content {
+		padding: 20px 16px 16px;
+	}
+
+	app-project-workspace .service-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (min-width: 761px) {
+	app-project-workspace .action-bar {
+		padding: 7px;
+	}
+
+	app-project-workspace .action-group {
+		padding: 6px 9px;
+	}
+
+	app-project-workspace .action-bar button {
+		min-height: 32px;
+	}
+
+	app-project-workspace .console-tab-content .console-output {
+		max-height: 110px;
+	}
+}
+
+@media (min-width: 761px) {
+	app-project-workspace .workspace-console-heading {
+		padding: 9px 18px 7px;
+	}
+
+	app-project-workspace .workspace-console-heading h2 {
+		margin: 1px 0 0;
+	}
+
+	app-project-workspace .workspace-console-heading p {
+		font-size: 11px;
+		line-height: 1.25;
+	}
+
+	app-project-workspace .console-tab-content .console-output {
+		max-height: 90px;
+	}
+}
+
+@media (min-width: 761px) {
+	app-project-workspace .action-bar { gap: 8px; padding: 7px; }
+	app-project-workspace .action-bar .action-group { gap: 4px; padding: 5px 8px; }
+	app-project-workspace .action-bar .action-group-buttons button { min-height: 32px; padding-inline: 9px; font-size: 12px; }
+	app-project-workspace .compose-panel { padding: 15px 17px; }
+}
+
+@media (min-width: 761px) and (max-width: 1180px) {
+	app-project-workspace .action-bar .action-group {
+		padding-inline: 6px;
+	}
+
+	app-project-workspace .action-bar .action-group-buttons button {
+		padding-inline: 6px;
+		font-size: 11px;
+	}
+
+	app-project-workspace .action-bar > .open-app {
+		padding-inline: 8px;
+		font-size: 11px;
+	}
+
+	app-project-workspace .action-spacer {
+		display: none;
+	}
+}
+
+@media (min-width: 761px) {
+	.new-main .topbar { display: none; }
+	.new-content .page-footer { display: none; }
+}
+
+@media (min-width: 761px) {
+	.new-shell .sidebar {
+		box-sizing: border-box;
+		width: 195px;
+		padding: 16px 10px 12px;
+	}
+	.new-shell .brand { gap: 9px; padding: 0 4px 22px; }
+	.new-shell .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
+	.new-shell .brand strong { font-size: 13px; }
+	.new-shell .brand span { font-size: 10px; }
+	.new-shell .sidebar-label { padding: 0 7px 8px; font-size: 9px; }
+	.new-shell .sidebar-project { min-height: 34px; padding: 7px 8px; font-size: 11px; }
+	.new-shell .add-project { margin: 8px 0; min-height: 31px; padding: 7px; font-size: 10px; }
+	.new-main { box-sizing: border-box; width: calc(100% - 195px); margin-left: 195px; }
+	.new-content { max-width: none; padding: 12px 14px 14px; }
+}
+
+/* Sidebar navigation from the approved Compose Admin reference. */
+@media (min-width: 761px) {
+  .new-shell .sidebar { width: 160px; padding: 14px 10px 12px; }
+  .new-main { width: calc(100% - 160px); margin-left: 160px; }
+  .new-shell .brand { gap: 8px; padding: 0 4px 20px; }
+  .new-shell .brand strong { font-size: 12px; }
+  .new-shell .brand span { font-size: 9px; }
+  .sidebar-navigation { display: grid; gap: 3px; margin-bottom: 16px; }
+  .sidebar-project-menu { min-width: 0; }
+  .sidebar-project-menu > summary { list-style: none; cursor: pointer; }
+  .sidebar-project-menu > summary::-webkit-details-marker { display: none; }
+  .sidebar-project-menu[open] .sidebar-projects { display: grid; margin: 4px 0; }
+  .sidebar-project-menu .add-project { width: 100%; }
+  .sidebar-navigation .nav-item {
+    display: flex; min-height: 34px; align-items: center; gap: 8px;
+    padding: 7px 8px; border-radius: 7px; color: #536985;
+    background: transparent; font-size: 11px; text-decoration: none;
+  }
+  .sidebar-navigation .nav-item app-lucide-icon { width: 15px; height: 15px; }
+  .sidebar-navigation .nav-item.active { color: #245eb9; background: #dce9fb; font-weight: 700; }
+  .sidebar-navigation .nav-item.is-disabled { opacity: .65; cursor: default; }
+  .sidebar-navigation .nav-item { min-width: 0; white-space: nowrap; }
+  .sidebar-navigation .project-count { margin-left: auto; min-width: 16px; height: 16px; font-size: 9px; }
+  .new-shell .sidebar-label { padding: 0 8px 8px; font-size: 9px; }
+  .new-shell .sidebar-project { min-height: 32px; font-size: 11px; }
+}
+
+
+@media (max-width: 640px) {
+  .app-shell, .main-shell, .new-main, .new-content { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; }
+  app-project-workspace { display: grid; min-width: 0; }
+  .workspace-configuration, .workspace-console, .action-bar, .project-header { min-width: 0; max-width: 100%; }
+}
+
+
+/* Approved workspace composition, scoped to the workspace component. */
+
+/* Match the approved compact workspace composition. */
+@media (min-width: 761px) {
+  app-project-workspace { gap: 4px; }
+  app-project-workspace .project-header { min-height: 38px; }
+  app-project-workspace .project-icon { width: 36px; height: 36px; }
+  app-project-workspace h1 { font-size: 20px; }
+  app-project-workspace .action-bar {
+    min-height: 48px;
+    padding: 4px 7px;
+    gap: 0;
+    border-radius: 7px;
+    box-shadow: none;
+  }
+  app-project-workspace .action-group {
+    padding: 3px 12px;
+    border: 0;
+    border-right: 1px solid #e8edf4;
+    border-radius: 0;
+    background: transparent;
+  }
+  app-project-workspace .action-group:last-of-type { border-right: 0; }
+  app-project-workspace .action-group-label { font-size: 9px; letter-spacing: .45px; }
+  app-project-workspace .action-group-buttons { gap: 5px; }
+  app-project-workspace .action-bar button { min-height: 29px; padding-inline: 8px; font-size: 10px; }
+  app-project-workspace .environment-status-banner { min-height: 36px; }
+  app-project-workspace .workspace-configuration { grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 10px; }
+  app-project-workspace .compose-panel { padding: 7px 9px; border-radius: 8px; box-shadow: none; }
+  app-project-workspace .compose-panel h2 { margin: 0 0 3px; font-size: 13px; }
+  app-project-workspace .compose-help { margin: 0 0 3px; font-size: 9px; }
+  app-project-workspace .compose-file-list { gap: 3px; margin-bottom: 3px; }
+  app-project-workspace .compose-file-choice { min-height: 22px; padding: 2px 5px; border-radius: 5px; }
+  app-project-workspace .manage-compose-selection { min-height: 27px; padding-block: 3px; }
+  app-project-workspace .file-order-actions button { width: 19px; height: 19px; }
+  app-project-workspace .workspace-console { border-radius: 7px; box-shadow: none; }
+  app-project-workspace .console-tabs { min-height: 35px; padding-inline: 10px; }
+  app-project-workspace .console-tabs button { min-height: 34px; padding-inline: 9px; font-size: 10px; }
+  app-project-workspace .console-tab-content { min-height: 0; }
+  app-project-workspace .console-tab-content > app-logs-panel { padding: 0 8px 8px; }
+}
+
+@media (max-width: 640px) {
+  app-project-workspace { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  app-project-workspace .action-bar { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  app-project-workspace .action-group { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  app-project-workspace .action-group-buttons { min-width: 0; flex-wrap: wrap; }
+  app-project-workspace .action-group-buttons button { min-width: 0; }
+}
+
+
+/* Console controls align with the workspace tab strip. */
+
+@media (min-width: 761px) {
+  app-action-console .console-header { height: 0 !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; overflow: visible !important; }
+  app-action-console .console-title { display: none !important; }
+  app-action-console .console-actions { top: 4px; right: 8px; align-items: center; gap: 7px; }
+  app-action-console .console-actions .live-label { color: #2f8a60 !important; font-size: 9px; white-space: nowrap; }
+  app-action-console .source-filters { display: none !important; }
+  app-action-console .console-output {
+    min-height: 147px;
+    max-height: 147px;
+    padding: 9px 10px;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+}
+
+
+@media (min-width: 761px) { .new-content { padding-top: 8px; padding-bottom: 5px; } }
+
+
+/* Keep the reference sidebar proportion at the mockup viewport. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .new-shell .sidebar { width: 120px; }
+  .new-main { width: calc(100% - 120px); margin-left: 120px; }
+}
+
+@media (min-width: 761px) {
+  app-project-workspace app-logs-panel .console-output {
+    min-height: 126px !important;
+    max-height: 126px !important;
+  }
+}
+
+/* Desktop geometry aligned against the approved 1008x630 reference. */
+@media (min-width: 761px) {
+  .new-content { padding: 14px 0 0 !important; }
+  app-project-workspace { gap: 10px !important; }
+  app-project-workspace .project-header {
+    height: 57px !important; min-height: 57px !important; max-height: 57px !important;
+    overflow: hidden;
+  }
+  app-project-workspace .project-icon { width: 40px !important; height: 40px !important; font-size: 21px !important; }
+  app-project-workspace .project-title { gap: 21px !important; padding-left: 18px !important; }
+  app-project-workspace .project-title h1 { font-size: 18px !important; line-height: 23px !important; margin: 0 !important; }
+  app-project-workspace .project-title .eyebrow { line-height: 11px !important; }
+  app-project-workspace .project-title .project-path { line-height: 13px !important; }
+  app-project-workspace .action-bar {
+    height: 70px !important; min-height: 70px !important; max-height: 70px !important;
+    padding: 7px 20px !important; box-sizing: border-box !important; overflow: hidden;
+  }
+  app-project-workspace .action-group { padding: 0 12px 0 0 !important; gap: 5px !important; }
+  app-project-workspace .action-group-label { display: block !important; font-size: 9px !important; line-height: 11px !important; }
+  app-project-workspace .action-group-buttons { gap: 7px !important; }
+  app-project-workspace .action-bar button { min-height: 32px !important; padding-inline: 10px !important; font-size: 11px !important; }
+  app-project-workspace .environment-status-banner {
+    height: 28px !important; min-height: 28px !important; max-height: 28px !important;
+    box-sizing: border-box !important; padding: 3px 10px !important; overflow: hidden;
+  }
+  app-project-workspace .status-banner-icon { width: 19px !important; height: 19px !important; }
+  app-project-workspace .environment-status-banner strong { font-size: 10px !important; line-height: 11px !important; }
+  app-project-workspace .environment-status-banner p { font-size: 8px !important; line-height: 9px !important; margin: 0 !important; }
+  app-project-workspace .workspace-configuration {
+    min-height: 250px !important; height: 250px !important;
+    grid-template-columns: minmax(0, 1.8fr) minmax(260px, .85fr) !important;
+    gap: 10px !important;
+  }
+  app-project-workspace .services-panel, app-project-workspace .compose-panel { min-height: 0 !important; height: 250px !important; box-sizing: border-box !important; overflow: hidden; }
+  app-project-workspace .compose-panel { padding: 12px 13px !important; }
+  app-project-workspace .compose-panel h2 { font-size: 14px !important; }
+  app-project-workspace .compose-help { font-size: 10px !important; }
+  app-project-workspace .workspace-console { height: 140px !important; min-height: 140px !important; max-height: 140px !important; overflow: hidden; }
+  app-project-workspace .action-bar .primary { background-color: #1871fe !important; border-color: #1871fe !important; }
+}
+
+@media (min-width: 761px) {
+  .new-shell .sidebar { width: 164px !important; background-color: #f1f4fd !important; }
+  .new-main { width: calc(100% - 164px) !important; margin-left: 164px !important; }
+  app-project-workspace .project-title { gap: 29px !important; padding-left: 10px !important; }
+  app-project-workspace .project-title .eyebrow { display: none !important; }
+  app-project-workspace .project-icon app-lucide-icon { width: 34px !important; height: 34px !important; }
+  app-project-workspace .action-bar,
+  app-project-workspace .environment-status-banner { margin-inline: 10px !important; }
+  app-project-workspace .action-bar { width: calc(100% - 24px) !important; margin-right: 14px !important; }
+  app-project-workspace .environment-status-banner { width: calc(100% - 24px) !important; margin-right: 14px !important; }
+  app-project-workspace app-logs-panel .console-output { background-color: #18191e !important; }
+}
+
+/* Reference-sized workspace composition (1008 × 630 CSS px). */
+@media (min-width: 761px) {
+  .new-shell .sidebar { width: 158px !important; }
+  .new-main { width: calc(100% - 158px) !important; margin-left: 158px !important; }
+  app-project-workspace { gap: 8px !important; }
+  app-project-workspace .action-bar,
+  app-project-workspace .environment-status-banner {
+    margin-left: 11px !important;
+    margin-right: 11px !important;
+    width: calc(100% - 22px) !important;
+  }
+  app-project-workspace .action-bar { height: 70px !important; }
+  app-project-workspace .environment-status-banner {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 6px 12px !important;
+  }
+  app-project-workspace .environment-status-banner strong { font-size: 11px !important; line-height: 14px !important; }
+  app-project-workspace .environment-status-banner p { font-size: 9px !important; line-height: 12px !important; }
+  app-project-workspace .workspace-configuration {
+    height: 191px !important;
+    min-height: 191px !important;
+    margin-top: 6px !important;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
+    gap: 11px !important;
+  }
+  app-project-workspace .services-panel,
+  app-project-workspace .compose-panel { height: 191px !important; min-height: 191px !important; }
+  app-project-workspace .services-panel .services-card { height: 100%; box-sizing: border-box; padding: 12px 14px !important; }
+  app-project-workspace .services-panel .card-heading { align-items: center; }
+  app-project-workspace .services-panel .card-heading h2 { font-size: 13px !important; }
+  app-project-workspace .services-panel .card-heading p,
+  app-project-workspace .services-panel .eyebrow { display: none; }
+  app-project-workspace .services-panel .selection-toolbar { margin: 0 !important; gap: 7px !important; }
+  app-project-workspace .services-panel .selection-toolbar button { font-size: 9px !important; }
+  app-project-workspace .services-panel .service-grid { grid-template-columns: 1fr !important; }
+  app-project-workspace .services-panel .service-choice { min-height: 27px !important; padding: 4px 3px !important; }
+  app-project-workspace .services-panel .checkmark { width: 16px !important; height: 16px !important; }
+  app-project-workspace .services-panel .service-name { font-size: 11px !important; }
+  app-project-workspace .compose-panel { padding: 12px 13px !important; }
+  app-project-workspace .compose-panel h2 { margin: 0 0 9px !important; font-size: 14px !important; }
+  app-project-workspace .compose-panel .compose-help { display: none !important; }
+  app-project-workspace .compose-file-list { gap: 3px !important; margin-bottom: 8px !important; }
+  app-project-workspace .compose-file-choice { min-height: 29px !important; padding: 3px 5px !important; }
+  app-project-workspace .compose-file-choice input { display: none !important; }
+  app-project-workspace .compose-file-choice label { font-size: 11px !important; gap: 7px !important; }
+  app-project-workspace .compose-file-choice .compose-order { min-width: 15px; text-align: center; }
+  app-project-workspace .file-order-actions button { width: 17px !important; height: 17px !important; }
+  app-project-workspace .manage-compose-selection { min-height: 29px !important; padding: 4px 10px !important; }
+  app-project-workspace .workspace-console {
+    height: 163px !important; min-height: 163px !important; max-height: 163px !important;
+    margin-top: 4px !important;
+  }
+  app-project-workspace .console-tabs { height: 34px !important; min-height: 34px !important; }
+  app-project-workspace app-logs-panel .console-output {
+    min-height: 129px !important; max-height: 129px !important;
+    padding: 9px 10px !important; font-size: 10px !important; line-height: 1.5 !important;
+  }
+}
+
+/* Fine alignment from the full-size user-provided reference. */
+@media (min-width: 761px) {
+  .new-shell .sidebar { width: 165px !important; }
+  .new-main { width: calc(100% - 165px) !important; margin-left: 165px !important; }
+  app-project-workspace { gap: 10px !important; }
+  app-project-workspace .workspace-configuration,
+  app-project-workspace .workspace-console {
+    width: calc(100% - 22px) !important;
+    margin-left: 11px !important;
+    margin-right: 11px !important;
+  }
+  app-project-workspace .workspace-configuration {
+    height: 199px !important;
+    min-height: 199px !important;
+    margin-top: 5px !important;
+    grid-template-columns: minmax(0, 1.59fr) minmax(0, 1fr) !important;
+  }
+  app-project-workspace .services-panel,
+  app-project-workspace .compose-panel { height: 199px !important; min-height: 199px !important; }
+  app-project-workspace .workspace-console {
+    height: 169px !important;
+    min-height: 169px !important;
+    max-height: 169px !important;
+    margin-top: 3px !important;
+  }
+  app-project-workspace .services-panel .service-choice { display: flex; }
+  app-project-workspace .services-panel .service-description {
+    margin-left: auto;
+    color: #27364d;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  app-project-workspace .services-panel .watch-badge { margin-left: 0; }
+  app-project-workspace .compose-drag-handle {
+    display: inline-flex;
+    align-items: center;
+    color: #7e8ba0;
+    margin-right: 3px;
+  }
+  app-project-workspace .compose-drag-handle app-lucide-icon { width: 11px; height: 15px; }
+  app-project-workspace .file-order-actions { align-items: center; gap: 3px; }
+}
+
+@media (min-width: 761px) {
+  .new-shell .sidebar-footer { min-height: 28px; padding: 5px 8px; border: 0; background: transparent; }
+  .new-shell .sidebar-footer .connection-copy strong,
+  .new-shell .sidebar-footer .connection-copy span { display: none; }
+  .new-shell .sidebar-footer .connection-copy::after { content: "Prêt"; color: #27364d; font-size: 10px; }
+  .new-shell .app-build-info { display: none; }
+  app-project-workspace .services-panel .card-heading h2 { font-size: 14px !important; }
+  app-project-workspace .services-panel .selection-toolbar button {
+    min-height: 24px; padding: 3px 7px; border: 1px solid #d5deeb;
+    border-radius: 7px; color: #263d5c; background: #fff; font-size: 9px !important;
+  }
+  app-project-workspace .services-panel .service-choice { background: transparent; }
+  app-project-workspace .services-panel .service-choice.checked { background: transparent; }
+  app-project-workspace .services-panel .service-description { font-size: 10px; }
+  app-project-workspace app-action-console .log-line .timestamp,
+  app-project-workspace app-action-console .log-line .source-label { display: none !important; }
+}
+
+/* Header action and three individually framed action groups. */
+@media (min-width: 761px) {
+  app-project-workspace .project-header .open-app {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 28px; padding: 4px 10px; border: 1px solid #d5deeb;
+    border-radius: 8px; color: #17243a; background: #fff;
+    font-size: 10px; font-weight: 650; white-space: nowrap;
+  }
+  app-project-workspace .project-header .open-app app-lucide-icon { width: 12px; height: 12px; }
+  app-project-workspace .project-header .open-app:disabled { opacity: .5; }
+  app-project-workspace .action-bar {
+    padding: 0 !important; border: 0 !important; background: transparent !important;
+    gap: 5px !important; box-shadow: none !important;
+  }
+  app-project-workspace .action-bar .action-group {
+    height: 100%; box-sizing: border-box; padding: 5px 8px !important;
+    border: 1px solid #dfe5ef !important; border-radius: 8px !important;
+    background: #fff !important; gap: 5px !important;
+  }
+  app-project-workspace .action-bar .environment-actions { flex: 0 0 49%; }
+  app-project-workspace .action-bar .image-actions { flex: 0 0 27%; }
+  app-project-workspace .action-bar .maintenance-actions { flex: 0 0 22%; }
+  app-project-workspace .action-bar .action-group-label { color: #1d2b42; font-size: 9px !important; font-weight: 750; }
+  app-project-workspace .action-bar .action-group-buttons { gap: 6px !important; }
+  app-project-workspace .action-bar .action-group-buttons button { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (min-width: 761px) {
+  app-project-workspace { gap: 12px !important; }
+  app-project-workspace .workspace-configuration { margin-top: 8px !important; height: 203px !important; min-height: 203px !important; }
+  app-project-workspace .services-panel, app-project-workspace .compose-panel { height: 203px !important; min-height: 203px !important; }
+  app-project-workspace .workspace-console { margin-top: 3px !important; height: 173px !important; min-height: 173px !important; max-height: 173px !important; }
+  app-project-workspace app-logs-panel .console-output { font-size: 11px !important; }
+}
+
+@media (min-width: 761px) {
+  app-project-workspace { gap: 10px !important; }
+  app-project-workspace .environment-status-banner { margin-top: 2px !important; }
+  app-project-workspace .workspace-configuration { margin-top: 5px !important; height: 199px !important; min-height: 199px !important; }
+  app-project-workspace .services-panel, app-project-workspace .compose-panel { height: 199px !important; min-height: 199px !important; }
+  app-project-workspace .workspace-console { margin-top: 2px !important; height: 169px !important; min-height: 169px !important; max-height: 169px !important; }
+}
+
+@media (min-width: 761px) {
+  .new-shell .brand { align-items: center; gap: 8px; }
+  .new-shell .brand strong { white-space: nowrap; font-size: 11px !important; }
+  .new-shell .brand span { display: none; }
+  .new-shell .brand-mark { width: 30px; height: 30px; background: transparent !important; color: #1871fe !important; border-radius: 0 !important; }
+  .new-shell .brand-mark app-lucide-icon { width: 24px; height: 24px; }
+  .new-shell .sidebar-navigation .project-count { display: none; }
+  app-project-workspace .services-panel .services-card { padding: 9px 19px !important; }
+  app-project-workspace .compose-panel { padding: 9px 19px !important; }
+  app-project-workspace .services-panel .selection-toolbar button {
+    padding: 3px 8px !important; border: 1px solid #d5deeb !important;
+    border-radius: 7px !important; background: #fff !important; color: #263d5c !important;
+  }
+  app-project-workspace .action-bar .cancel-action:disabled {
+    color: #9ba6b7 !important; border-color: #dfe5ef !important;
+    background: #f7f8fb !important; opacity: 1 !important;
+  }
+  app-project-workspace .action-bar .purge {
+    color: #263d5c !important; border-color: #d5deeb !important; background: #fff !important;
+  }
+  app-project-workspace .manage-compose-selection { width: 142px !important; justify-content: center; }
+  app-project-workspace .manage-compose-selection span { display: none !important; }
+}
+
+@media (min-width: 761px) {
+  .new-shell .brand { padding-bottom: 12px !important; }
+  .new-shell .brand-mark { width: 18px !important; height: 24px !important; }
+  .new-shell .brand-mark app-lucide-icon { width: 18px !important; height: 18px !important; }
+  .new-shell .brand strong { font-size: 11px !important; }
+  .new-shell .sidebar-navigation .nav-item { min-height: 30px !important; padding-block: 6px !important; }
+  app-project-workspace .project-title { gap: 18px !important; padding-left: 24px !important; }
+  app-project-workspace .project-icon { width: 36px !important; height: 36px !important; }
+  app-project-workspace .project-title h1 { font-size: 20px !important; }
+  app-project-workspace .project-header .open-app { margin-top: 6px; }
+  app-project-workspace .console-tabs button { font-size: 12px !important; }
+  app-project-workspace .compose-panel h2 { font-size: 15px !important; }
+  app-project-workspace .compose-file-choice label { font-size: 12px !important; }
+}
+
+@media (min-width: 761px) {
+  .new-shell .brand { padding-bottom: 22px !important; }
+  app-project-workspace .project-title > div:nth-child(2) { transform: translateY(3px); }
+}
+
+/* Final reference calibration: 1586×992 reference rendered at 1008×630 CSS px. */
+@media (min-width: 761px) {
+  .new-shell .sidebar { width: 158px !important; }
+  .new-main {
+    width: calc(100% - 158px) !important;
+    margin-left: 158px !important;
+    padding-right: 37px !important;
+    box-sizing: border-box !important;
+  }
+  app-project-workspace { gap: 7px !important; }
+  app-project-workspace .action-bar { height: 67px !important; }
+  app-project-workspace .environment-status-banner { margin-top: 2px !important; }
+  app-project-workspace .workspace-configuration {
+    height: 192px !important;
+    min-height: 192px !important;
+    margin-top: 5px !important;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
+  }
+  app-project-workspace .services-panel,
+  app-project-workspace .compose-panel { height: 192px !important; min-height: 192px !important; }
+  app-project-workspace .workspace-console {
+    height: 164px !important;
+    min-height: 164px !important;
+    max-height: 164px !important;
+    margin-top: 2px !important;
+  }
+}
+
+/* Final details visible in the approved reference. */
+@media (min-width: 761px) {
+  app-project-workspace .project-header > .status { display: none !important; }
+  app-project-workspace .project-icon { background: transparent !important; border-radius: 0 !important; }
+  app-project-workspace .project-icon svg { display: block; width: 100%; height: 100%; }
 }

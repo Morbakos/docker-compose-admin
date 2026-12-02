@@ -1,0 +1,110 @@
+{
+  "description": "Cibles mesurées à partir de la capture de référence complète (1586 × 992 px). La fenêtre est reproduite à 1008 × 630 CSS px avec un facteur deviceScaleFactor de 1,574 ; les mesures géométriques sont exprimées en pixels CSS.",
+  "referenceImage": "approved-reference-full.png — 1586×992",
+  "referenceCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 1008,
+    "height": 630,
+    "sourceWidth": 1586,
+    "sourceHeight": 992
+  },
+  "viewports": {
+    "reference": {
+      "width": 1008,
+      "height": 630
+    },
+    "referenceSource": {
+      "width": 1586,
+      "height": 992
+    },
+    "laptop": {
+      "width": 1024,
+      "height": 768
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "desktopTargets": {
+    "sidebarWidth": {
+      "value": 158,
+      "tolerance": 2
+    },
+    "projectHeaderX": {
+      "value": 158,
+      "tolerance": 2
+    },
+    "projectHeaderY": {
+      "value": 14,
+      "tolerance": 2
+    },
+    "actionBarX": {
+      "value": 169,
+      "tolerance": 3
+    },
+    "actionBarY": {
+      "value": 78,
+      "tolerance": 3
+    },
+    "statusBannerY": {
+      "value": 157,
+      "tolerance": 4
+    },
+    "configurationX": {
+      "value": 169,
+      "tolerance": 4
+    },
+    "configurationY": {
+      "value": 214,
+      "tolerance": 5
+    },
+    "consoleX": {
+      "value": 169,
+      "tolerance": 4
+    },
+    "consoleY": {
+      "value": 418,
+      "tolerance": 5
+    }
+  },
+  "colors": {
+    "sidebar": {
+      "rgb": [
+        241,
+        244,
+        253
+      ],
+      "tolerance": 4
+    },
+    "primaryAction": {
+      "rgb": [
+        24,
+        113,
+        254
+      ],
+      "tolerance": 5
+    }
+  },
+  "referenceState": {
+    "projectStatus": "stopped",
+    "services": [
+      "web",
+      "api",
+      "worker",
+      "db"
+    ],
+    "selectedServices": [
+      "web",
+      "api",
+      "db"
+    ],
+    "composeFiles": [
+      "compose.yaml",
+      "compose.override.yaml",
+      "compose.dev.yaml"
+    ]
+  },
+  "maxMeanAbsoluteError": 24.5
+}

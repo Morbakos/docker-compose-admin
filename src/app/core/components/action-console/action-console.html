@@ -7,10 +7,11 @@
 			<span class="line-count">{{ visibleEntries().length }} / {{ entries().length }} lignes</span>
 		</div>
 		<div class="console-actions">
+			<span class="activity-indicator live-label">Suivi en direct</span>
 			@if (cancellable() && isRunning()) {
 				<button type="button" class="cancel-action" (click)="cancelRequested.emit()"><app-lucide-icon name="stop-circle" /> Annuler l’action</button>
 			}
-			<button type="button" class="clear-action" (click)="clear.emit()" [disabled]="entries().length === 0" aria-label="Vider les logs" title="Effacer les lignes affichées"><app-lucide-icon name="trash-2" /> Vider</button>
+			<button type="button" class="clear-action" (click)="clear.emit()" [disabled]="entries().length === 0" aria-label="Vider les logs" title="Effacer les lignes affichées"><app-lucide-icon name="trash-2" /> Effacer</button>
 			<button type="button" (click)="toggleFullscreen()" [attr.aria-label]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'">
 				<app-lucide-icon [name]="fullscreen() ? 'minimize' : 'maximize'" /> {{ fullscreen() ? 'Réduire' : 'Plein écran' }}
 			</button>

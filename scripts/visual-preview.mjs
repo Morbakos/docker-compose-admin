@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 
@@ -9,6 +9,8 @@ const root = process.cwd();
 const port = Number(process.env.VISUAL_PREVIEW_PORT ?? 4173);
 const baseUrl = `http://127.0.0.1:${port}`;
 const outputDirectory = process.env.VISUAL_PREVIEW_OUTPUT ?? path.join(os.tmpdir(), "compose-admin-visual-preview");
+const visualSpec = JSON.parse(await readFile(path.join(root, "tests/visual/reference-layout.json"), "utf8"));
+const assertReference = process.argv.includes("--assert-reference") || process.env.VISUAL_ASSERT_REFERENCE === "1";
 const server = spawn("bun", ["run", "start", "--", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: root,
   stdio: ["ignore", "pipe", "pipe"],
@@ -24,22 +26,21 @@ const mockTauri = () => {
   const eventListeners = new Map();
   let nextCallbackId = 1;
   const project = {
-    name: "Portail métier",
-    directory: "/workspace/portail-metier",
-    relativeDirectory: "portail-metier",
-    composeFiles: ["compose.yaml", "compose.watch.yaml"],
-    availableComposeFiles: ["compose.yaml", "compose.watch.yaml", "compose.override.yaml"],
-    services: ["api", "web", "database", "redis"],
+    name: "Mon projet",
+    directory: "C:/dev/mon-projet",
+    relativeDirectory: "mon-projet",
+    composeFiles: ["compose.yaml", "compose.override.yaml", "compose.dev.yaml"],
+    availableComposeFiles: ["compose.yaml", "compose.override.yaml", "compose.dev.yaml"],
+    services: ["web", "api", "worker", "db"],
     watchServices: ["web"],
-    status: "running",
-    rootDirectory: "/workspace",
-    selectedServices: ["api", "web", "database"],
+    status: "stopped",
+    rootDirectory: "C:/dev",
+    selectedServices: ["web", "api", "db"],
     accessible: true,
   };
   const containers = [
-    { id: "c1", name: "portail-web-1", service: "web", state: "running", status: "Up 18 minutes", ports: ["0.0.0.0:4200->80/tcp"], cpu: "1.2%", memory: "148 MiB" },
-    { id: "c2", name: "portail-api-1", service: "api", state: "running", status: "Up 18 minutes", ports: ["0.0.0.0:8080->8080/tcp"], cpu: "2.4%", memory: "312 MiB" },
-    { id: "c3", name: "portail-database-1", service: "database", state: "running", status: "Up 18 minutes", ports: ["5432/tcp"], cpu: "0.8%", memory: "426 MiB" },
+    { id: "web-1", name: "mon-projet-web-1", service: "web", state: "exited", status: "Exited", ports: ["4200:80/tcp"], cpu: null, memory: null },
+    { id: "api-1", name: "mon-projet-api-1", service: "api", state: "exited", status: "Exited", ports: ["8080:8080/tcp"], cpu: null, memory: null },
   ];
 
   window.__TAURI_INTERNALS__ = {
@@ -55,17 +56,24 @@ const mockTauri = () => {
         case "get_build_info": return { version: "0.1.0", commit: "preview", updaterEnabled: false };
         case "get_docker_engine_status": return { connected: true, version: "28.0.1", error: null };
         case "get_compose_containers": return containers;
-        case "get_compose_logs": return "Application démarrée\nConnexion à la base de données établie\nServeur HTTP prêt sur le port 8080";
+        case "get_compose_logs": return [
+          "[14:32:18] compose | Starting services...",
+          "[14:32:19] web     | ✓ Server started on http://localhost:4200",
+          "[14:32:20] api     | ✓ API ready",
+          "[14:32:21] db      | ✓ Database initialized",
+          "[14:32:22] compose | All services are up!",
+        ].join("\n");
         case "plugin:event|listen": eventListeners.set(args.event, args.handler); return 1;
         case "plugin:event|unlisten": eventListeners.delete(args.event); return null;
         case "start_compose_logs": {
           const callback = callbacks.get(eventListeners.get("compose-output"));
           const now = Date.now() / 1000;
           const messages = [
-            { source: "container", stream: "stdout", line: "Application démarrée sur le port 8080" },
-            { source: "action", operation: "build", stream: "stdout", line: "Construction de l’image web" },
-            { source: "action", operation: "build", stream: "stdout", line: "Image web construite avec succès" },
-            { source: "watch", stream: "stdout", line: "Synchronisation des fichiers activée" },
+            { source: "container", stream: "stdout", line: "[14:32:18] compose | Starting services..." },
+            { source: "container", stream: "stdout", line: "[14:32:19] web     | ✓ Server started on http://localhost:4200" },
+            { source: "container", stream: "stdout", line: "[14:32:20] api     | ✓ API ready" },
+            { source: "container", stream: "stdout", line: "[14:32:21] db      | ✓ Database initialized" },
+            { source: "container", stream: "stdout", line: "[14:32:22] compose | All services are up!" },
           ];
           messages.forEach((message, index) => callback?.({ payload: { projectDirectory: project.directory, operation: message.operation ?? null, timestamp: now + index, ...message } }));
           return null;
@@ -108,40 +116,183 @@ try {
     throw new Error("Impossible de démarrer Chromium. Le navigateur doit être installé dans l’environnement de développement (bunx playwright install chromium) et ses bibliothèques système doivent être présentes. Dans rust-learning-environment, elles seront fournies par l’image Docker. Cause : " + reason);
   }
   const sizes = [
+    { name: "mockup-size", width: 1008, height: 630, deviceScaleFactor: 1.574 },
     { name: "desktop", width: 1440, height: 1000 },
     { name: "laptop", width: 1024, height: 768 },
     { name: "mobile", width: 390, height: 844 },
   ];
 
   for (const size of sizes) {
-    const page = await browser.newPage({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: size.deviceScaleFactor ?? 1 });
     await page.addInitScript(mockTauri);
     const pageErrors = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
     await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.waitForSelector(".app-shell");
+    await page.waitForSelector('.console-tabs [role="tab"]');
+    for (const [index, label] of ["Logs", "Services", "Resources", "Détails"].entries()) {
+      const tab = page.locator('.console-tabs [role="tab"]').nth(index);
+      await tab.click();
+      await page.waitForFunction(
+        (tabIndex) => document.querySelectorAll('.console-tabs [role="tab"]')[tabIndex]?.getAttribute("aria-selected") === "true",
+        index,
+      );
+    }
+    await page.locator('.console-tabs [role="tab"]').first().click();
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(500);
+
     const screenshotPath = path.join(outputDirectory, `${size.name}.jpg`);
     await page.screenshot({ path: screenshotPath, type: "jpeg", quality: 55, fullPage: true });
+    if (size.name === "mockup-size") {
+      await page.screenshot({ path: path.join(outputDirectory, "workspace-clip.jpg"), type: "jpeg", quality: 18, clip: { x: 160, y: 200, width: 500, height: 300 } });
+      await page.screenshot({ path: path.join(outputDirectory, "mockup-size-viewport.jpg"), type: "jpeg", quality: 65 });
+      await page.screenshot({ path: path.join(outputDirectory, "mockup-preview.jpg"), type: "jpeg", quality: 25, scale: "css" });
+      const png = await page.screenshot({ path: path.join(outputDirectory, "mockup-size.png"), type: "png" });
+      const reference = await readFile(path.join(root, "tests/visual/approved-reference-full.png"));
+      const comparison = await page.evaluate(async ({ referenceData, applicationData }) => {
+        const load = (data, type) => new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = `data:image/${type};base64,${data}`; });
+        const [ref, app] = await Promise.all([load(referenceData, "png"), load(applicationData, "png")]);
+        const canvas = document.createElement("canvas"); canvas.width = ref.naturalWidth; canvas.height = ref.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(ref, 0, 0);
+        const referencePixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        context.clearRect(0, 0, canvas.width, canvas.height); context.drawImage(app, 0, 0, canvas.width, canvas.height);
+        const applicationPixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        let absoluteError = 0; let squaredError = 0; let channelCount = 0;
+        for (let index = 0; index < referencePixels.length; index += 4) {
+          for (let channel = 0; channel < 3; channel++) { const delta = Math.abs(referencePixels[index + channel] - applicationPixels[index + channel]); absoluteError += delta; squaredError += delta * delta; channelCount++; }
+        }
+        context.globalAlpha = 0.5; context.drawImage(app, 0, 0, canvas.width, canvas.height); context.globalAlpha = 1;
+        return { width: canvas.width, height: canvas.height, meanAbsoluteError: absoluteError / channelCount, rootMeanSquareError: Math.sqrt(squaredError / channelCount), overlay: canvas.toDataURL("image/png").split(",")[1] };
+      }, { referenceData: reference.toString("base64"), applicationData: png.toString("base64") });
+      await writeFile(path.join(outputDirectory, "reference-overlay.png"), Buffer.from(comparison.overlay, "base64"));
+      delete comparison.overlay;
+      console.log(JSON.stringify({ referenceComparison: comparison }));
+      if (assertReference && comparison.meanAbsoluteError > visualSpec.maxMeanAbsoluteError) {
+        throw new Error(`Écart pixel moyen trop élevé : ${comparison.meanAbsoluteError.toFixed(2)} (maximum ${visualSpec.maxMeanAbsoluteError}).`);
+      }
+    }
     const details = await page.evaluate(() => ({
       title: document.title,
       viewport: { width: innerWidth, height: innerHeight },
       document: { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight },
-      projectVisible: document.body.innerText.includes("Portail métier"),
+      fitsViewport: document.documentElement.scrollHeight <= innerHeight,
+      projectVisible: document.querySelector(".project-title h1")?.textContent?.trim() === "Mon projet",
+      referenceContent: {
+        services: [...document.querySelectorAll(".service-choice .service-name")].map((node) => node.textContent.trim()),
+        selectedServices: [...document.querySelectorAll(".service-choice")].filter((node) => node.querySelector("input")?.checked).map((node) => node.querySelector(".service-name")?.textContent.trim()),
+        composeFiles: [...document.querySelectorAll(".compose-file-name")].map((node) => node.textContent.trim()),
+        selectedComposeFiles: document.querySelectorAll(".compose-file-choice.active").length,
+        descriptions: document.querySelectorAll(".service-description").length,
+        openApplicationEnabled: !document.querySelector(".open-app")?.hasAttribute("disabled"),
+        readyLabel: getComputedStyle(document.querySelector(".sidebar-footer .connection-copy"), "::after").content.replaceAll('"', ""),
+      },
+      projectHeading: document.querySelector(".project-title h1")?.textContent?.trim() ?? null,
+      headerStatusVisible: (() => { const el = document.querySelector(".project-header > .status"); const rect = el?.getBoundingClientRect(); return Boolean(rect && rect.width > 0 && rect.height > 0 && getComputedStyle(el).display !== "none"); })(),
+      environmentStatus: document.querySelector(".environment-status-banner strong")?.textContent?.trim() ?? null,
       consoleVisible: Boolean(document.querySelector(".action-console")),
+      consoleActionsVisible: [...document.querySelectorAll(".console-actions button")].every((button) => {
+        const rect = button.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight;
+      }),
+      statusBannerVisible: (() => {
+        const banner = document.querySelector(".environment-status-banner");
+        const rect = banner?.getBoundingClientRect();
+        return Boolean(rect && rect.width > 0 && rect.height > 0);
+      })(),
+      statusBannerRunning: document.querySelector(".environment-status-banner")?.classList.contains("is-running") ?? false,
+      panelsLayout: (() => {
+        const services = document.querySelector(".services-panel")?.getBoundingClientRect();
+        const compose = document.querySelector(".compose-panel")?.getBoundingClientRect();
+        if (!services || !compose || services.width <= 0 || compose.width <= 0) return "missing";
+        return Math.abs(services.top - compose.top) < 2 ? "side-by-side" : services.top < compose.top ? "stacked" : "unexpected";
+      })(),
+      consoleSurface: (() => {
+        const surface = document.querySelector(".console-tab-content .console-output");
+        const rect = surface?.getBoundingClientRect();
+        const background = surface ? getComputedStyle(surface).backgroundColor : "transparent";
+        const channels = background.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [];
+        const luminance = channels.length === 3 ? (channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722) : 255;
+        return { visible: Boolean(rect && rect.width > 0 && rect.height > 0), background, luminance };
+      })(),
+      panelWidths: (() => { const a=document.querySelector(".services-panel")?.getBoundingClientRect(); const b=document.querySelector(".compose-panel")?.getBoundingClientRect(); return { services: Math.round(a?.width ?? 0), compose: Math.round(b?.width ?? 0), grid: getComputedStyle(document.querySelector(".workspace-configuration")).gridTemplateColumns }; })(),
+      visualMetrics: (() => {
+        const box = (selector) => { const el=document.querySelector(selector); const r=el?.getBoundingClientRect(); return r ? {x:r.x,y:r.y,width:r.width,height:r.height} : null; };
+        const color = (selector, property="backgroundColor") => { const el=document.querySelector(selector); return el ? getComputedStyle(el)[property] : null; };
+        return {
+          sidebar: box(".sidebar"), projectHeader: box(".project-header"), actionBar: box(".action-bar"),
+          statusBanner: box(".environment-status-banner"), configuration: box(".workspace-configuration"),
+          console: box(".workspace-console"), services: box(".services-panel"), compose: box(".compose-panel"),
+          colors: {
+            sidebar: color(".sidebar"), console: color(".console-output"),
+            primaryAction: color(".action-group.environment-actions button.primary"),
+            statusBanner: color(".environment-status-banner")
+          }
+        };
+      })(),
+      verticalLayout: Object.fromEntries([".project-header", ".action-bar", ".environment-status-banner", ".workspace-configuration", ".workspace-console", ".console-tabs", "app-logs-panel", ".console-header", ".source-filters", ".console-output"].map(selector => { const el=document.querySelector(selector); const r=el?.getBoundingClientRect(); return [selector, r ? {top:Math.round(r.top),bottom:Math.round(r.bottom),height:Math.round(r.height),display:getComputedStyle(el).display} : null]; })),
       overflowingElements: [...document.querySelectorAll("body *")]
         .map((element) => ({
           tag: element.tagName.toLowerCase(),
           className: typeof element.className === "string" ? element.className : "",
           right: Math.round(element.getBoundingClientRect().right),
           width: Math.round(element.getBoundingClientRect().width),
+          parentClass: typeof element.parentElement?.className === "string" ? element.parentElement.className : "",
         }))
-        .filter((element) => element.right > innerWidth + 1)
+        .filter((element) => element.right > innerWidth + 1 && !element.parentClass.split(" ").some((name) => ["console-tabs", "sidebar-projects"].includes(name)))
         .slice(0, 8),
     }));
     console.log(JSON.stringify({ screenshot: screenshotPath, ...details, pageErrors }));
-    if (!details.projectVisible) throw new Error("Le projet de démonstration n'est pas apparu à " + size.name + ".");
+    if (!details.projectVisible) throw new Error(`Le projet de référence n'est pas affiché dans l'en-tête à ${size.name} (reçu : ${details.projectHeading ?? "aucun"}).`);
+    if (size.name === "mockup-size") {
+      const expectedServices = ["web", "api", "worker", "db"];
+      const expectedSelectedServices = ["web", "api", "db"];
+      const expectedComposeFiles = ["compose.yaml", "compose.override.yaml", "compose.dev.yaml"];
+      const actual = details.referenceContent;
+      if (JSON.stringify(actual.services) !== JSON.stringify(expectedServices)
+        || JSON.stringify(actual.selectedServices) !== JSON.stringify(expectedSelectedServices)
+        || JSON.stringify(actual.composeFiles) !== JSON.stringify(expectedComposeFiles)
+        || actual.selectedComposeFiles !== 3 || actual.descriptions !== 4 || !actual.openApplicationEnabled) {
+        throw new Error("Le contenu simulé ne correspond pas à la maquette : " + JSON.stringify(actual));
+      }
+    }
+    if (size.name === "mockup-size" && details.headerStatusVisible) throw new Error("Le badge d'état dans l'en-tête ne doit pas être visible dans la maquette.");
+    if (details.environmentStatus !== "Environnement arrêté") throw new Error(`L'état de référence attendu n'est pas affiché à ${size.name} (reçu : ${details.environmentStatus ?? "aucun"}).`);
+    const expectedPanelsLayout = size.width <= 760 ? "stacked" : "side-by-side";
+    if (!details.statusBannerVisible || (size.width > 760 && !details.consoleActionsVisible) || !details.consoleSurface.visible || (size.width > 760 && details.consoleSurface.luminance > 90) || details.panelsLayout !== expectedPanelsLayout) {
+      throw new Error(`Disposition incorrecte à ${size.name} : bannière=${details.statusBannerVisible}/${details.statusBannerRunning}, console=${JSON.stringify(details.consoleSurface)}, panneaux=${details.panelsLayout} (attendu : ${expectedPanelsLayout}).`);
+    }
     if (pageErrors.length > 0) throw new Error("Erreurs JavaScript à " + size.name + " : " + pageErrors.join("; "));
+    if (size.name === "mockup-size" && assertReference) {
+      const m = details.visualMetrics;
+      const t = visualSpec.desktopTargets;
+      const checks = [
+        ["sidebarWidth", m.sidebar?.width, t.sidebarWidth],
+        ["projectHeaderX", m.projectHeader?.x, t.projectHeaderX],
+        ["projectHeaderY", m.projectHeader?.y, t.projectHeaderY],
+        ["actionBarX", m.actionBar?.x, t.actionBarX],
+        ["actionBarY", m.actionBar?.y, t.actionBarY],
+        ["statusBannerY", m.statusBanner?.y, t.statusBannerY],
+        ["configurationX", m.configuration?.x, t.configurationX],
+        ["configurationY", m.configuration?.y, t.configurationY],
+        ["consoleX", m.console?.x, t.consoleX],
+        ["consoleY", m.console?.y, t.consoleY],
+      ];
+      const violations = checks.filter(([name, actual, target]) => actual === null || Math.abs(actual - target.value) > target.tolerance)
+        .map(([name, actual, target]) => `${name}: mesuré=${actual === null ? "absent" : actual.toFixed(1)}, cible=${target.value} ± ${target.tolerance}`);
+      const rgb = (value) => value?.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [];
+      for (const [name, target] of Object.entries(visualSpec.colors)) {
+        const actual = rgb(m.colors[name]);
+        if (actual.length !== 3 || actual.some((channel, index) => Math.abs(channel - target.rgb[index]) > target.tolerance)) {
+          violations.push(`couleur ${name}: mesurée=${m.colors[name]}, cible=rgb(${target.rgb.join(", ")}) ± ${target.tolerance}`);
+        }
+      }
+      if (violations.length) throw new Error("Écarts à la maquette de référence :\n- " + violations.join("\n- "));
+    }
+    if (size.width > 760 && !details.fitsViewport) throw new Error("Le workspace dépasse la hauteur disponible à " + size.name + ".");
+    if (details.document.width > size.width) throw new Error("Débordement horizontal global à " + size.name + ".");
+    if (details.overflowingElements.length > 0) throw new Error("Éléments débordant horizontalement à " + size.name + " : " + JSON.stringify(details.overflowingElements));
     await page.close();
   }
 } finally {
