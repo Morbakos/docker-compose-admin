@@ -29,8 +29,8 @@ const mockTauri = () => {
     name: "Mon projet",
     directory: "C:/dev/mon-projet",
     relativeDirectory: "mon-projet",
-    composeFiles: ["compose.yaml", "compose.override.yaml", "compose.dev.yaml"],
-    availableComposeFiles: ["compose.yaml", "compose.override.yaml", "compose.dev.yaml"],
+    composeFiles: ["C:/dev/mon-projet/compose.yaml", "C:/dev/mon-projet/compose.override.yaml", "C:/dev/mon-projet/compose.dev.yaml"],
+    availableComposeFiles: ["C:/dev/mon-projet/compose.yaml", "C:/dev/mon-projet/compose.override.yaml", "C:/dev/mon-projet/compose.dev.yaml"],
     services: ["web", "api", "worker", "db"],
     watchServices: ["web"],
     status: "stopped",
@@ -118,6 +118,7 @@ try {
   const sizes = [
     { name: "mockup-size", width: 1008, height: 630, deviceScaleFactor: 1.574 },
     { name: "desktop", width: 1440, height: 1000 },
+    { name: "native-large", width: 1915, height: 1127 },
     { name: "laptop", width: 1024, height: 768 },
     { name: "desktop-breakpoint", width: 901, height: 900 },
     { name: "tablet", width: 820, height: 900 },
@@ -204,6 +205,7 @@ try {
         services: [...document.querySelectorAll(".service-choice .service-name")].map((node) => node.textContent.trim()),
         selectedServices: [...document.querySelectorAll(".service-choice")].filter((node) => node.querySelector("input")?.checked).map((node) => node.querySelector(".service-name")?.textContent.trim()),
         composeFiles: [...document.querySelectorAll(".compose-file-name")].map((node) => node.textContent.trim()),
+        composeFilePaths: [...document.querySelectorAll(".compose-file-name")].map((node) => node.getAttribute("title")),
         selectedComposeFiles: document.querySelectorAll(".compose-file-choice.active").length,
         descriptions: document.querySelectorAll(".service-description").length,
         openApplicationEnabled: !document.querySelector(".open-app")?.hasAttribute("disabled"),
@@ -246,6 +248,7 @@ try {
           sidebar: box(".sidebar"), projectHeader: box(".project-header"), actionBar: box(".action-bar"),
           statusBanner: box(".environment-status-banner"), configuration: box(".workspace-configuration"),
           console: box(".workspace-console"), services: box(".services-panel"), compose: box(".compose-panel"),
+          workspace: box("app-project-workspace"), consoleOutput: box(".console-output"), composeManageButton: box(".manage-compose-selection"),
           colors: {
             sidebar: color(".sidebar"), console: color(".console-output"),
             primaryAction: color(".action-group.environment-actions button.primary"),
@@ -272,9 +275,11 @@ try {
       const expectedSelectedServices = ["web", "api", "db"];
       const expectedComposeFiles = ["compose.yaml", "compose.override.yaml", "compose.dev.yaml"];
       const actual = details.referenceContent;
+      const expectedComposePaths = expectedComposeFiles.map((name) => `C:/dev/mon-projet/${name}`);
       if (JSON.stringify(actual.services) !== JSON.stringify(expectedServices)
         || JSON.stringify(actual.selectedServices) !== JSON.stringify(expectedSelectedServices)
         || JSON.stringify(actual.composeFiles) !== JSON.stringify(expectedComposeFiles)
+        || JSON.stringify(actual.composeFilePaths) !== JSON.stringify(expectedComposePaths)
         || actual.selectedComposeFiles !== 3 || actual.descriptions !== 4 || !actual.openApplicationEnabled) {
         throw new Error("Le contenu simulé ne correspond pas à la maquette : " + JSON.stringify(actual));
       }
@@ -313,6 +318,18 @@ try {
       if (violations.length) throw new Error("Écarts à la maquette de référence :\n- " + violations.join("\n- "));
     }
     if (size.width > 900 && !details.fitsViewport) throw new Error("Le workspace dépasse la hauteur disponible à " + size.name + ".");
+    if (size.width >= 1400 && size.height >= 800) {
+      const workspace = details.visualMetrics.workspace;
+      const configuration = details.visualMetrics.configuration;
+      const consolePanel = details.visualMetrics.console;
+      const consoleOutput = details.visualMetrics.consoleOutput;
+      if (!workspace || workspace.y + workspace.height < size.height - 70) throw new Error(`Le workspace ne remplit pas la hauteur disponible à ${size.name} : ${JSON.stringify(workspace)}.`);
+      if (!configuration || configuration.height < 280 || !consolePanel || consolePanel.height < 300 || !consoleOutput || consoleOutput.height < 200) throw new Error(`Les panneaux sont trop tassés dans une grande fenêtre à ${size.name} : ${JSON.stringify({configuration, consolePanel, consoleOutput})}.`);
+      const composeManageButton = details.visualMetrics.composeManageButton;
+      if (!composeManageButton || !details.visualMetrics.compose || composeManageButton.width < details.visualMetrics.compose.width - 50) throw new Error(`Le bouton de gestion Compose n'utilise pas la largeur disponible à ${size.name} : ${JSON.stringify({composeManageButton, compose: details.visualMetrics.compose})}.`);
+      const consoleFontSize = Number.parseFloat(await page.locator(".console-output").evaluate((element) => getComputedStyle(element).fontSize));
+      if (consoleFontSize < 12) throw new Error(`La typographie de la console est trop petite à ${size.name} : ${consoleFontSize}px.`);
+    }
     if (details.document.width > size.width) throw new Error("Débordement horizontal global à " + size.name + ".");
     if (size.width <= 760 && Math.abs((details.shellLayout.sidebar?.width ?? 0) - size.width) > 1) throw new Error("La navigation mobile ne s'étend pas sur toute la largeur à " + size.name + ".");
     if (size.width <= 760 && !details.shellLayout.navigationVisible) throw new Error("La navigation principale est masquée sur mobile à " + size.name + ".");

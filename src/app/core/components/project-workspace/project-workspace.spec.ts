@@ -84,6 +84,8 @@ describe("ProjectWorkspace", () => {
 		expect(fixture.componentInstance.consoleTab()).toBe("resources");
 		expect(host.textContent).toContain("Services actifs");
 
+		expect(fixture.componentInstance.composeFileName("/work/example/compose.yaml")).toBe("compose.yaml");
+		expect(fixture.componentInstance.composeFileName("C:\\work\\example\\compose.override.yaml")).toBe("compose.override.yaml");
 		expect(fixture.componentInstance.isPrimaryComposeFile("/work/example/compose.yaml")).toBe(true);
 		expect(fixture.componentInstance.isPrimaryComposeFile("/work/example/compose.override.yaml")).toBe(false);
 		expect(fixture.componentInstance.orderedComposeFiles()).toEqual([

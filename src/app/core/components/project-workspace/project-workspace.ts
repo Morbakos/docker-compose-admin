@@ -47,6 +47,10 @@ export class ProjectWorkspace {
 	readonly cancellable = input(false);
 	readonly activeComposeFiles = computed(() => this.project().composeFiles);
 
+	composeFileName(file: string): string {
+		return file.split(/[\\/]/).at(-1) ?? file;
+	}
+
 	isPrimaryComposeFile(file: string): boolean {
 		const name = file.split(/[\\/]/).at(-1);
 		return (
