@@ -80,8 +80,8 @@ const mockTauri = () => {
         }
         case "stop_compose_logs": return null;
         case "get_compose_output": return [];
-        case "save_project_services": return null;
-        case "save_project_compose_files": return project;
+        case "save_project_services": project.selectedServices = [...args.services]; return null;
+        case "save_project_compose_files": project.composeFiles = [...args.files]; return project;
         case "run_compose_action": return "Opération simulée";
         case "cancel_compose_operation": return null;
         case "plugin:opener|open_url": return null;
@@ -119,7 +119,12 @@ try {
     { name: "mockup-size", width: 1008, height: 630, deviceScaleFactor: 1.574 },
     { name: "desktop", width: 1440, height: 1000 },
     { name: "laptop", width: 1024, height: 768 },
+    { name: "desktop-breakpoint", width: 901, height: 900 },
+    { name: "tablet", width: 820, height: 900 },
+    { name: "tablet-breakpoint", width: 761, height: 900 },
+    { name: "mobile-breakpoint", width: 760, height: 900 },
     { name: "mobile", width: 390, height: 844 },
+    { name: "mobile-small", width: 320, height: 720 },
   ];
 
   for (const size of sizes) {
@@ -144,6 +149,22 @@ try {
 
     const screenshotPath = path.join(outputDirectory, `${size.name}.jpg`);
     await page.screenshot({ path: screenshotPath, type: "jpeg", quality: 55, fullPage: true });
+    if (size.width <= 760) {
+      await page.screenshot({ path: path.join(outputDirectory, `${size.name}-viewport.jpg`), type: "jpeg", quality: 70 });
+      const navigation = page.locator(".sidebar-navigation");
+      const navigationCanScroll = await navigation.evaluate((element) => element.scrollWidth > element.clientWidth);
+      if (size.width <= 360 && navigationCanScroll) throw new Error(`La navigation devrait tenir sans défilement horizontal sur ${size.name}.`);
+      if (size.width > 360 && navigationCanScroll) {
+        await navigation.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
+      }
+      const lastNavigationItem = await page.locator(".sidebar-navigation > .nav-item, .sidebar-project-menu > summary").last().boundingBox();
+      if (!lastNavigationItem || lastNavigationItem.x + lastNavigationItem.width > size.width + 1) throw new Error(`Le dernier élément de navigation n'est pas accessible sur ${size.name}.`);
+      await navigation.evaluate((element) => { element.scrollLeft = 0; });
+      await page.locator(".console-actions").scrollIntoViewIfNeeded();
+      const consoleActionsReachable = await page.locator(".console-actions button").first().isVisible();
+      if (!consoleActionsReachable) throw new Error(`Les commandes de console sont inaccessibles au défilement sur ${size.name}.`);
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
     if (size.name === "mockup-size") {
       await page.screenshot({ path: path.join(outputDirectory, "workspace-clip.jpg"), type: "jpeg", quality: 18, clip: { x: 160, y: 200, width: 500, height: 300 } });
       await page.screenshot({ path: path.join(outputDirectory, "mockup-size-viewport.jpg"), type: "jpeg", quality: 65 });
@@ -217,6 +238,7 @@ try {
         return { visible: Boolean(rect && rect.width > 0 && rect.height > 0), background, luminance };
       })(),
       panelWidths: (() => { const a=document.querySelector(".services-panel")?.getBoundingClientRect(); const b=document.querySelector(".compose-panel")?.getBoundingClientRect(); return { services: Math.round(a?.width ?? 0), compose: Math.round(b?.width ?? 0), grid: getComputedStyle(document.querySelector(".workspace-configuration")).gridTemplateColumns }; })(),
+      shellLayout: (() => { const sidebar=document.querySelector(".sidebar")?.getBoundingClientRect(); const main=document.querySelector(".new-main")?.getBoundingClientRect(); const active=document.querySelector(".sidebar-navigation > .nav-item.active"); const inactive=document.querySelector(".sidebar-project-menu > summary"); return { sidebar: sidebar ? {x:sidebar.x,y:sidebar.y,width:sidebar.width,height:sidebar.height} : null, main: main ? {x:main.x,y:main.y,width:main.width} : null, navigationVisible: [...document.querySelectorAll(".sidebar-navigation > .nav-item, .sidebar-project-menu > summary")].some(el => { const r=el.getBoundingClientRect(); return r.width>0 && r.height>0; }), navigationItems: [...document.querySelectorAll(".sidebar-navigation > .nav-item, .sidebar-project-menu > summary")].map(el => { const r=el.getBoundingClientRect(); return {text:el.textContent.trim(),x:Math.round(r.x),right:Math.round(r.right),width:Math.round(r.width)}; }), navigationStyles: { activeBackground: active ? getComputedStyle(active).backgroundColor : null, activeColor: active ? getComputedStyle(active).color : null, inactiveBackground: inactive ? getComputedStyle(inactive).backgroundColor : null, inactiveColor: inactive ? getComputedStyle(inactive).color : null } }; })(),
       visualMetrics: (() => {
         const box = (selector) => { const el=document.querySelector(selector); const r=el?.getBoundingClientRect(); return r ? {x:r.x,y:r.y,width:r.width,height:r.height} : null; };
         const color = (selector, property="backgroundColor") => { const el=document.querySelector(selector); return el ? getComputedStyle(el)[property] : null; };
@@ -240,7 +262,7 @@ try {
           width: Math.round(element.getBoundingClientRect().width),
           parentClass: typeof element.parentElement?.className === "string" ? element.parentElement.className : "",
         }))
-        .filter((element) => element.right > innerWidth + 1 && !element.parentClass.split(" ").some((name) => ["console-tabs", "sidebar-projects"].includes(name)))
+        .filter((element) => element.right > innerWidth + 1 && !element.parentClass.split(" ").some((name) => ["console-tabs", "sidebar-projects", "sidebar-navigation"].includes(name)))
         .slice(0, 8),
     }));
     console.log(JSON.stringify({ screenshot: screenshotPath, ...details, pageErrors }));
@@ -259,8 +281,8 @@ try {
     }
     if (size.name === "mockup-size" && details.headerStatusVisible) throw new Error("Le badge d'état dans l'en-tête ne doit pas être visible dans la maquette.");
     if (details.environmentStatus !== "Environnement arrêté") throw new Error(`L'état de référence attendu n'est pas affiché à ${size.name} (reçu : ${details.environmentStatus ?? "aucun"}).`);
-    const expectedPanelsLayout = size.width <= 760 ? "stacked" : "side-by-side";
-    if (!details.statusBannerVisible || (size.width > 760 && !details.consoleActionsVisible) || !details.consoleSurface.visible || (size.width > 760 && details.consoleSurface.luminance > 90) || details.panelsLayout !== expectedPanelsLayout) {
+    const expectedPanelsLayout = size.width <= 900 ? "stacked" : "side-by-side";
+    if (!details.statusBannerVisible || (size.width > 760 && !details.consoleActionsVisible) || !details.consoleSurface.visible || (details.consoleSurface.luminance > 90) || details.panelsLayout !== expectedPanelsLayout) {
       throw new Error(`Disposition incorrecte à ${size.name} : bannière=${details.statusBannerVisible}/${details.statusBannerRunning}, console=${JSON.stringify(details.consoleSurface)}, panneaux=${details.panelsLayout} (attendu : ${expectedPanelsLayout}).`);
     }
     if (pageErrors.length > 0) throw new Error("Erreurs JavaScript à " + size.name + " : " + pageErrors.join("; "));
@@ -290,9 +312,57 @@ try {
       }
       if (violations.length) throw new Error("Écarts à la maquette de référence :\n- " + violations.join("\n- "));
     }
-    if (size.width > 760 && !details.fitsViewport) throw new Error("Le workspace dépasse la hauteur disponible à " + size.name + ".");
+    if (size.width > 900 && !details.fitsViewport) throw new Error("Le workspace dépasse la hauteur disponible à " + size.name + ".");
     if (details.document.width > size.width) throw new Error("Débordement horizontal global à " + size.name + ".");
+    if (size.width <= 760 && Math.abs((details.shellLayout.sidebar?.width ?? 0) - size.width) > 1) throw new Error("La navigation mobile ne s'étend pas sur toute la largeur à " + size.name + ".");
+    if (size.width <= 760 && !details.shellLayout.navigationVisible) throw new Error("La navigation principale est masquée sur mobile à " + size.name + ".");
+    if (size.width <= 760) {
+      const nav = details.shellLayout.navigationStyles;
+      if (nav.activeBackground !== "rgb(220, 233, 251)" || nav.activeColor !== "rgb(36, 94, 185)" || nav.inactiveBackground !== "rgba(0, 0, 0, 0)") {
+        throw new Error(`Les styles de navigation mobile ne respectent pas la charte existante à ${size.name} : ${JSON.stringify(nav)}.`);
+      }
+      const navItems = details.shellLayout.navigationItems;
+      if (size.width > 360 && navItems.some((item, index) => index > 0 && item.x < navItems[index - 1].right - 1)) {
+        throw new Error(`Les éléments de navigation se chevauchent sur ${size.name} : ${JSON.stringify(navItems)}.`);
+      }
+    }
+    if (size.width > 760 && size.width <= 900 && details.panelsLayout !== "stacked") throw new Error("Les panneaux devraient être empilés sur tablette à " + size.name + ".");
+    if (size.width > 760 && size.width <= 900 && details.shellLayout.navigationItems.some((item) => item.x < 0 || item.width < 100)) throw new Error(`La navigation latérale est tronquée sur tablette à ${size.name} : ${JSON.stringify(details.shellLayout.navigationItems)}.`);
     if (details.overflowingElements.length > 0) throw new Error("Éléments débordant horizontalement à " + size.name + " : " + JSON.stringify(details.overflowingElements));
+
+    // Exercise the real Angular controls at every viewport, not only their CSS layout.
+    const projectsMenu = page.locator(".sidebar-project-menu");
+    await projectsMenu.locator("summary").click();
+    if (!(await projectsMenu.locator(".sidebar-projects").isVisible())) throw new Error(`Le menu Projets ne s'ouvre pas à ${size.name}.`);
+    await projectsMenu.locator("summary").click();
+    if (await projectsMenu.locator(".sidebar-projects").isVisible()) throw new Error(`Le menu Projets ne se referme pas à ${size.name}.`);
+
+    const workerChoice = page.locator(".service-choice").filter({ hasText: "worker" });
+    await workerChoice.click();
+    if (!(await workerChoice.locator('input[type="checkbox"]').isChecked())) throw new Error(`La sélection d'un service ne fonctionne pas à ${size.name}.`);
+    await workerChoice.click();
+    if (await workerChoice.locator('input[type="checkbox"]').isChecked()) throw new Error(`La désélection d'un service ne fonctionne pas à ${size.name}.`);
+
+    await page.getByRole("button", { name: "Tout désélectionner" }).click();
+    await page.waitForFunction(() => document.querySelectorAll('.service-choice input:checked').length === 0);
+    await page.getByRole("button", { name: "Tout sélectionner" }).click();
+    await page.waitForFunction(() => document.querySelectorAll('.service-choice input:checked').length === 4);
+
+    const secondComposeFile = page.locator(".compose-file-choice").filter({ hasText: "compose.override.yaml" });
+    await secondComposeFile.getByRole("button", { name: "Monter le fichier" }).click();
+    await page.waitForFunction(() => document.querySelector(".compose-file-choice .compose-file-name")?.textContent?.trim() === "compose.override.yaml");
+    const reorderedFiles = await page.locator(".compose-file-choice .compose-file-name").allTextContents();
+    if (reorderedFiles.slice(0, 2).join("|") !== "compose.override.yaml|compose.yaml") throw new Error(`Le réordonnancement Compose ne fonctionne pas à ${size.name} : ${reorderedFiles.join(", ")}.`);
+    await page.locator(".compose-file-choice").filter({ hasText: "compose.override.yaml" }).getByRole("button", { name: "Descendre le fichier" }).click();
+    await page.waitForFunction(() => document.querySelector(".compose-file-choice .compose-file-name")?.textContent?.trim() === "compose.yaml");
+    const restoredFiles = await page.locator(".compose-file-choice .compose-file-name").allTextContents();
+    if (restoredFiles.slice(0, 2).join("|") !== "compose.yaml|compose.override.yaml") throw new Error(`Le réordonnancement Compose inverse ne fonctionne pas à ${size.name}.`);
+
+    const composeVisibility = page.locator(".manage-compose-selection");
+    await composeVisibility.click();
+    await page.waitForFunction(() => document.querySelector(".manage-compose-selection")?.getAttribute("aria-expanded") === "false");
+    await composeVisibility.click();
+    await page.waitForFunction(() => document.querySelector(".manage-compose-selection")?.getAttribute("aria-expanded") === "true");
     await page.close();
   }
 } finally {
