@@ -3039,3 +3039,51 @@ body,
     padding: 16px 18px !important; font-size: 13px !important; line-height: 1.65 !important;
   }
 }
+
+/* The default Tauri window is 1280 × 820. It also needs a viewport-locked
+   workspace; the previous large-window rules started too late (1400px). */
+@media (min-width: 1181px) and (max-width: 1399px) and (min-height: 700px) {
+  .app-shell { height: 100vh; min-height: 0; overflow: hidden; }
+  .new-main { display: flex; height: 100vh; min-height: 0; overflow: hidden; flex-direction: column; }
+  .new-main .topbar { display: none; flex: 0 0 0; min-height: 0; }
+  .new-content {
+    display: flex; width: 100%; max-width: none; height: 100vh; min-height: 0; flex: 1 1 0;
+    box-sizing: border-box; flex-direction: column; overflow: hidden; padding: 18px 20px 10px !important;
+  }
+  .new-content .page-footer { display: none !important; }
+  .new-shell .sidebar-footer { display: flex !important; min-height: 42px; padding: 10px 4px 0; border-top: 1px solid #d6e1ef; }
+  .new-shell .sidebar-footer .connection-copy strong,
+  .new-shell .sidebar-footer .connection-copy span { display: block !important; }
+  .new-shell .sidebar-footer .connection-copy strong { color: #344965; font-size: 11px; }
+  .new-shell .sidebar-footer .connection-copy span { color: #7588a3; font-size: 10px; }
+  .new-shell .sidebar-footer .connection-copy::after { display: none !important; content: none !important; }
+  .new-shell .app-build-info { display: grid !important; gap: 4px; margin-top: 8px; padding-top: 9px; }
+  .new-shell .app-build-info strong { color: #405674; font-size: 11px; }
+  .new-shell .app-build-info > span { color: #7588a3; font-size: 10px; }
+  .new-shell .app-build-info .compose-cli-version { color: #8a98ad; }
+  app-project-workspace {
+    display: grid; width: 100%; min-width: 0; min-height: 0; height: 100%; flex: 1 1 0;
+    grid-template-rows: auto auto auto minmax(0, .9fr) minmax(0, 1.1fr);
+    align-content: stretch; gap: 10px !important;
+  }
+  app-project-workspace .project-header { min-height: 52px !important; height: auto !important; }
+  app-project-workspace .action-bar { min-height: 72px !important; height: auto !important; padding: 6px 8px !important; }
+  app-project-workspace .action-bar .action-group { min-height: 58px; padding: 5px 8px !important; }
+  app-project-workspace .action-bar .action-group-buttons button { min-height: 32px !important; padding-inline: 8px !important; font-size: 11px !important; }
+  app-project-workspace .environment-status-banner { min-height: 48px !important; height: auto !important; padding: 6px 12px !important; }
+  app-project-workspace .workspace-configuration { min-height: 0 !important; height: auto !important; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .9fr) !important; gap: 10px !important; }
+  app-project-workspace .services-panel,
+  app-project-workspace .compose-panel { min-height: 0 !important; height: auto !important; overflow: auto; }
+  app-project-workspace .services-panel .services-card { min-height: 0 !important; height: 100%; padding: 12px 14px !important; }
+  app-project-workspace .compose-panel { padding: 12px 14px !important; }
+  app-project-workspace .services-panel .service-choice { min-height: 34px !important; padding: 4px !important; }
+  app-project-workspace .workspace-console { display: flex; min-height: 0 !important; height: auto !important; max-height: none !important; flex-direction: column; overflow: hidden; }
+  app-project-workspace .console-tabs { height: 40px !important; min-height: 40px !important; }
+  app-project-workspace .console-tabs button { height: 39px !important; min-height: 39px !important; }
+  app-project-workspace .console-tab-content { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; }
+  app-project-workspace .console-tab-content > app-logs-panel,
+  app-project-workspace .console-tab-content app-logs-panel app-action-console,
+  app-project-workspace .console-tab-content .action-console { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; }
+  app-project-workspace .console-tab-content .console-header { height: 0 !important; min-height: 0 !important; }
+  app-project-workspace .console-tab-content .console-output { min-height: 0 !important; max-height: none !important; flex: 1 1 auto; padding: 10px 12px !important; font-size: 11px !important; }
+}

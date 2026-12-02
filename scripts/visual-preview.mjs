@@ -118,6 +118,7 @@ try {
   const sizes = [
     { name: "mockup-size", width: 1008, height: 630, deviceScaleFactor: 1.574 },
     { name: "desktop", width: 1440, height: 1000 },
+    { name: "native-default", width: 1280, height: 820 },
     { name: "native-large", width: 1915, height: 1127 },
     { name: "laptop", width: 1024, height: 768 },
     { name: "desktop-breakpoint", width: 901, height: 900 },
@@ -200,6 +201,7 @@ try {
       viewport: { width: innerWidth, height: innerHeight },
       document: { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight },
       fitsViewport: document.documentElement.scrollHeight <= innerHeight,
+      scrollContainers: [...document.querySelectorAll("html, body, app-root, .app-shell, .new-main, .new-content, app-project-workspace, .workspace-configuration, .services-panel, .compose-panel, .workspace-console, .console-output")].map((el) => { const r=el.getBoundingClientRect(); const style=getComputedStyle(el); return {selector: el.tagName.toLowerCase() + (typeof el.className === "string" && el.className ? "." + el.className.trim().replace(/\s+/g,".") : ""), top:Math.round(r.top),bottom:Math.round(r.bottom),height:Math.round(r.height),clientHeight:el.clientHeight,scrollHeight:el.scrollHeight,overflowY:style.overflowY,scrollbar:el.scrollHeight > el.clientHeight + 1}; }),
       projectVisible: document.querySelector(".project-title h1")?.textContent?.trim() === "Mon projet",
       referenceContent: {
         services: [...document.querySelectorAll(".service-choice .service-name")].map((node) => node.textContent.trim()),
@@ -322,7 +324,7 @@ try {
       if (violations.length) throw new Error("Écarts à la maquette de référence :\n- " + violations.join("\n- "));
     }
     if (size.width > 900 && !details.fitsViewport) throw new Error("Le workspace dépasse la hauteur disponible à " + size.name + ".");
-    if (size.width >= 1400 && size.height >= 800) {
+    if (size.width >= 1181 && size.height >= 700) {
       if (details.document.height > size.height || !details.fitsViewport) throw new Error(`Un scroll vertical global inutile subsiste à ${size.name} : document=${details.document.height}px, viewport=${size.height}px.`);
       if (!details.referenceContent.appBuildInfoVisible || !details.referenceContent.composeCliVersionVisible || !details.referenceContent.dockerEngineText.includes("Docker Engine") || !details.referenceContent.appBuildInfoText.includes("Compose Admin")) throw new Error(`Les informations Docker et version de l'application ne sont pas visibles dans la barre latérale à ${size.name} : ${JSON.stringify(details.referenceContent)}.`);
       const workspace = details.visualMetrics.workspace;
@@ -330,11 +332,19 @@ try {
       const consolePanel = details.visualMetrics.console;
       const consoleOutput = details.visualMetrics.consoleOutput;
       if (!workspace || workspace.y + workspace.height < size.height - 70) throw new Error(`Le workspace ne remplit pas la hauteur disponible à ${size.name} : ${JSON.stringify(workspace)}.`);
-      if (!configuration || configuration.height < 280 || !consolePanel || consolePanel.height < 300 || !consoleOutput || consoleOutput.height < 200) throw new Error(`Les panneaux sont trop tassés dans une grande fenêtre à ${size.name} : ${JSON.stringify({configuration, consolePanel, consoleOutput})}.`);
-      const composeManageButton = details.visualMetrics.composeManageButton;
-      if (!composeManageButton || !details.visualMetrics.compose || composeManageButton.width < details.visualMetrics.compose.width - 50) throw new Error(`Le bouton de gestion Compose n'utilise pas la largeur disponible à ${size.name} : ${JSON.stringify({composeManageButton, compose: details.visualMetrics.compose})}.`);
-      const consoleFontSize = Number.parseFloat(await page.locator(".console-output").evaluate((element) => getComputedStyle(element).fontSize));
-      if (consoleFontSize < 12) throw new Error(`La typographie de la console est trop petite à ${size.name} : ${consoleFontSize}px.`);
+      const minimumConfigurationHeight = size.name === "native-default" ? 220 : 280;
+      const minimumConsoleHeight = size.name === "native-default" ? 260 : 300;
+      if (!configuration || configuration.height < minimumConfigurationHeight || !consolePanel || consolePanel.height < minimumConsoleHeight || !consoleOutput || consoleOutput.height < 200) throw new Error(`Les panneaux sont trop tassés dans une grande fenêtre à ${size.name} : ${JSON.stringify({configuration, consolePanel, consoleOutput})}.`);
+      const unexpectedScroll = details.scrollContainers.filter((entry) => ["html", "body", "app-root", "div.app-shell.new-shell", "main.main-shell.new-main", "div.content.new-content", "app-project-workspace", "section.workspace-console"].includes(entry.selector) && entry.scrollbar);
+      if (unexpectedScroll.length) throw new Error(`Un conteneur de page conserve un scroll à ${size.name} : ${JSON.stringify(unexpectedScroll)}.`);
+      if (size.width >= 1400) {
+        const composeManageButton = details.visualMetrics.composeManageButton;
+        if (!composeManageButton || !details.visualMetrics.compose || composeManageButton.width < details.visualMetrics.compose.width - 50) throw new Error(`Le bouton de gestion Compose n'utilise pas la largeur disponible à ${size.name} : ${JSON.stringify({composeManageButton, compose: details.visualMetrics.compose})}.`);
+      }
+      if (size.width >= 1400) {
+        const consoleFontSize = Number.parseFloat(await page.locator(".console-output").evaluate((element) => getComputedStyle(element).fontSize));
+        if (consoleFontSize < 12) throw new Error(`La typographie de la console est trop petite à ${size.name} : ${consoleFontSize}px.`);
+      }
     }
     if (details.document.width > size.width) throw new Error("Débordement horizontal global à " + size.name + ".");
     if (size.width <= 760 && Math.abs((details.shellLayout.sidebar?.width ?? 0) - size.width) > 1) throw new Error("La navigation mobile ne s'étend pas sur toute la largeur à " + size.name + ".");
