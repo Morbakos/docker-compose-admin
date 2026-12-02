@@ -2947,15 +2947,27 @@ body,
 /* Large native windows: use the available height instead of leaving the lower
    half of the workspace empty. Keep the approved compact reference unchanged. */
 @media (min-width: 1400px) and (min-height: 800px) {
-  .app-shell { height: 100vh; min-height: 100vh; }
-  .new-main { display: flex; min-height: 100vh; flex-direction: column; }
+  .app-shell { height: 100vh; min-height: 100vh; overflow: hidden; }
+  .new-main { display: flex; height: 100vh; min-height: 0; overflow: hidden; flex-direction: column; }
+  .new-main .topbar { flex: 0 0 62px; box-sizing: border-box; }
   .new-content {
-    display: flex; width: 100%; max-width: none; min-height: 0; flex: 1 1 auto;
-    box-sizing: border-box; flex-direction: column; padding: 20px 28px 24px !important;
+    display: flex; width: 100%; max-width: none; min-height: 0; height: calc(100vh - 62px); flex: 1 1 0;
+    box-sizing: border-box; flex-direction: column; overflow: hidden; padding: 20px 28px 24px !important;
   }
+  .new-content .page-footer { display: none !important; }
+  .new-shell .sidebar-footer { min-height: 42px; padding: 10px 4px 0; border-top: 1px solid #d6e1ef; }
+  .new-shell .sidebar-footer .connection-copy strong,
+  .new-shell .sidebar-footer .connection-copy span { display: block !important; }
+  .new-shell .sidebar-footer .connection-copy strong { color: #344965; font-size: 11px; }
+  .new-shell .sidebar-footer .connection-copy span { color: #7588a3; font-size: 10px; }
+  .new-shell .sidebar-footer .connection-copy::after { display: none !important; content: none !important; }
+  .new-shell .app-build-info { display: grid !important; gap: 4px; margin-top: 8px; padding-top: 9px; }
+  .new-shell .app-build-info strong { color: #405674; font-size: 11px; }
+  .new-shell .app-build-info > span { color: #7588a3; font-size: 10px; }
+  .new-shell .app-build-info .compose-cli-version { color: #8a98ad; }
   app-project-workspace {
-    display: grid; width: 100%; min-height: 0; height: 100%; flex: 1 1 auto;
-    grid-template-rows: auto auto auto minmax(280px, .92fr) minmax(300px, 1.08fr);
+    display: grid; width: 100%; min-height: 0; height: 100%; flex: 1 1 0;
+    grid-template-rows: auto auto auto minmax(0, .92fr) minmax(0, 1.08fr);
     align-content: stretch; gap: 14px !important;
   }
   app-project-workspace .project-header {

@@ -61,6 +61,7 @@
 		<div class="app-build-info">
 			<strong>Compose Admin</strong>
 			<span>v{{ buildInfo().version }} · {{ buildInfo().commit }}</span>
+			<span class="compose-cli-version">Docker Compose CLI v2</span>
 			@if (availableUpdate(); as update) {
 				<div class="update-available">Version {{ update.version }} disponible</div>
 				<button type="button" (click)="installUpdate()" [disabled]="installingUpdate()">

@@ -210,6 +210,10 @@ try {
         descriptions: document.querySelectorAll(".service-description").length,
         openApplicationEnabled: !document.querySelector(".open-app")?.hasAttribute("disabled"),
         readyLabel: getComputedStyle(document.querySelector(".sidebar-footer .connection-copy"), "::after").content.replaceAll('"', ""),
+      dockerEngineText: document.querySelector(".sidebar-footer .connection-copy")?.innerText?.replace(/\s+/g, " ").trim() ?? "",
+      appBuildInfoVisible: (() => { const el=document.querySelector(".app-build-info"); const r=el?.getBoundingClientRect(); return Boolean(r && r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none"); })(),
+      appBuildInfoText: document.querySelector(".app-build-info")?.innerText?.replace(/\s+/g, " ").trim() ?? "",
+      composeCliVersionVisible: (() => { const el=document.querySelector(".compose-cli-version"); const r=el?.getBoundingClientRect(); return Boolean(r && r.width > 0 && r.height > 0); })(),
       },
       projectHeading: document.querySelector(".project-title h1")?.textContent?.trim() ?? null,
       headerStatusVisible: (() => { const el = document.querySelector(".project-header > .status"); const rect = el?.getBoundingClientRect(); return Boolean(rect && rect.width > 0 && rect.height > 0 && getComputedStyle(el).display !== "none"); })(),
@@ -319,6 +323,8 @@ try {
     }
     if (size.width > 900 && !details.fitsViewport) throw new Error("Le workspace dépasse la hauteur disponible à " + size.name + ".");
     if (size.width >= 1400 && size.height >= 800) {
+      if (details.document.height > size.height || !details.fitsViewport) throw new Error(`Un scroll vertical global inutile subsiste à ${size.name} : document=${details.document.height}px, viewport=${size.height}px.`);
+      if (!details.referenceContent.appBuildInfoVisible || !details.referenceContent.composeCliVersionVisible || !details.referenceContent.dockerEngineText.includes("Docker Engine") || !details.referenceContent.appBuildInfoText.includes("Compose Admin")) throw new Error(`Les informations Docker et version de l'application ne sont pas visibles dans la barre latérale à ${size.name} : ${JSON.stringify(details.referenceContent)}.`);
       const workspace = details.visualMetrics.workspace;
       const configuration = details.visualMetrics.configuration;
       const consolePanel = details.visualMetrics.console;
