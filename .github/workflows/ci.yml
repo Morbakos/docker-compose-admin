@@ -16,17 +16,31 @@ concurrency:
 
 jobs:
   build:
-    name: Build installers (${{ matrix.platform }})
+    name: Build installers (${{ matrix.os }} ${{ matrix.architecture }})
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: ubuntu-latest
+          - platform: ubuntu-22.04
             os: linux
+            architecture: x64
+            rust_target: ""
+            args: ""
           - platform: windows-latest
             os: windows
+            architecture: x64
+            rust_target: ""
+            args: ""
           - platform: macos-latest
             os: macos
+            architecture: x64
+            rust_target: x86_64-apple-darwin
+            args: "--target x86_64-apple-darwin"
+          - platform: macos-latest
+            os: macos
+            architecture: arm64
+            rust_target: aarch64-apple-darwin
+            args: "--target aarch64-apple-darwin"
 
     runs-on: ${{ matrix.platform }}
     env:
@@ -40,15 +54,14 @@ jobs:
         if: matrix.os == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            build-essential \
-            curl \
-            file \
-            libssl-dev \
-            libwebkit2gtk-4.1-dev \
-            libxdo-dev \
-            libayatana-appindicator3-dev \
-            librsvg2-dev \
+          sudo apt-get install --no-install-recommends -y \\
+            build-essential \\
+            curl \\
+            file \\
+            libayatana-appindicator3-dev \\
+            librsvg2-dev \\
+            libssl-dev \\
+            libwebkit2gtk-4.1-dev \\
             patchelf
 
       - name: Install Bun
@@ -58,6 +71,8 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
 
       - name: Install frontend dependencies
         run: bun install --frozen-lockfile
@@ -68,22 +83,15 @@ jobs:
       - name: Lint Angular frontend
         run: bun run lint
 
-      - name: Build Angular frontend
-        run: bun run build
-
       - name: Run Rust tests
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib
 
-      - name: Build Rust release
-        run: cargo build --release --manifest-path src-tauri/Cargo.toml
-
-      - name: Build desktop installers
-        run: bun run tauri build
-
-      - name: Upload installers
-        uses: actions/upload-artifact@v4
+      # tauri-action invokes "bun tauri build". Tauri's beforeBuildCommand
+      # builds Angular, so the frontend is built exactly once by the Tauri pipeline.
+      - name: Build Tauri application
+        uses: tauri-apps/tauri-action@v1
         with:
-          name: compose-admin-${{ matrix.os }}
-          path: src-tauri/target/release/bundle/**
-          if-no-files-found: error
-          retention-days: 14
+          tauriScript: bun tauri
+          args: ${{ matrix.args }}
+          uploadWorkflowArtifacts: true
+          workflowArtifactNamePattern: compose-admin-[platform]-[arch]-[bundle]
