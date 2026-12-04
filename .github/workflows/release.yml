@@ -60,7 +60,7 @@ jobs:
         run: |
           TAURI_VERSION="$(node -p "require('./src-tauri/tauri.conf.json').version")"
           NPM_VERSION="$(node -p "require('./package.json').version")"
-          CARGO_VERSION="$(sed -n 's/^version = "\([^"]*\)"/\1/p' src-tauri/Cargo.toml | head -n 1)"
+          CARGO_VERSION="$(sed -n 's/^version = "\\([^"]*\\)"/\\1/p' src-tauri/Cargo.toml | head -n 1)"
           if [ "${GITHUB_REF_NAME}" != "v${TAURI_VERSION}" ] || [ "${NPM_VERSION}" != "${TAURI_VERSION}" ] || [ "${CARGO_VERSION}" != "${TAURI_VERSION}" ]; then
             echo "Release tag and versions in tauri.conf.json, package.json and Cargo.toml must match."
             exit 1
@@ -72,14 +72,14 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y \
-            build-essential \
-            curl \
-            file \
-            libayatana-appindicator3-dev \
-            librsvg2-dev \
-            libssl-dev \
-            libwebkit2gtk-4.1-dev \
+          sudo apt-get install --no-install-recommends -y \\
+            build-essential \\
+            curl \\
+            file \\
+            libayatana-appindicator3-dev \\
+            librsvg2-dev \\
+            libssl-dev \\
+            libwebkit2gtk-4.1-dev \\
             patchelf
 
       - name: Install Bun
@@ -97,7 +97,8 @@ jobs:
 
       - name: Run release preflight checks
         run: |
-          bun run build
+          bun run test
+          bun run lint
           cargo test --manifest-path src-tauri/Cargo.toml --lib
 
       - name: Inject updater public key into Tauri configuration
@@ -108,7 +109,7 @@ jobs:
           const path = 'src-tauri/tauri.conf.json';
           const config = JSON.parse(fs.readFileSync(path, 'utf8'));
           config.plugins.updater.pubkey = process.env.TAURI_UPDATER_PUBLIC_KEY;
-          fs.writeFileSync(path, JSON.stringify(config, null, 2) + '\n');
+          fs.writeFileSync(path, JSON.stringify(config, null, 2) + '\\n');
           NODE
 
       - name: Build and publish Tauri release
@@ -137,6 +138,7 @@ jobs:
           releaseDraft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
           uploadUpdaterJson: true
+          tauriScript: bun tauri
           args: >-
             ${{ matrix.args }}
             --config '{"bundle":{"createUpdaterArtifacts":true}}'
