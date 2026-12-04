@@ -54,14 +54,14 @@ jobs:
         if: matrix.os == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y \\
-            build-essential \\
-            curl \\
-            file \\
-            libayatana-appindicator3-dev \\
-            librsvg2-dev \\
-            libssl-dev \\
-            libwebkit2gtk-4.1-dev \\
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            curl \
+            file \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
             patchelf
 
       - name: Install Bun
