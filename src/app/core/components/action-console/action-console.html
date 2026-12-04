@@ -1,0 +1,76 @@
+<section class="action-console" [class.is-fullscreen]="fullscreen()">
+	<header class="console-header">
+		<div class="console-title">
+			<strong>{{ title() }}</strong>
+			@if (description()) { <span>{{ description() }}</span> }
+			@if (isRunning()) { <span class="activity-indicator">En direct</span> }
+			<span class="line-count">{{ visibleEntries().length }} / {{ entries().length }} lignes</span>
+		</div>
+		<div class="console-actions">
+			<span class="activity-indicator live-label"><app-lucide-icon name="check" /> Suivi en direct</span>
+			@if (cancellable() && isRunning()) {
+				<button type="button" class="cancel-action" (click)="cancelRequested.emit()"><app-lucide-icon name="stop-circle" /> Annuler l’action</button>
+			}
+			<button type="button" class="clear-action" (click)="clear.emit()" [disabled]="entries().length === 0" aria-label="Vider les logs" title="Effacer les lignes affichées"><app-lucide-icon name="trash-2" /> Effacer</button>
+			<button
+				type="button"
+				class="fullscreen-action"
+				(click)="toggleFullscreen()"
+				[attr.aria-label]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'"
+				[attr.title]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'">
+				<app-lucide-icon [name]="fullscreen() ? 'minimize' : 'maximize'" />
+			</button>
+		</div>
+	</header>
+	<nav class="source-filters" aria-label="Filtrer l’activité">
+		<button type="button" [class.active]="selectedSource() === 'all'" (click)="selectedSource.set('all')">Tout</button>
+		<button type="button" [class.active]="selectedSource() === 'action'" (click)="selectedSource.set('action')">Opérations</button>
+		<button type="button" [class.active]="selectedSource() === 'watch'" (click)="selectedSource.set('watch')">Démarrage et synchronisation</button>
+		<button type="button" [class.active]="selectedSource() === 'container'" (click)="selectedSource.set('container')">Application</button>
+	</nav>
+	@if (error(); as message) { <p class="error-message">{{ message }}</p> }
+	<div class="console-output" #console>
+		@for (item of activityItems(); track item.key) {
+			@if (item.kind === 'operation') {
+				<details class="operation-entry" [class.warning]="item.severity === 'warning'" [class.error]="item.severity === 'error'" [open]="item.severity === 'error'">
+					<summary>
+						<span class="activity-icon"><app-lucide-icon [name]="item.severity === 'normal' ? 'scroll-text' : 'alert-triangle'" /></span>
+						<span class="activity-title">{{ operationLabel(item.operation) }}</span>
+						<span class="activity-meta">{{ item.entries.length }} lignes · détails techniques</span>
+						<span class="timestamp">{{ item.entries[0].timestamp | date:'HH:mm:ss' }}</span>
+					</summary>
+					<div class="operation-output">
+						@for (entry of item.entries; track $index) {
+							<div class="log-line">
+								<span class="timestamp">{{ entry.timestamp | date:'HH:mm:ss' }}</span>
+								<span class="stream-label">{{ entry.stream === 'stderr' ? 'stderr' : 'stdout' }}</span>
+								<span class="message">{{ entry.line }}</span>
+							</div>
+						}
+					</div>
+				</details>
+			} @else {
+				@let parsedLine = parseConsoleLine(item.entry.line);
+				<div class="log-line activity-line" [class.warning]="item.severity === 'warning'" [class.error]="item.severity === 'error'">
+					@if (parsedLine) {
+						<span class="timestamp">{{ parsedLine.timestamp }}</span>
+						<span
+							class="source-label"
+							[class.compose]="parsedLine.source === 'compose'"
+							[class.web]="parsedLine.source === 'web'"
+							[class.api]="parsedLine.source === 'api'"
+							[class.db]="parsedLine.source === 'db'">{{ parsedLine.source }}</span>
+						<span class="log-separator"> | </span>
+						<span class="message">{{ parsedLine.message }}</span>
+					} @else {
+						<span class="timestamp">{{ item.entry.timestamp | date:'HH:mm:ss' }}</span>
+						<span class="source-label" [class.watch]="item.entry.source === 'watch'">{{ sourceLabel(item.entry.source) }}</span>
+						<span class="message">{{ item.entry.line }}</span>
+					}
+				</div>
+			}
+		} @empty {
+			<p class="empty-state">{{ entries().length ? 'Aucun message dans cette catégorie.' : isRunning() ? 'En attente des premiers messages…' : 'Aucun message pour le moment.' }}</p>
+		}
+	</div>
+</section>

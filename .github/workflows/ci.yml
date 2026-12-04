@@ -1,0 +1,97 @@
+name: Cross-platform build
+
+on:
+  push:
+    branches: [main, feat/compose-dashboard-mvp]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build installers (${{ matrix.os }} ${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-22.04
+            os: linux
+            architecture: x64
+            rust_target: ""
+            args: ""
+          - platform: windows-latest
+            os: windows
+            architecture: x64
+            rust_target: ""
+            args: ""
+          - platform: macos-latest
+            os: macos
+            architecture: x64
+            rust_target: x86_64-apple-darwin
+            args: "--target x86_64-apple-darwin"
+          - platform: macos-latest
+            os: macos
+            architecture: arm64
+            rust_target: aarch64-apple-darwin
+            args: "--target aarch64-apple-darwin"
+
+    runs-on: ${{ matrix.platform }}
+    env:
+      GIT_COMMIT: ${{ github.sha }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux system dependencies
+        if: matrix.os == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            curl \
+            file \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            patchelf
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run frontend unit tests
+        run: bun run test
+
+      - name: Lint Angular frontend
+        run: bun run lint
+
+      - name: Run Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+
+      # tauri-action invokes "bun tauri build". Tauri's beforeBuildCommand
+      # builds Angular, so the frontend is built exactly once by the Tauri pipeline.
+      - name: Build Tauri application
+        uses: tauri-apps/tauri-action@v1
+        with:
+          tauriScript: bun tauri
+          args: ${{ matrix.args }}
+          uploadWorkflowArtifacts: true
+          workflowArtifactNamePattern: compose-admin-[platform]-[arch]-[bundle]
