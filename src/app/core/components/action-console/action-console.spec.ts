@@ -34,6 +34,35 @@ describe("ActionConsole", () => {
 		fixture.detectChanges();
 		expect(fixture.nativeElement.textContent).toContain("Aucun message dans cette catégorie.");
 	});
+	it("parses reference-style log rows into timestamp, service, separator, and message", async () => {
+		const entries: ComposeOutput[] = [{
+			projectDirectory: "/work/app",
+			source: "container",
+			stream: "stdout",
+			line: "[14:32:18] compose | Starting services...",
+			timestamp: 1,
+		}];
+		await TestBed.configureTestingModule({ imports: [ActionConsole] }).compileComponents();
+		const fixture = TestBed.createComponent(ActionConsole);
+		fixture.componentRef.setInput("title", "Logs");
+		fixture.componentRef.setInput("entries", entries);
+		fixture.detectChanges();
+
+		expect(fixture.componentInstance.parseConsoleLine("[14:32:19] web | Server ready")).toEqual({
+			timestamp: "[14:32:19]",
+			source: "web",
+			message: "Server ready",
+		});
+		expect(fixture.componentInstance.parseConsoleLine("plain log line")).toBeNull();
+
+		const row = fixture.nativeElement.querySelector(".activity-line");
+		expect(row.querySelector(".timestamp").textContent.trim()).toBe("[14:32:18]");
+		expect(row.querySelector(".source-label").textContent.trim()).toBe("compose");
+		expect(row.querySelector(".source-label").classList.contains("compose")).toBe(true);
+		expect(row.querySelector(".log-separator").textContent.trim()).toBe("|");
+		expect(row.querySelector(".message").textContent.trim()).toBe("Starting services...");
+	});
+
 	it("exposes cancellation and toggles fullscreen on the console", async () => {
 		await TestBed.configureTestingModule({ imports: [ActionConsole] }).compileComponents();
 		const fixture = TestBed.createComponent(ActionConsole);

@@ -40,7 +40,7 @@
 				<app-lucide-icon name="rotate-cw" /> Redémarrer
 			</button>
 			<button class="cancel-action" type="button" [disabled]="!cancellable()" (click)="cancelAction.emit()">
-				<app-lucide-icon name="stop-circle" /> Annuler
+				<app-lucide-icon name="x" /> Annuler
 			</button>
 		</div>
 	</div>
@@ -55,7 +55,7 @@
 				type="button"
 				[disabled]="busy() || selectedServices().length === 0"
 				(click)="projectAction.emit('build')">
-				<app-lucide-icon name="hammer" /> Construire
+				<app-lucide-icon name="package" /> Construire
 			</button>
 			<button
 				class="secondary"
@@ -176,7 +176,7 @@
 			[attr.aria-selected]="consoleTab() === 'logs'"
 			[class.active]="consoleTab() === 'logs'"
 			(click)="consoleTab.set('logs')">
-			<app-lucide-icon name="scroll-text" /> Logs
+			<span class="tab-button-content"><app-lucide-icon name="scroll-text" /><span class="tab-label">Logs</span></span>
 		</button>
 		<button
 			type="button"
@@ -184,7 +184,7 @@
 			[attr.aria-selected]="consoleTab() === 'services'"
 			[class.active]="consoleTab() === 'services'"
 			(click)="consoleTab.set('services')">
-			<app-lucide-icon name="layers" /> Services <span>{{ containers().length }}</span>
+			<span class="tab-button-content"><app-lucide-icon name="box" /><span class="tab-label">Services</span></span>
 		</button>
 		<button
 			type="button"
@@ -192,7 +192,7 @@
 			[attr.aria-selected]="consoleTab() === 'resources'"
 			[class.active]="consoleTab() === 'resources'"
 			(click)="consoleTab.set('resources')">
-			<app-lucide-icon name="refresh-cw" /> Resources
+			<span class="tab-button-content"><app-lucide-icon name="download" /><span class="tab-label">Ressources</span></span>
 		</button>
 		<button
 			type="button"
@@ -200,7 +200,7 @@
 			[attr.aria-selected]="consoleTab() === 'details'"
 			[class.active]="consoleTab() === 'details'"
 			(click)="consoleTab.set('details')">
-			<app-lucide-icon name="alert-triangle" /> Détails
+			<span class="tab-button-content"><app-lucide-icon name="info" /><span class="tab-label">Détails</span></span>
 		</button>
 	</nav>
 	<div class="console-tab-content">

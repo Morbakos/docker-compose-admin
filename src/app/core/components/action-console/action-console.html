@@ -7,13 +7,18 @@
 			<span class="line-count">{{ visibleEntries().length }} / {{ entries().length }} lignes</span>
 		</div>
 		<div class="console-actions">
-			<span class="activity-indicator live-label">Suivi en direct</span>
+			<span class="activity-indicator live-label"><app-lucide-icon name="check" /> Suivi en direct</span>
 			@if (cancellable() && isRunning()) {
 				<button type="button" class="cancel-action" (click)="cancelRequested.emit()"><app-lucide-icon name="stop-circle" /> Annuler l’action</button>
 			}
 			<button type="button" class="clear-action" (click)="clear.emit()" [disabled]="entries().length === 0" aria-label="Vider les logs" title="Effacer les lignes affichées"><app-lucide-icon name="trash-2" /> Effacer</button>
-			<button type="button" (click)="toggleFullscreen()" [attr.aria-label]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'">
-				<app-lucide-icon [name]="fullscreen() ? 'minimize' : 'maximize'" /> {{ fullscreen() ? 'Réduire' : 'Plein écran' }}
+			<button
+				type="button"
+				class="fullscreen-action"
+				(click)="toggleFullscreen()"
+				[attr.aria-label]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'"
+				[attr.title]="fullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran'">
+				<app-lucide-icon [name]="fullscreen() ? 'minimize' : 'maximize'" />
 			</button>
 		</div>
 	</header>
@@ -45,10 +50,23 @@
 					</div>
 				</details>
 			} @else {
+				@let parsedLine = parseConsoleLine(item.entry.line);
 				<div class="log-line activity-line" [class.warning]="item.severity === 'warning'" [class.error]="item.severity === 'error'">
-					<span class="timestamp">{{ item.entry.timestamp | date:'HH:mm:ss' }}</span>
-					<span class="source-label" [class.watch]="item.entry.source === 'watch'">{{ sourceLabel(item.entry.source) }}</span>
-					<span class="message">{{ item.entry.line }}</span>
+					@if (parsedLine) {
+						<span class="timestamp">{{ parsedLine.timestamp }}</span>
+						<span
+							class="source-label"
+							[class.compose]="parsedLine.source === 'compose'"
+							[class.web]="parsedLine.source === 'web'"
+							[class.api]="parsedLine.source === 'api'"
+							[class.db]="parsedLine.source === 'db'">{{ parsedLine.source }}</span>
+						<span class="log-separator"> | </span>
+						<span class="message">{{ parsedLine.message }}</span>
+					} @else {
+						<span class="timestamp">{{ item.entry.timestamp | date:'HH:mm:ss' }}</span>
+						<span class="source-label" [class.watch]="item.entry.source === 'watch'">{{ sourceLabel(item.entry.source) }}</span>
+						<span class="message">{{ item.entry.line }}</span>
+					}
 				</div>
 			}
 		} @empty {

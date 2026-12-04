@@ -15,6 +15,12 @@ import type { ComposeOutput } from "@services";
 import { LucideIcon } from "../lucide-icon/lucide-icon";
 import { groupConsoleEntries } from "./console-activity";
 
+interface ParsedConsoleLine {
+	timestamp: string;
+	source: string;
+	message: string;
+}
+
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [DatePipe, LucideIcon],
@@ -48,6 +54,16 @@ export class ActionConsole {
 			const element = this.consoleElement()?.nativeElement;
 			if (element) element.scrollTop = element.scrollHeight;
 		});
+	}
+
+	parseConsoleLine(line: string): ParsedConsoleLine | null {
+		const match = /^(\[\d{2}:\d{2}:\d{2}\])\s+([a-zA-Z0-9_.-]+)\s+\|\s?(.*)$/.exec(line);
+		if (!match) return null;
+		return {
+			timestamp: match[1] ?? "",
+			source: match[2] ?? "",
+			message: match[3] ?? "",
+		};
 	}
 
 	sourceLabel(source: ComposeOutput["source"]): string {

@@ -4,14 +4,18 @@
 			<div
 				class="brand-mark"
 				aria-hidden="true">
-				<app-lucide-icon name="box" />
+				<svg viewBox="0 0 24 24" focusable="false">
+					<path d="M12 1.5 22.5 7.25 12 13 1.5 7.25 12 1.5Z" fill="#68B4FF" />
+					<path d="M1.5 7.25 12 13v9.5L1.5 16.75v-9.5Z" fill="#2476E8" />
+					<path d="M22.5 7.25 12 13v9.5l10.5-5.75v-9.5Z" fill="#0E55C3" />
+				</svg>
 			</div>
 			<div><strong>Compose Admin</strong><span>Environnement local</span></div>
 		</div>
 		<nav class="sidebar-navigation" aria-label="Navigation principale">
-			<a class="nav-item active" href="#workspace"><app-lucide-icon name="play" /> Environnement</a>
+			<a class="nav-item active" href="#workspace"><app-lucide-icon name="layout-dashboard" /> Environnement</a>
 			<details class="sidebar-project-menu">
-				<summary class="nav-item"><app-lucide-icon name="layout-grid" /> Projets <span class="project-count">{{ projects().length }}</span></summary>
+				<summary class="nav-item"><app-lucide-icon name="folder" /> Projets <span class="project-count">{{ projects().length }}</span></summary>
 				<div class="sidebar-projects" id="projects">
 			@for (project of projects(); track project.directory) {
 				<div class="sidebar-project-entry">
