@@ -1,46 +1,47 @@
 {
-  "$schema": "https://schema.tauri.app/config/2",
-  "productName": "compose_admin",
-  "version": "0.1.1",
-  "identifier": "com.alexis.docker-compose-admin",
-  "build": {
-    "beforeDevCommand": "bun run start",
-    "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "bun run build",
-    "frontendDist": "../dist/docker-compose-admin/browser"
-  },
-  "app": {
-    "windows": [
-      {
-        "title": "Compose Admin",
-        "width": 1280,
-        "height": 820,
-        "minWidth": 960,
-        "minHeight": 640
-      }
-    ],
-    "security": {
-      "csp": null
-    }
-  },
-  "bundle": {
-    "active": true,
-    "createUpdaterArtifacts": false,
-    "targets": "all",
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ]
-  },
-  "plugins": {
-    "updater": {
-      "pubkey": "PUBLIC_KEY_INJECTED_BY_RELEASE_WORKFLOW",
-      "endpoints": [
-        "https://github.com/Morbakos/docker-compose-admin/releases/latest/download/latest.json"
-      ]
-    }
-  }
+	"$schema": "https://schema.tauri.app/config/2",
+	"productName": "compose_admin",
+	"version": "0.1.0",
+	"identifier": "com.alexis.docker-compose-admin",
+	"build": {
+		"beforeDevCommand": "bun run start",
+		"devUrl": "http://localhost:1420",
+		"beforeBuildCommand": "bun run build",
+		"frontendDist": "../dist/docker-compose-admin/browser"
+	},
+	"app": {
+		"windows": [
+			{
+				"title": "Compose Admin",
+				"width": 1280,
+				"height": 820,
+				"minWidth": 960,
+				"minHeight": 640
+			}
+		],
+		"security": {
+			"csp": null
+		}
+	},
+	"bundle": {
+		"active": true,
+		"createUpdaterArtifacts": false,
+		"targets": "all",
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		]
+	},
+	"plugins": {
+		"updater": {
+			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc2N0FDQTY2QkNGQkZBRUQKUldUdCt2dThac3A2ZGswdHZOM3JNU1AxSlVLY0dxRDlFVzk5RFdGL2pUTFdkeklPUEQ3T2dRNk4K",
+			"endpoints": [
+				"https://github.com/Morbakos/docker-compose-admin/releases/latest/download/latest.json"
+			],
+			"requireSignedVersion": true
+		}
+	}
 }
