@@ -5,6 +5,8 @@
 		"ng": "ng",
 		"start": "ng serve",
 		"build": "ng build",
+		"build:linux": "tauri build",
+		"build:windows": "tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc",
 		"watch": "ng build --watch --configuration development",
 		"format": "prettier --config .prettierrc.json src/",
 		"format:fix": "prettier --config .prettierrc.json --write src/",
