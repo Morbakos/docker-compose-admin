@@ -74,7 +74,7 @@ jobs:
         permissions:
             contents: write
         outputs:
-            release_id: ${{ steps.create-release.outputs.release_id }}
+            release_id: ${{ steps.create-release.outputs.result }}
             tag_name: ${{ steps.create-release.outputs.tag_name }}
         steps:
             - name: Create draft release
