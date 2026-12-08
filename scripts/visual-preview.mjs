@@ -121,6 +121,7 @@ try {
     { name: "desktop", width: 1440, height: 1000 },
     { name: "audit-1440x900", width: 1440, height: 900 },
     { name: "native-default", width: 1280, height: 820 },
+    { name: "plan-intermediate", width: 1280, height: 800 },
     { name: "audit-dpi-125", width: 1280, height: 820, deviceScaleFactor: 1.25 },
     { name: "audit-dpi-150", width: 1280, height: 820, deviceScaleFactor: 1.5 },
     { name: "native-screenshot", width: 1664, height: 864 },
