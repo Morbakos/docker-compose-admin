@@ -1,0 +1,49 @@
+.action-console {
+	border: 1px solid var(--border, #30343b);
+	border-radius: 12px;
+	overflow: hidden;
+	background: var(--surface, #171a20);
+	color: var(--text, #e8eaf0);
+}
+.console-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border, #30343b); }
+.console-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.console-title > span { color: var(--muted, #9ba3b4); font-size: 12px; }
+.activity-indicator { color: var(--success, #70c99b) !important; }
+.line-count { white-space: nowrap; }
+.console-actions { display: flex; gap: 8px; }
+.source-filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 16px; border-bottom: 1px solid var(--border, #30343b); }
+.source-filters button { border: 1px solid var(--border, #30343b); border-radius: 999px; padding: 5px 10px; background: transparent; color: var(--muted, #9ba3b4); font: inherit; font-size: 11px; cursor: pointer; }
+.source-filters button.active { border-color: #547fc7; color: #dce8ff; background: #263a5b; }
+.console-actions button { border: 1px solid var(--border, #30343b); border-radius: 7px; padding: 6px 10px; background: transparent; color: inherit; cursor: pointer; }
+.console-actions button:disabled { opacity: .45; cursor: default; }
+.console-actions .cancel-action { border-color: #b94b4b; color: #ff9b9b; }
+.console-output { max-height: var(--console-output-max-height, 300px); overflow: auto; padding: 12px 16px; font: 12px/1.6 var(--font-family-mono, ui-monospace); white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; direction: ltr; }
+.log-line { display: flex; justify-content: flex-start; gap: 12px; text-align: left; direction: ltr; }
+.log-line.error { color: #ff9b9b; }
+.log-line.warning { color: #e5bd79; }
+.timestamp { flex: 0 0 auto; color: var(--muted, #8e96a5); }
+.source-label, .stream-label { flex: 0 0 auto; color: #9fb6da; font: 10px/1.6 system-ui, sans-serif; }
+.source-label.watch { color: #b6a2df; }
+.stream-label { color: var(--muted, #8e96a5); }
+.message { min-width: 0; }
+.operation-entry { margin: 0 0 7px; border: 1px solid var(--border, #30343b); border-radius: 7px; background: rgba(255,255,255,.025); }
+.operation-entry > summary { display: flex; align-items: center; gap: 9px; padding: 8px 10px; cursor: pointer; list-style: none; }
+.operation-entry > summary::-webkit-details-marker { display: none; }
+.operation-entry > summary::after { content: "Détails"; margin-left: auto; color: var(--muted, #9ba3b4); font: 10px system-ui, sans-serif; }
+.operation-entry[open] > summary::after { content: "Masquer"; }
+.operation-entry.warning { border-color: #8d6b36; }
+.operation-entry.error { border-color: #a74747; }
+.operation-entry.warning .activity-icon { color: #e5bd79; }
+.operation-entry.error .activity-icon { color: #ff9b9b; }
+.activity-icon { display: inline-flex; color: #9fb6da; }
+.activity-title { font: 600 12px system-ui, sans-serif; }
+.activity-meta { color: var(--muted, #9ba3b4); font: 10px system-ui, sans-serif; }
+.operation-entry .timestamp { margin-left: auto; }
+.operation-output { padding: 8px 10px; border-top: 1px solid var(--border, #30343b); }
+.operation-output .log-line { margin: 2px 0; }
+.activity-line { padding: 2px 0; }
+.empty-state { color: var(--muted, #9ba3b4); margin: 0; }
+.error-message { color: #ff9b9b; padding: 8px 16px; margin: 0; }
+.action-console.is-fullscreen { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; border-radius: 0; background: var(--surface, #171a20); box-shadow: 0 0 0 100vmax rgba(10, 12, 16, .94); }
+.action-console.is-fullscreen .console-output { flex: 1; max-height: none; min-height: 0; }
+.action-console.is-fullscreen .console-header { flex-shrink: 0; }

@@ -1,0 +1,203 @@
+:host {
+	display: block;
+}
+.services-card {
+	padding: 20px 22px;
+	border: 1px solid #dfe7f2;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 5px 18px #233c5b08;
+}
+.card-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+}
+.eyebrow {
+	color: #6685bd;
+	font-size: 11px;
+	font-weight: 750;
+	letter-spacing: 1px;
+}
+h2 {
+	margin: 5px 0;
+	color: #1d2b42;
+	font-size: 21px;
+}
+.card-heading p,
+.empty-copy {
+	margin: 0;
+	color: #7e8ba0;
+	font-size: 14px;
+}
+.selection-count {
+	padding: 7px 11px;
+	border-radius: 20px;
+	color: #285bb4;
+	background: #edf4ff;
+	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.selection-toolbar {
+	display: flex;
+	gap: 16px;
+	margin: 22px 0 12px;
+}
+.selection-toolbar button {
+	padding: 0;
+	border: 0;
+	color: #3568bb;
+	background: none;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 650;
+	cursor: pointer;
+}
+.service-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+.service-choice {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	gap: 11px;
+	padding: 10px 6px;
+	border: 0;
+	border-bottom: 1px solid #e8edf4;
+	border-radius: 0;
+	background: #fff;
+	cursor: pointer;
+	transition: 0.15s;
+}
+.service-choice:hover {
+	background: #f7faff;
+}
+.service-choice.checked {
+	background: #f8faff;
+}
+.service-choice input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+.checkmark {
+	display: grid;
+	width: 19px;
+	height: 19px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 1.5px solid #b7c2d2;
+	border-radius: 5px;
+	background: #fff;
+}
+.checked .checkmark {
+	border-color: #1871fe;
+	background: #1871fe;
+}
+.checked .checkmark:after {
+	content: "";
+	width: 8px;
+	height: 4px;
+	border: 2px solid white;
+	border-top: 0;
+	border-right: 0;
+	transform: rotate(-45deg) translateY(-1px);
+}
+.service-name {
+	overflow-wrap: anywhere;
+	color: #2f4059;
+	font-size: 14px;
+	font-weight: 650;
+}
+@media (max-width: 600px) {
+	.card-heading {
+		flex-direction: column;
+	}
+	.services-card {
+		padding: 18px;
+	}
+}
+
+.watch-badge {
+	margin-left: auto;
+	padding: 3px 7px;
+	border-radius: 5px;
+	color: #207830;
+	background: #e2f4e3;
+	font-size: 10px;
+	font-weight: 750;
+	letter-spacing: .3px;
+}
+
+@media (min-width: 761px) {
+	.services-card {
+		padding: 15px 17px;
+	}
+
+	.card-heading h2 {
+		font-size: 18px;
+	}
+
+	.card-heading p {
+		font-size: 12px;
+	}
+
+	.selection-toolbar {
+		gap: 12px;
+		margin: 12px 0 7px;
+	}
+
+	.service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 14px;
+	}
+
+	.service-choice {
+		gap: 8px;
+		padding: 7px 4px;
+	}
+
+	.service-name {
+		font-size: 12px;
+	}
+}
+
+@media (max-width: 760px) {
+	.service-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (min-width: 761px) {
+	.services-card { padding: 9px 10px; border-radius: 8px; box-shadow: none; }
+	.card-heading { gap: 8px; }
+	.eyebrow { font-size: 8px; letter-spacing: .6px; }
+	h2 { margin: 3px 0; font-size: 13px; }
+	.card-heading p, .empty-copy { font-size: 9px; line-height: 1.3; }
+	.selection-count { padding: 4px 7px; font-size: 9px; }
+	.selection-toolbar { gap: 10px; margin: 9px 0 5px; }
+	.selection-toolbar button { font-size: 9px; }
+	.service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+	.service-choice { gap: 7px; padding: 4px 3px; }
+	.checkmark { width: 14px; height: 14px; border-radius: 3px; }
+	.service-name { font-size: 10px; }
+	.watch-badge { padding: 2px 5px; font-size: 8px; }
+}
+
+@media (min-width: 761px) {
+  .services-card { min-height: 100%; padding: 12px 14px; border-radius: 8px; box-shadow: none; }
+  .card-heading h2 { margin: 3px 0; font-size: 14px; }
+  .card-heading p { font-size: 10px; }
+  .selection-toolbar { margin: 9px 0 5px; }
+  .selection-toolbar button { font-size: 10px; }
+  .service-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .selection-toolbar { gap: 7px; margin: 0; }
+  .selection-toolbar button { font-size: 8px; }
+  .service-choice { min-height: 18px; padding: 2px 3px; border-bottom: 1px solid #edf1f6; }
+  .checkmark { width: 12px; height: 12px; }
+  .service-name { font-size: 10px; }
+}
