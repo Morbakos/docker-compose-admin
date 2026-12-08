@@ -76,6 +76,24 @@ jobs:
               with:
                   script: |
                       const tag = context.ref.replace("refs/tags/", "");
+
+                      // Reuse the draft if a previous attempt created it before a build failed.
+                      try {
+                        const { data: existing } = await github.rest.repos.getReleaseByTag({
+                          owner: context.repo.owner,
+                          repo: context.repo.repo,
+                          tag
+                        });
+
+                        if (!existing.draft) {
+                          throw new Error(`Release ${tag} already exists and is published.`);
+                        }
+
+                        return existing.id;
+                      } catch (error) {
+                        if (error.status !== 404) throw error;
+                      }
+
                       const { data } = await github.rest.repos.createRelease({
                         owner: context.repo.owner,
                         repo: context.repo.repo,
