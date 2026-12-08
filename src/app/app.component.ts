@@ -1,11 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from "@angular/core";
-import type { ComposeAction, ComposeContainer, PersistedComposeProject } from "./core/services/docker.service";
 import { ProjectWorkspace } from "./core/components/project-workspace/project-workspace";
 import { LucideIcon } from "./core/components/lucide-icon/lucide-icon";
-import { ProjectEnvironmentService } from "./core/services/project-environment.service";
-import { ProjectCatalogFacade } from "./core/services/project-catalog.facade";
-import { ApplicationUpdateService } from "./core/services/application-update.service";
-import { DockerEngineMonitorService } from "./core/services/docker-engine-monitor.service";
+import { ApplicationUpdateService, ComposeAction, ComposeContainer, DockerEngineMonitorService, PersistedComposeProject, ProjectCatalogFacade, ProjectEnvironmentService } from "@services";
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,

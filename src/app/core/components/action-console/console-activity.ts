@@ -1,4 +1,4 @@
-import type { ComposeOutput } from "../../services/docker.service";
+import type { ComposeOutput } from "@services";
 
 export type ConsoleSeverity = "normal" | "warning" | "error";
 

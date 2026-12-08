@@ -7,7 +7,9 @@ export const commands = {
 	pickComposeDirectory: () => __TAURI_INVOKE<string | null>("pick_compose_directory"),
 	scanComposeDirectory: (rootDirectory: string) => __TAURI_INVOKE<ComposeProject[]>("scan_compose_directory", { rootDirectory }),
 	runComposeAction: (rootDirectory: string, projectDirectory: string, action: string, services: string[]) => __TAURI_INVOKE<string>("run_compose_action", { rootDirectory, projectDirectory, action, services }),
-	getComposeLogs: (rootDirectory: string, projectDirectory: string) => __TAURI_INVOKE<string>("get_compose_logs", { rootDirectory, projectDirectory }),
+	cancelComposeOperation: (projectDirectory: string) => __TAURI_INVOKE<null>("cancel_compose_operation", { projectDirectory }),
+	startComposeLogs: (rootDirectory: string, projectDirectory: string) => __TAURI_INVOKE<null>("start_compose_logs", { rootDirectory, projectDirectory }),
+	stopComposeLogs: (projectDirectory: string) => __TAURI_INVOKE<null>("stop_compose_logs", { projectDirectory }),
 	getDockerEngineStatus: () => __TAURI_INVOKE<DockerEngineStatus_Serialize>("get_docker_engine_status"),
 	getComposeContainers: (rootDirectory: string, projectDirectory: string) => __TAURI_INVOKE<ComposeContainer_Serialize[]>("get_compose_containers", { rootDirectory, projectDirectory }),
 	runComposeServiceAction: (rootDirectory: string, projectDirectory: string, service: string, action: string) => __TAURI_INVOKE<string>("run_compose_service_action", { rootDirectory, projectDirectory, service, action }),
@@ -22,6 +24,20 @@ export const commands = {
 };
 
 /* Types */
+export type AppError = AppError_Serialize | AppError_Deserialize;
+
+export type AppError_Deserialize = {
+	code: string,
+	message: string,
+	details?: string | null,
+};
+
+export type AppError_Serialize = {
+	code: string,
+	message: string,
+	details: string | null,
+};
+
 export type BuildInfo = {
 	version: string,
 	commit: string,

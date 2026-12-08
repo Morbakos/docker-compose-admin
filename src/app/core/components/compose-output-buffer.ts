@@ -1,4 +1,4 @@
-import type { ComposeOutput } from "../services/docker.service";
+import type { ComposeOutput } from "@services";
 
 export const MAX_COMPOSE_OUTPUT_LINES = 5000;
 

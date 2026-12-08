@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AppErrorCatalogService } from "../src/app/core/services/app-error-catalog.service";
+import { AppErrorCatalogService } from "../src/app/co@services";
 
 describe("AppErrorCatalogService", () => {
 	const catalog = new AppErrorCatalogService();
