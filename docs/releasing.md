@@ -8,7 +8,7 @@ Before preparing a release, update the same semantic version in all three files:
 - `src-tauri/Cargo.toml` (`package.version`)
 - `package.json` (`version`)
 
-The publish workflow checks that the pushed tag and all three versions match. For version `0.2.0`, the tag must be `v0.2.0`.
+Keep all three versions identical. The publish workflow is triggered by a pushed `v*` tag; for version `0.2.0`, push the tag `v0.2.0`.
 
 ## Configure the Tauri updater signing key
 
@@ -39,9 +39,9 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-This tag push triggers `.github/workflows/publish.yml`. The workflow runs `tauri-apps/tauri-action@v1` for Windows x64, macOS Intel (x64), macOS Apple Silicon (arm64), and Linux x64. **The Tauri action creates the GitHub Release itself** for the pushed tag and uploads the installers, signed updater bundles, and `latest.json`. No separate release-creation step or GitHub CLI command is needed.
+This tag push triggers `.github/workflows/publish.yml`. The workflow follows the [official Tauri GitHub pipeline](https://v2.tauri.app/distribute/pipelines/github/) and runs `tauri-apps/tauri-action@v1` for Windows x64, macOS Intel (x64), macOS Apple Silicon (arm64), and Linux x64. The action builds the application and creates/updates the GitHub Release for the pushed tag. Updater artifacts are signed with `TAURI_SIGNING_PRIVATE_KEY`; no separate release-creation step is needed.
 
-The regular CI workflow validates pushes and pull requests and builds the application for all supported desktop targets. It does not publish a GitHub Release and does not need the updater private key.
+The CI workflow runs frontend tests, lint, Angular build, Rust tests, and a Linux Rust release build on pushes and pull requests. It does not publish a GitHub Release and does not need the updater private key. The publish workflow performs the native desktop builds.
 
 ## Native operating-system code signing (recommended)
 
@@ -61,4 +61,4 @@ For macOS distribution without Gatekeeper warnings, configure an Apple Developer
 - `APPLE_PASSWORD` (app-specific password)
 - `APPLE_TEAM_ID`
 
-Without Apple signing and notarization, macOS users may need to approve the downloaded app manually in macOS security settings. Without Windows signing, SmartScreen may show an unknown-publisher warning. These certificates are not required for Tauri updater signature verification, but are recommended before broad distribution.
+The current macOS configuration uses Tauri's ad-hoc signing identity (`bundle.macOS.signingIdentity: "-"`) because no Apple Developer ID certificate is configured. This avoids unsigned-binary handling issues on Apple Silicon, but it does not notarize the app: users may still need to approve the downloaded app in macOS Privacy & Security settings. For distribution without that manual approval, configure a Developer ID Application certificate and notarization credentials as described above. Without Windows signing, SmartScreen may show an unknown-publisher warning. These platform certificates are separate from the Tauri updater signing key and are not required for updater signature verification.
