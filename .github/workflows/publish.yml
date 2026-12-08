@@ -11,7 +11,7 @@ on:
                 required: true
                 type: string
             prerelease:
-                description: "Is it a pre-release"
+                description: "Is it a pre-release ?"
                 required: true
                 default: false
                 type: boolean
