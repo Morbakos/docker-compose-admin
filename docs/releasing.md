@@ -10,6 +10,8 @@ Before preparing a release, update the same semantic version in all three files:
 
 Keep all three versions identical. The publish workflow is triggered by a pushed `v*` tag; for version `0.2.0`, push the tag `v0.2.0`.
 
+The first publish job validates the tag format (`vX.Y.Z`) and verifies that all three version declarations exactly match it. This preflight runs before Bun, Rust, system dependencies or project dependencies are installed. Invalid tags and mismatched versions stop before any release is created or any desktop build starts.
+
 ## Configure the Tauri updater signing key
 
 Tauri verifies every update bundle with a public key embedded in the application. The private key must never be committed or added to a Docker image.
@@ -39,9 +41,16 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-This tag push triggers `.github/workflows/publish.yml`. The workflow follows the [official Tauri GitHub pipeline](https://v2.tauri.app/distribute/pipelines/github/) and runs `tauri-apps/tauri-action@v1` for Windows x64, macOS Intel (x64), macOS Apple Silicon (arm64), and Linux x64. The action builds the application and creates/updates the GitHub Release for the pushed tag. Updater artifacts are signed with `TAURI_SIGNING_PRIVATE_KEY`; no separate release-creation step is needed.
+The publish workflow follows the official `tauri-action` `publish-to-manual-release` example, adapted to run on a pushed version tag and to use Bun:
 
-The CI workflow runs frontend tests, lint, Angular build, Rust tests, and a Linux Rust release build on pushes and pull requests. It does not publish a GitHub Release and does not need the updater private key. The publish workflow performs the native desktop builds.
+1. Validate the tag and verify all three application versions before any dependency installation.
+2. Create a draft GitHub Release for that existing tag.
+3. Build Windows x64, macOS Intel (x64), macOS Apple Silicon (arm64), and Linux x64 in parallel. Each job uploads its bundles and updater metadata to the same draft release using its `releaseId` and `tagName`.
+4. Publish the GitHub Release only after every build succeeds.
+
+If validation or a build fails, the release is not published. A failed build can leave a draft release attached to the tag; fix the cause and rerun the workflow for that tag.
+
+The CI workflow follows the official `test-build-only` pattern for Tauri builds: it builds the desktop app without creating or publishing a GitHub Release. It also runs frontend tests, lint, Angular build and Rust checks. Both workflows use Bun and the repository lockfile.
 
 ## Native operating-system code signing (recommended)
 
