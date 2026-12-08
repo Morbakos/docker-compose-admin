@@ -8,9 +8,9 @@ Before preparing a release, update the same semantic version in all three files:
 - `src-tauri/Cargo.toml` (`package.version`)
 - `package.json` (`version`)
 
-Keep all three versions identical. The publish workflow is triggered by a pushed `v*` tag; for version `0.2.0`, push the tag `v0.2.0`.
+Keep all three versions identical. A release can be started either by pushing a `v*` Git tag or manually from the GitHub Actions **Publish** workflow.
 
-The first publish job validates the tag format (`vX.Y.Z`) and verifies that all three version declarations exactly match it. This preflight runs before Bun, Rust, system dependencies or project dependencies are installed. Invalid tags and mismatched versions stop before any release is created or any desktop build starts.
+The first publish job validates the effective tag format (`vX.Y.Z`) and verifies that all three version declarations exactly match it. This preflight runs before Bun, Rust, system dependencies or project dependencies are installed. Invalid versions and mismatched declarations stop before any release is created or any desktop build starts.
 
 ## Configure the Tauri updater signing key
 
@@ -34,14 +34,25 @@ The public key is part of the application configuration and is compiled into eve
 
 ## Create a release
 
-After updating the version in all three files and configuring the signing secret, create and push the matching Git tag:
+After updating the version in all three files and configuring the signing secret, choose either release method:
+
+**From the GitHub UI (no local tag creation required):**
+
+1. Open **Actions** in the repository.
+2. Select the **Publish** workflow.
+3. Choose **Run workflow**.
+4. Enter the version without the `v` prefix (for example, `0.2.0`) and select the branch/commit to release.
+
+The workflow validates the version, then creates the GitHub Release and its `v0.2.0` tag against the selected commit. It reuses an existing draft if a previous attempt already created one.
+
+**From a local Git tag:**
 
 ```bash
 git tag v0.2.0
 git push origin v0.2.0
 ```
 
-The publish workflow follows the official `tauri-action` `publish-to-manual-release` example, adapted to run on a pushed version tag and to use Bun:
+The publish workflow follows the official `tauri-action` `publish-to-manual-release` example, adapted to support both a pushed version tag and a manual GitHub Actions dispatch, and to use Bun:
 
 1. Validate the tag and verify all three application versions before any dependency installation.
 2. Create a draft GitHub Release for that existing tag.
