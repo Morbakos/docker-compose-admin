@@ -1,0 +1,11 @@
+
+.new-shell .add-project {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+.new-shell .add-project app-lucide-icon {
+	width: 16px;
+	height: 16px;
+}

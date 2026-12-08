@@ -75,8 +75,11 @@ Alias TypeScript (`tsconfig.app.json` et `tsconfig.spec.json`, à garder synchro
 - Version et release : voir `docs/releasing.md` (tauri-action gère la création de release).
 - Le test visuel compare à `tests/visual/approved-reference-full.png` ; tout changement de layout doit le garder vert ou mettre la référence à jour de façon assumée.
 
+## Styles
+
+- `src/styles.css` n'est qu'une liste d'`@import` ; le CSS global vit dans `src/styles/01-…` à `09-…`, **dans un ordre significatif** (les couches tardives écrasent les précédentes : ne pas réordonner, ne pas insérer au milieu sans vérifier). Un `.css` de composant (`*.scss`) est préférable pour tout nouveau style.
+- Avant de supprimer du CSS, vérifier que la classe n'est plus référencée dans aucun `.html`/`.ts`. Après tout changement de style : `bun run visual:test` (nécessite `bunx playwright install chromium`).
+
 ## Dette connue (ne pas aggraver)
 
-- `src/styles.css` (~3600 lignes) cumule des couches d'overrides « calibration » successives. Toute nouvelle règle de style de composant va dans le `.scss` du composant ; à terme, migrer le CSS global composant par composant en vérifiant `bun run visual:test`.
-
-
+- Le CSS global (`src/styles/*.css`, ~2800 lignes) reste une pile de couches de « calibration » avec beaucoup d'overrides et de `!important`. À migrer composant par composant vers les `.scss` des composants, en validant chaque étape par `bun run visual:test`.

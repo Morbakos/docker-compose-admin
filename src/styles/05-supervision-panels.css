@@ -1,0 +1,323 @@
+/* Workspace supervision panels. */
+/* Workspace supervision panels */
+
+.project-title .project-path {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: #8392a8;
+	font-size: 12px;
+}
+.workspace-console {
+	overflow: hidden;
+	border: 1px solid #e2e9f2;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 3px 12px #29466b08;
+}
+.console-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 0 18px;
+	border-bottom: 1px solid #e6ecf3;
+}
+.console-tabs button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 43px;
+	padding: 0 13px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	color: #7c8ba0;
+	background: transparent;
+	font: 600 12px inherit;
+	cursor: pointer;
+}
+.console-tabs button.active {
+	border-bottom-color: #3972cf;
+	color: #2f65bd;
+}
+.console-tabs button span {
+	display: grid;
+	min-width: 18px;
+	height: 18px;
+	place-items: center;
+	border-radius: 6px;
+	color: #7286a4;
+	background: #edf2f8;
+	font-size: 10px;
+}
+.console-tab-content {
+	min-height: 180px;
+}
+.console-tab-content > app-logs-panel,
+.console-tab-content > app-container-list {
+	display: block;
+	padding: 12px 16px 16px;
+}
+.console-tab-content .action-console {
+	border: 0;
+	border-radius: 0;
+	background: #fff;
+	color: #33445d;
+}
+.console-tab-content .console-header {
+	padding: 8px 2px 12px;
+	border-bottom: 1px solid #edf1f6;
+}
+.console-tab-content .console-title > span {
+	color: #8b99ac;
+}
+.console-tab-content .source-filters {
+	padding: 10px 2px;
+	border: 0;
+}
+.console-tab-content .source-filters button {
+	border-color: #e4eaf2;
+	color: #78879c;
+	background: #fff;
+}
+.console-tab-content .source-filters button.active {
+	border-color: #d4e2f8;
+	color: #3269c8;
+	background: #eff5ff;
+}
+.console-tab-content .console-actions button {
+	border-color: #e2e8f0;
+	color: #60718a;
+}
+.console-tab-content .console-output {
+	max-height: 260px;
+	padding: 12px 3px;
+	color: #40516a;
+	background: #f8fafd;
+	border-radius: 8px;
+}
+.console-tab-content .timestamp,
+.console-tab-content .stream-label {
+	color: #8796aa;
+}
+.console-tab-content .operation-entry {
+	border-color: #e5ebf3;
+	background: #fff;
+}
+.resource-view,
+.details-view {
+	padding: 18px 21px 20px;
+}
+.resource-summary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+.resource-summary article {
+	display: grid;	gap: 7px;	padding: 13px 15px;
+	border: 1px solid #e8edf4;
+	border-radius: 10px;
+	background: #fbfcfe;
+}
+.resource-summary article > span {
+	color: #8291a6;
+	font-size: 11px;
+}
+.resource-summary strong {
+	color: #2c4262;
+	font-size: 22px;
+}
+.resource-summary small {
+	color: #91a0b3;
+	font-size: 12px;
+	font-weight: 500;
+}
+.resource-table {
+	border: 1px solid #e8edf4;
+	border-radius: 9px;
+	overflow: hidden;
+}
+.resource-row {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr 1fr;
+	gap: 12px;
+	padding: 10px 13px;
+	border-top: 1px solid #edf1f6;
+	color: #596b84;
+	font-size: 12px;
+}
+.resource-row:first-child {
+	border-top: 0;
+}
+.resource-row strong {
+	color: #344862;
+}
+.resource-head {
+	color: #8493a8;
+	background: #f7f9fc;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+.resource-note,
+.details-view > p {
+	margin: 13px 0 0;
+	color: #8a98ab;
+	font-size: 11px;
+}
+.tab-empty {
+	padding: 14px;
+	border-radius: 8px;
+	color: #7f8ea3;
+	background: #f7f9fc;
+	font-size: 12px;
+}
+.details-view h3 {
+	margin: 0 0 12px;
+	color: #30435e;
+	font-size: 14px;
+}
+.details-view dl {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 24px;
+	margin: 0;
+}
+.details-view dl > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #edf1f6;
+	font-size: 12px;
+}
+.details-view dt {
+	color: #8391a5;
+}
+.details-view dd {
+	margin: 0;
+	color: #405571;
+	font-weight: 600;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+	.console-tabs {
+		overflow-x: auto;
+		padding: 0 9px;
+	}
+	.console-tabs button {
+		flex: 0 0 auto;
+		padding-inline: 9px;
+	}
+	.resource-summary,
+	.details-view dl {
+		grid-template-columns: 1fr;
+	}
+	.resource-row {
+		grid-template-columns: 1.1fr 0.8fr 1fr;
+		gap: 7px;
+		padding-inline: 9px;
+		font-size: 11px;
+	}
+	.console-tab-content > app-logs-panel,
+	.console-tab-content > app-container-list {
+		padding: 8px;
+	}
+	.console-tab-content .console-header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+	.console-tab-content .console-actions {
+		flex-wrap: wrap;
+	}
+}
+@media (max-width: 640px) {
+	.new-shell .sidebar {
+		width: auto;
+		align-items: stretch;
+		padding: 12px 14px;
+	}
+	.new-shell .brand {
+		padding: 0 4px 12px;
+	}
+	.new-shell .brand > div:last-child {
+		display: block;
+	}
+	.new-shell .sidebar-projects {
+		display: flex;
+		flex-direction: row;
+		overflow-x: auto;
+	}
+	.new-shell .add-project {
+		display: flex;
+	}
+}
+.console-tabs {
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+.console-tabs button {
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+}
+.add-project {
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.compose-file-choice label {
+	flex: 1;
+}
+.compose-order {
+	display: grid;
+	width: 21px;
+	height: 21px;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 6px;
+	color: #3269c8;
+	background: #e8f0fd;
+	font-size: 10px;
+	font-weight: 750;
+}
+.compose-order.inactive {
+	color: #a0adbd;
+	background: #f0f3f7;
+}
+.compose-file-name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.primary-file-badge {
+	flex: 0 0 auto;
+	padding: 3px 6px;
+	border-radius: 5px;
+	color: #597493;
+	background: #eef3f8;
+	font-size: 9px;
+	font-weight: 700;
+}
+.details-view .details-wide {
+	grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+	.new-shell .sidebar-project.current {
+		color: #285bb0;
+		background: #dce9fb;
+	}
+}
+
+.details-compose-files {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding-left: 20px;
+	text-align: left;
+}
+.details-compose-files li {
+	overflow-wrap: anywhere;
+	padding-left: 4px;
+}

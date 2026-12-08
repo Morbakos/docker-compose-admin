@@ -1,0 +1,219 @@
+/* Compose Admin light workspace design. */
+/* Compose Admin light workspace design */
+:root {
+	color-scheme: light;
+	--ca-ink: #20304a;
+	--ca-muted: #78879d;
+	--ca-line: #e4eaf2;
+	--ca-blue: #3269c8;
+	--ca-blue-soft: #edf4ff;
+	--ca-panel: #fff;
+}
+body,
+.app-shell {
+	background: #f4f7fc;
+	color: var(--ca-ink);
+}
+.sidebar {
+	width: 238px;
+	padding: 25px 16px 18px;
+	color: #536782;
+	background: #eaf1fb;
+	border-right: 1px solid #dfe8f4;
+}
+.brand {
+	padding-bottom: 30px;
+}
+.brand strong {
+	color: #233653;
+}
+.brand span {
+	color: #8091aa;
+}
+.brand-mark {
+	background: #3269c8;
+}
+.project-count {
+	display: grid;
+	place-items: center;
+	min-width: 21px;
+	height: 21px;
+	border-radius: 7px;
+	color: #58739d;
+	background: #dce8f8;
+	letter-spacing: 0;
+}
+.sidebar-projects {
+	gap: 5px;
+}
+.sidebar-project-entry {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.sidebar-project {
+	min-width: 0;
+	color: #60728c;
+}
+.sidebar-project:hover,
+.sidebar-project.current {
+	color: #285bb0;
+	background: #dce9fb;
+}
+.remove-project {
+	display: grid;
+	width: 27px;
+	height: 27px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 0;
+	border-radius: 7px;
+	color: #8a9ab0;
+	background: transparent;
+	cursor: pointer;
+}
+.remove-project:hover {
+	color: #a54c4c;
+	background: #f9e9e9;
+}
+.add-project {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 14px 2px;
+	min-height: 39px;
+	border: 1px dashed #b7c9e2;
+	border-radius: 9px;
+	color: #3768b5;
+	background: #f4f8fe;
+	font: 600 12px inherit;
+	cursor: pointer;
+}
+.sidebar-footer {
+	border-color: #d6e1ef;
+}
+.connection-copy strong {
+	color: #344965;
+}
+.connection-copy span {
+	color: #7588a3;
+}
+.connection-indicator.is-connected {
+	background: #35ae7b;
+	box-shadow: 0 0 0 3px #35ae7b20;
+}
+.app-build-info {
+	display: grid;
+	gap: 3px;
+	margin-top: 12px;
+	padding: 12px 4px 0;
+	border-top: 1px solid #d6e1ef;
+	color: #73849d;
+	font-size: 11px;
+}
+.app-build-info strong {
+	color: #405674;
+	font-size: 12px;
+}
+.app-build-info button {
+	justify-self: start;
+	margin-top: 5px;
+	border: 0;
+	color: #3269c8;
+	background: transparent;
+	cursor: pointer;
+}
+.main-shell {
+	width: calc(100% - 238px);
+	margin-left: 238px;
+}
+.topbar {
+	min-height: 62px;
+	padding: 0 34px;
+	background: #fff;
+}
+.new-content {
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 28px 34px 22px;
+}
+.refresh-button {
+	border-radius: 8px;
+}
+.page-footer {
+	color: #98a5b7;
+}
+@media (max-width: 900px) {
+	.sidebar {
+		width: 205px;
+		padding-inline: 12px;
+	}
+	.main-shell {
+		width: calc(100% - 205px);
+		margin-left: 205px;
+	}
+	.topbar {
+		padding-inline: 22px;
+	}
+	.new-content {
+		padding: 22px;
+	}
+}
+@media (max-width: 640px) {
+	.app-shell {
+		display: block;
+	}
+	.sidebar {
+		position: relative;
+		inset: auto;
+		width: auto;
+		min-height: 0;
+		padding: 12px 14px;
+	}
+	.brand {
+		padding: 0 4px 12px;
+	}
+	.brand-mark {
+		width: 34px;
+		height: 34px;
+	}
+	.sidebar-projects {
+		display: flex;
+		overflow-x: auto;
+		padding-bottom: 4px;
+	}
+	.sidebar-project-entry {
+		flex: 0 0 auto;
+	}
+	.sidebar-project {
+		width: auto;
+		max-width: 190px;
+	}
+	.add-project {
+		margin: 7px 0;
+	}
+	.sidebar-footer,
+	.app-build-info {
+		display: none;
+	}
+	.main-shell {
+		width: 100%;
+		margin: 0;
+		min-height: 0;
+	}
+	.topbar {
+		min-height: 54px;
+		padding: 0 14px;
+	}
+	.breadcrumb {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.new-content {
+		padding: 18px 13px;
+	}
+	.local-badge {
+		display: none;
+	}
+}

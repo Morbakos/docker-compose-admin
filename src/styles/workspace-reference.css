@@ -29,9 +29,7 @@
   .primary-file-badge { padding: 2px 5px; font-size: 8px; }
   .file-order-actions { gap: 2px; }
   .file-order-actions button { width: 19px; height: 19px; }
-  .info-row { font-size: 9px; }
   .workspace-console { border-radius: 8px; box-shadow: none; }
-  .workspace-console-heading { display: none; }
   .console-tabs { gap: 2px; padding: 0 10px; }
   .console-tabs button { min-height: 31px; padding: 0 8px; gap: 5px; font-size: 10px; }
   .console-tab-content { min-height: 0; }
