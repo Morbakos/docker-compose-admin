@@ -43,7 +43,7 @@ After updating the version in all three files and configuring the signing secret
 3. Choose **Run workflow**.
 4. Enter the version without the `v` prefix (for example, `0.2.0`) and select the branch/commit to release.
 
-The workflow validates the version, then creates the GitHub Release and its `v0.2.0` tag against the selected commit. It reuses an existing draft if a previous attempt already created one.
+The workflow validates the version, then creates the GitHub Release and creates the `v0.2.0` tag against the selected commit if that tag does not already exist. It reuses an existing draft if a previous attempt already created one.
 
 **From a local Git tag:**
 
@@ -55,7 +55,7 @@ git push origin v0.2.0
 The publish workflow follows the official `tauri-action` `publish-to-manual-release` example, adapted to support both a pushed version tag and a manual GitHub Actions dispatch, and to use Bun:
 
 1. Validate the tag and verify all three application versions before any dependency installation.
-2. Create a draft GitHub Release for that existing tag.
+2. Create or reuse a draft GitHub Release for the effective tag (creating the tag at the selected commit for a manual dispatch when it does not exist yet).
 3. Build Windows x64, macOS Intel (x64), macOS Apple Silicon (arm64), and Linux x64 in parallel. Each job uploads its bundles and updater metadata to the same draft release using its `releaseId` and `tagName`.
 4. Publish the GitHub Release only after every build succeeds.
 
