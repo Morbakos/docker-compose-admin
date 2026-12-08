@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { parseLegacyServiceSelections } from "../src/app/co@services";
+import { parseLegacyServiceSelections } from "../src/app/core/services/legacy-service-selections";
 
 describe("parseLegacyServiceSelections", () => {
 	it("parses project service selections", () => {

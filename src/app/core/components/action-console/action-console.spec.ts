@@ -63,6 +63,34 @@ describe("ActionConsole", () => {
 		expect(row.querySelector(".message").textContent.trim()).toBe("Starting services...");
 	});
 
+	it("keeps the reader position when new logs arrive above the bottom", async () => {
+		await TestBed.configureTestingModule({ imports: [ActionConsole] }).compileComponents();
+		const fixture = TestBed.createComponent(ActionConsole);
+		fixture.componentRef.setInput("title", "Logs");
+		fixture.componentRef.setInput("entries", [{
+			projectDirectory: "/work/app", source: "container", stream: "stdout", line: "first", timestamp: 1,
+		} satisfies ComposeOutput]);
+		fixture.detectChanges();
+
+		const output = fixture.nativeElement.querySelector(".console-output") as HTMLElement;
+		Object.defineProperties(output, {
+			scrollHeight: { configurable: true, value: 500 },
+			clientHeight: { configurable: true, value: 100 },
+		});
+		output.scrollTop = 120;
+		output.dispatchEvent(new Event("scroll"));
+		fixture.componentRef.setInput("entries", [{
+			projectDirectory: "/work/app", source: "container", stream: "stdout", line: "first", timestamp: 1,
+		}, {
+			projectDirectory: "/work/app", source: "container", stream: "stdout", line: "second", timestamp: 2,
+		} satisfies ComposeOutput]);
+		fixture.detectChanges();
+
+		expect(fixture.componentInstance.followOutput()).toBe(false);
+		expect(output.scrollTop).toBe(120);
+		fixture.destroy();
+	});
+
 	it("exposes cancellation and toggles fullscreen on the console", async () => {
 		await TestBed.configureTestingModule({ imports: [ActionConsole] }).compileComponents();
 		const fixture = TestBed.createComponent(ActionConsole);

@@ -128,6 +128,8 @@ try {
     { name: "native-minimum", width: 1280, height: 640 },
     { name: "native-large", width: 1915, height: 1127 },
     { name: "laptop", width: 1024, height: 768 },
+    { name: "plan-compact", width: 1024, height: 700 },
+    { name: "minimum-supported", width: 960, height: 640 },
     { name: "desktop-breakpoint", width: 901, height: 900 },
     { name: "tablet", width: 820, height: 900 },
     { name: "audit-768x900", width: 768, height: 900 },

@@ -29,7 +29,7 @@
 		<button type="button" [class.active]="selectedSource() === 'container'" (click)="selectedSource.set('container')">Application</button>
 	</nav>
 	@if (error(); as message) { <p class="error-message">{{ message }}</p> }
-	<div class="console-output" #console>
+	<div class="console-output" #console (scroll)="updateScrollFollow()">
 		@for (item of activityItems(); track item.key) {
 			@if (item.kind === 'operation') {
 				<details class="operation-entry" [class.warning]="item.severity === 'warning'" [class.error]="item.severity === 'error'" [open]="item.severity === 'error'">

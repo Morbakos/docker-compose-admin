@@ -38,6 +38,7 @@ export class ActionConsole {
 	readonly clear = output<void>();
 	readonly cancelRequested = output<void>();
 	readonly fullscreen = signal(false);
+	readonly followOutput = signal(true);
 	readonly selectedSource = signal<"all" | ComposeOutput["source"]>("all");
 	readonly visibleEntries = computed(() => {
 		const source = this.selectedSource();
@@ -52,8 +53,15 @@ export class ActionConsole {
 			this.entries();
 			this.error();
 			const element = this.consoleElement()?.nativeElement;
-			if (element) element.scrollTop = element.scrollHeight;
+			if (element && this.followOutput()) element.scrollTop = element.scrollHeight;
 		});
+	}
+
+	updateScrollFollow(): void {
+		const element = this.consoleElement()?.nativeElement;
+		if (!element) return;
+		const distanceFromBottom = element.scrollHeight - element.scrollTop - element.clientHeight;
+		this.followOutput.set(distanceFromBottom <= 24);
 	}
 
 	parseConsoleLine(line: string): ParsedConsoleLine | null {
