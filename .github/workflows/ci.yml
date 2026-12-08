@@ -3,8 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - main
-      - feat/compose-dashboard-mvp
+      - "**"
   pull_request:
     branches:
       - main
@@ -18,32 +17,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
-    name: Validate frontend and Rust
+  test:
+    name: Tests and quality checks
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install Linux system dependencies
+      - name: Install Linux dependencies
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
             build-essential \
             curl \
             file \
+            libxdo-dev \
             libayatana-appindicator3-dev \
             librsvg2-dev \
             libssl-dev \
             libwebkit2gtk-4.1-dev \
-            patchelf
+            patchelf \
+            wget \
+            xdg-utils
 
-      - name: Install Bun
+      - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
-      - name: Install Rust stable
+      - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
       - name: Rust cache
@@ -65,52 +67,53 @@ jobs:
 
   build:
     name: Build (${{ matrix.name }})
-    needs: validate
-    runs-on: ${{ matrix.platform }}
+    needs: test
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: Linux x64
-            platform: ubuntu-22.04
-            args: ''
-          - name: Windows x64
-            platform: windows-latest
-            args: ''
-          - name: macOS Intel
-            platform: macos-latest
-            args: --target x86_64-apple-darwin
           - name: macOS Apple Silicon
             platform: macos-latest
             args: --target aarch64-apple-darwin
-
+          - name: macOS Intel
+            platform: macos-latest
+            args: --target x86_64-apple-darwin
+          - name: Linux x64
+            platform: ubuntu-22.04
+            args: ""
+          - name: Windows x64
+            platform: windows-latest
+            args: ""
+    runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install Linux system dependencies
-        if: runner.os == 'Linux'
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
             build-essential \
             curl \
             file \
+            libxdo-dev \
             libayatana-appindicator3-dev \
             librsvg2-dev \
             libssl-dev \
             libwebkit2gtk-4.1-dev \
-            patchelf
+            patchelf \
+            wget \
+            xdg-utils
 
-      - name: Install Bun
+      - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
-      - name: Install Rust stable
+      - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          # Both macOS targets are installed, as in the official Tauri pipeline.
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Rust cache
@@ -121,12 +124,10 @@ jobs:
       - name: Install frontend dependencies
         run: bun install --frozen-lockfile
 
-      # tauri-action runs the local Tauri CLI. beforeBuildCommand builds Angular.
+      # tauri.conf.json runs the Angular build through beforeBuildCommand.
+      # No release inputs are passed: this job only builds and stores CI artifacts.
       - name: Build Tauri application
         uses: tauri-apps/tauri-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GIT_COMMIT: ${{ github.sha }}
         with:
           tauriScript: bun tauri
           args: ${{ matrix.args }}

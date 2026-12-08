@@ -8,9 +8,9 @@ Before preparing a release, update the same semantic version in all three files:
 - `src-tauri/Cargo.toml` (`package.version`)
 - `package.json` (`version`)
 
-The release workflow verifies that all three versions match the pushed tag. For version `0.2.0`, push the tag `v0.2.0`.
+The publish workflow checks that the pushed tag and all three versions match. For version `0.2.0`, the tag must be `v0.2.0`.
 
-## Configure the Tauri updater signing key (required)
+## Configure the Tauri updater signing key
 
 Tauri verifies every update bundle with a public key embedded in the application. The private key must never be committed or added to a Docker image.
 
@@ -24,24 +24,24 @@ Keep the generated private key safe and backed up. Losing it means existing inst
 
 Configure the repository's GitHub Actions settings:
 
-- Add a repository **variable** named `TAURI_UPDATER_PUBLIC_KEY` containing the complete contents of `compose-admin.key.pub`.
+- Keep the complete contents of `compose-admin.key.pub` in `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`.
 - Add a repository **secret** named `TAURI_SIGNING_PRIVATE_KEY` containing the complete contents of `compose-admin.key`.
 - If the private key has a password, add the secret `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 
-The release workflow fails before building if either key is missing. The public key is injected into `tauri.conf.json` and compiled into the application during the release workflow; the private key is used only to sign release artifacts. The placeholder value committed in the configuration is never used for a published build. Do not rotate this key casually: already-installed versions trust the public key embedded in their own binary.
+The public key is part of the application configuration and is compiled into every build. The private key is exposed only to the Tauri publish step and signs the updater artifacts. Do not commit the private key or rotate this key casually: already-installed versions trust the public key embedded in their own binary.
 
 ## Create a release
 
-After updating the version in all three files and configuring the signing variable/secret:
+After updating the version in all three files and configuring the signing secret, create and push the matching Git tag:
 
 ```bash
 git tag v0.2.0
 git push origin v0.2.0
 ```
 
-The release workflow builds Windows x64, macOS Intel (x64), and macOS Apple Silicon (arm64) packages. It publishes the installers, signed updater bundles, and `latest.json` to the GitHub Release. The application checks that manifest at startup and offers an update when a newer compatible version is available.
+This tag push triggers `.github/workflows/publish.yml`. The workflow runs `tauri-apps/tauri-action@v1` for Windows x64, macOS Intel (x64), macOS Apple Silicon (arm64), and Linux x64. **The Tauri action creates the GitHub Release itself** for the pushed tag and uploads the installers, signed updater bundles, and `latest.json`. No separate release-creation step or GitHub CLI command is needed.
 
-The regular CI workflow continues to validate pushes and pull requests. It does not need the updater private key and does not publish releases.
+The regular CI workflow validates pushes and pull requests and builds the application for all supported desktop targets. It does not publish a GitHub Release and does not need the updater private key.
 
 ## Native operating-system code signing (recommended)
 
