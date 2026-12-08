@@ -1,32 +1,29 @@
-use crate::app_error::AppError;
 use crate::process_output::forward_process_output;
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use std::{
     collections::{BTreeMap, BTreeSet},
-    fs,
-    path::{Path, PathBuf},
-    process::{Child, Command, Output, Stdio},
+    path::PathBuf,
+    process::{Child, Command, Stdio},
     sync::{
         Arc, Mutex, OnceLock,
         atomic::{AtomicBool, Ordering},
     },
-    thread,
-    time::Duration,
 };
 
+mod containers;
 mod discovery;
 mod runner;
 mod status;
-mod containers;
-use self::discovery::*;
-use self::runner::*;
-use self::status::*;
 
 pub use self::containers::ComposeContainer;
 pub use self::discovery::ComposeProject;
 pub(crate) use self::runner::{compose_services, compose_watch_services};
-use self::containers::*;
+
+use self::containers::container_list;
+use self::discovery::{collect_compose_files, declared_project_name, sort_compose_files};
+use self::runner::{
+    compose_base_args, purge_compose_images, run_docker, run_docker_streaming, terminate_process_tree,
+};
+use self::status::project_status;
 
 static WATCH_PROCESSES: OnceLock<Mutex<BTreeMap<String, Child>>> = OnceLock::new();
 static LOG_PROCESSES: OnceLock<Mutex<BTreeMap<String, Child>>> = OnceLock::new();
@@ -523,7 +520,7 @@ pub async fn run_compose_service_action(
 
 #[tauri::command]
 #[specta::specta]
-pub fn list_all_compose_stacks(app: tauri::AppHandle) -> Result<String, String> {
+pub fn list_all_compose_stacks(_app: tauri::AppHandle) -> Result<String, String> {
     let args: Vec<String> = vec!["compose".to_string(), "ps".to_string()];
 
     let result = run_docker(&args)
@@ -536,8 +533,11 @@ pub fn list_all_compose_stacks(app: tauri::AppHandle) -> Result<String, String> 
 #[cfg(test)]
 mod tests {
     use super::{
-        ComposeProject, is_compose_file_name, is_ignored_directory, parse_port_list,
-        project_status_from_output, validate_selected_services, watched_service_names,
+        ComposeProject,
+        containers::parse_port_list,
+        discovery::{is_compose_file_name, is_ignored_directory},
+        status::{project_status_from_output, watched_service_names},
+        validate_selected_services,
     };
     use serde_json::json;
 

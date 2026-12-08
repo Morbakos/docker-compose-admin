@@ -1,6 +1,19 @@
 //! Docker CLI invocation: argument building, blocking and streaming execution.
 
-use super::*;
+use super::{ActiveOperation, active_operations, discovery::ComposeProject, status::watched_service_names};
+use crate::app_error::AppError;
+use crate::process_output::forward_process_output;
+use serde_json::Value;
+use std::{
+    path::Path,
+    process::{Child, Command, Output, Stdio},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
+    thread,
+    time::Duration,
+};
 
 pub(super) fn compose_base_args(project: &ComposeProject) -> Vec<String> {
     let mut args = vec!["compose".to_string()];

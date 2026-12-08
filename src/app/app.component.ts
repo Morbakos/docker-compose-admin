@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from "@angular/core";
 import { ProjectWorkspace } from "@features/workspace/project-workspace/project-workspace";
 import { LucideIcon } from "@shared/lucide-icon/lucide-icon";
-import { ApplicationUpdateService, ComposeAction, ComposeContainer, DockerEngineMonitorService, PersistedComposeProject } from "@services";
+import { ApplicationUpdateService, DockerEngineMonitorService, PersistedComposeProject } from "@services";
 import { ProjectCatalogFacade, ProjectEnvironmentService } from "@features/projects";
 import { DockerDisconnected } from "@features/docker-engine/docker-disconnected/docker-disconnected";
+
+const PROJECT_REFRESH_INTERVAL_MS = 15000;
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -13,9 +15,10 @@ import { DockerDisconnected } from "@features/docker-engine/docker-disconnected/
 	styleUrl: "./app.component.scss",
 })
 export class AppComponent {
-	private readonly catalog = inject(ProjectCatalogFacade);
-	private readonly environment = inject(ProjectEnvironmentService);
-	private readonly updates = inject(ApplicationUpdateService);
+	// Services used directly by the template (actions are not re-wrapped here).
+	protected readonly catalog = inject(ProjectCatalogFacade);
+	protected readonly environment = inject(ProjectEnvironmentService);
+	protected readonly updates = inject(ApplicationUpdateService);
 	private readonly engineMonitor = inject(DockerEngineMonitorService);
 
 	readonly projects = this.catalog.projects;
@@ -36,14 +39,11 @@ export class AppComponent {
 		void this.catalog.refresh();
 		const refreshTimer = window.setInterval(() => {
 			if (this.dockerEngine().connected && !this.scanning()) void this.catalog.refresh(true);
-		}, 15000);
+		}, PROJECT_REFRESH_INTERVAL_MS);
 		inject(DestroyRef).onDestroy(() => window.clearInterval(refreshTimer));
 	}
 
-	checkForUpdates(): Promise<void> {
-		return this.updates.checkForUpdates();
-	}
-
+	// Only actions that need a user confirmation stay here.
 	async installUpdate(): Promise<void> {
 		const update = this.availableUpdate();
 		if (!update || this.installingUpdate()) return;
@@ -51,73 +51,12 @@ export class AppComponent {
 		try {
 			await this.updates.installUpdate();
 		} catch (error) {
-			this.setNotice("error", this.errorMessage(error));
+			this.environment.setNotice("error", error instanceof Error ? error.message : String(error));
 		}
-	}
-
-	chooseDirectory(): Promise<void> {
-		return this.catalog.chooseDirectory();
-	}
-
-	refreshProjects(): Promise<void> {
-		return this.catalog.refresh();
 	}
 
 	removeProject(project: PersistedComposeProject): void {
 		if (!window.confirm("Retirer « " + project.name + " » de Compose Admin ? Ses fichiers ne seront pas modifiés et un environnement Docker déjà lancé ne sera pas arrêté.")) return;
 		void this.catalog.removeProject(project);
-	}
-
-	selectProject(directory: string): void {
-		this.catalog.selectProject(directory);
-	}
-
-	saveComposeFiles(project: PersistedComposeProject, files: string[]): Promise<void> {
-		return this.catalog.saveComposeFiles(project, files);
-	}
-
-	toggleService(service: string): Promise<void> {
-		return this.catalog.toggleService(service);
-	}
-
-	selectAllServices(): Promise<void> {
-		return this.catalog.selectAllServices();
-	}
-
-	clearSelectedServices(): Promise<void> {
-		return this.catalog.clearSelectedServices();
-	}
-
-	runServiceAction(container: ComposeContainer, action: "start" | "stop" | "restart"): Promise<void> {
-		return this.environment.runServiceAction(container, action);
-	}
-
-	runAction(action: ComposeAction): Promise<void> {
-		return this.environment.runAction(action);
-	}
-
-	cancelAction(): Promise<void> {
-		return this.environment.cancelAction();
-	}
-
-	openApplication(url: string): Promise<void> {
-		return this.environment.openApplication(url);
-	}
-
-	isRunning(project: PersistedComposeProject): boolean {
-		return this.catalog.isRunning(project);
-	}
-
-
-	setNotice(kind: "success" | "error" | "info", text: string): void {
-		this.environment.setNotice(kind, text);
-	}
-
-	clearNotice(): void {
-		this.environment.clearNotice();
-	}
-
-	private errorMessage(error: unknown): string {
-		return error instanceof Error ? error.message : String(error);
 	}
 }

@@ -1,6 +1,10 @@
 //! Compose file discovery and project scanning helpers.
 
-use super::*;
+use serde::{Deserialize, Serialize};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
 
 pub(super) const MAX_SCAN_DEPTH: usize = 16;
 pub(super) const MAX_COMPOSE_FILES: usize = 500;

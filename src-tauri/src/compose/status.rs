@@ -1,6 +1,10 @@
 //! Compose configuration and project status parsing.
 
-use super::*;
+use super::{
+    discovery::ComposeProject,
+    runner::{compose_base_args, run_docker},
+};
+use serde_json::Value;
 
 pub(super) fn watched_service_names(config: &Value) -> Vec<String> {
     let mut watched = config

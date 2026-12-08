@@ -78,5 +78,5 @@ Alias TypeScript (`tsconfig.app.json` et `tsconfig.spec.json`, à garder synchro
 ## Dette connue (ne pas aggraver)
 
 - `src/styles.css` (~3600 lignes) cumule des couches d'overrides « calibration » successives. Toute nouvelle règle de style de composant va dans le `.scss` du composant ; à terme, migrer le CSS global composant par composant en vérifiant `bun run visual:test`.
-- `AppComponent` expose beaucoup de méthodes qui ne font que déléguer à `ProjectCatalogFacade` / `ProjectEnvironmentService` ; privilégier l'injection directe des services dans les composants feature.
-- `compose/*.rs` utilise `use super::*` pour partager les types du module parent ; à remplacer par des imports explicites lors d'un prochain passage.
+
+

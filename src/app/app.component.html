@@ -41,11 +41,11 @@
 								class="sidebar-project"
 								[class.current]="selectedProject()?.directory === project.directory"
 								type="button"
-								(click)="selectProject(project.directory)"
+								(click)="catalog.selectProject(project.directory)"
 								[disabled]="busyDirectory() !== null">
 								<span
 									class="mini-status"
-									[class.is-running]="isRunning(project)"></span>
+									[class.is-running]="catalog.isRunning(project)"></span>
 								<span>{{ project.name }}</span>
 								@if (!project.accessible) {
 									<app-lucide-icon
@@ -70,7 +70,7 @@
 				<button
 					class="add-project"
 					type="button"
-					(click)="chooseDirectory()"
+					(click)="catalog.chooseDirectory()"
 					[disabled]="choosingDirectory() || busyDirectory() !== null">
 					<app-lucide-icon name="plus" /> Ajouter un projet
 				</button>
@@ -113,7 +113,7 @@
 			} @else if (buildInfo().updaterEnabled) {
 				<button
 					type="button"
-					(click)="checkForUpdates()"
+					(click)="updates.checkForUpdates()"
 					[disabled]="checkingForUpdates()">
 					{{ checkingForUpdates() ? "Vérification…" : "Vérifier les mises à jour" }}
 				</button>
@@ -134,7 +134,7 @@
 					><button
 						class="refresh-button"
 						type="button"
-						(click)="refreshProjects()"
+						(click)="catalog.refresh()"
 						[disabled]="scanning() || busyDirectory() !== null">
 						<app-lucide-icon name="refresh-cw" /> Actualiser
 					</button>
@@ -151,7 +151,7 @@
 						<p>{{ currentNotice.text }}</p>
 						<button
 							type="button"
-							(click)="clearNotice()"
+							(click)="environment.clearNotice()"
 							aria-label="Fermer le message">
 							<app-lucide-icon name="x" />
 						</button>
@@ -166,15 +166,15 @@
 							[watchServices]="project.watchServices"
 							[busy]="busyDirectory() !== null"
 							[cancellable]="cancellableDirectory() !== null"
-							(projectAction)="runAction($event)"
-							(cancelAction)="cancelAction()"
-							(serviceToggle)="toggleService($event)"
-							(composeFilesChange)="saveComposeFiles(project, $event)"
-							(selectAll)="selectAllServices()"
-							(clearSelection)="clearSelectedServices()"
-							(serviceAction)="runServiceAction($event.container, $event.action)"
-							(containerLoadError)="setNotice('error', $event)"
-							(openApplication)="openApplication($event)" />
+							(projectAction)="environment.runAction($event)"
+							(cancelAction)="environment.cancelAction()"
+							(serviceToggle)="catalog.toggleService($event)"
+							(composeFilesChange)="catalog.saveComposeFiles(project, $event)"
+							(selectAll)="catalog.selectAllServices()"
+							(clearSelection)="catalog.clearSelectedServices()"
+							(serviceAction)="environment.runServiceAction($event.container, $event.action)"
+							(containerLoadError)="environment.setNotice('error', $event)"
+							(openApplication)="environment.openApplication($event)" />
 					} @else {
 						<div class="welcome-state">
 							<div class="welcome-icon"><app-lucide-icon name="alert-triangle" /></div>
@@ -209,7 +209,7 @@
 						<button
 							class="welcome-button"
 							type="button"
-							(click)="chooseDirectory()"
+							(click)="catalog.chooseDirectory()"
 							[disabled]="choosingDirectory() || busyDirectory() !== null">
 							{{ choosingDirectory() ? "Ouverture…" : "Choisir le dossier du projet" }}
 						</button>
