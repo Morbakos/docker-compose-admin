@@ -61,4 +61,4 @@ For macOS distribution without Gatekeeper warnings, configure an Apple Developer
 - `APPLE_PASSWORD` (app-specific password)
 - `APPLE_TEAM_ID`
 
-Without Apple signing and notarization, macOS users may need to approve the downloaded app manually in macOS security settings. Without Windows signing, SmartScreen may show an unknown-publisher warning. These certificates are not required for Tauri updater signature verification, but are recommended before broad distribution.
+The current macOS configuration uses Tauri's ad-hoc signing identity (`bundle.macOS.signingIdentity: "-"`) because no Apple Developer ID certificate is configured. This avoids unsigned-binary handling issues on Apple Silicon, but it does not notarize the app: users may still need to approve the downloaded app in macOS Privacy & Security settings. For distribution without that manual approval, configure a Developer ID Application certificate and notarization credentials as described above. Without Windows signing, SmartScreen may show an unknown-publisher warning. These platform certificates are separate from the Tauri updater signing key and are not required for updater signature verification.
