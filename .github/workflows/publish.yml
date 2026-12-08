@@ -18,6 +18,8 @@ jobs:
     validate-release:
         name: Validate release tag and versions
         runs-on: ubuntu-latest
+        outputs:
+            tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
         steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -67,60 +69,9 @@ jobs:
                   console.log(`Validated release ${tag}; all application versions match.`);
                   NODE
 
-    create-release:
-        name: Create draft GitHub Release
-        needs: validate-release
-        runs-on: ubuntu-latest
-        permissions:
-            contents: write
-        outputs:
-            release_id: ${{ steps.create-release.outputs.result }}
-            tag_name: ${{ steps.create-release.outputs.tag_name }}
-        steps:
-            - name: Create draft release
-              id: create-release
-              uses: actions/github-script@v6
-              with:
-                  script: |
-                      const tag = context.eventName === "workflow_dispatch"
-                        ? `v${context.payload.inputs.version}`
-                        : context.ref.replace("refs/tags/", "");
-
-                      core.setOutput("tag_name", tag);
-
-                      // Reuse the draft if a previous attempt created it before a build failed.
-                      try {
-                        const { data: existing } = await github.rest.repos.getReleaseByTag({
-                          owner: context.repo.owner,
-                          repo: context.repo.repo,
-                          tag
-                        });
-
-                        if (!existing.draft) {
-                          throw new Error(`Release ${tag} already exists and is published.`);
-                        }
-
-                        return existing.id;
-                      } catch (error) {
-                        if (error.status !== 404) throw error;
-                      }
-
-                      const { data } = await github.rest.repos.createRelease({
-                        owner: context.repo.owner,
-                        repo: context.repo.repo,
-                        tag_name: tag,
-                        target_commitish: context.sha,
-                        name: `Compose Admin ${tag}`,
-                        body: "Download the installer for your operating system. Existing installations can update from within the application.",
-                        draft: true,
-                        prerelease: false
-                      });
-
-                      return data.id;
-
     build-tauri:
         name: Build (${{ matrix.platform }})
-        needs: create-release
+        needs: validate-release
         permissions:
             contents: write
         strategy:
@@ -177,9 +128,12 @@ jobs:
                   TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
                   TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
               with:
-                  releaseId: ${{ needs.create-release.outputs.release_id }}
-                  tagName: ${{ needs.create-release.outputs.tag_name }}
+                  tagName: ${{ needs.validate-release.outputs.tag_name }}
+                  releaseName: Compose Admin ${{ needs.validate-release.outputs.tag_name }}
+                  releaseBody: "Download the installer for your operating system. Existing installations can update from within the application."
+                  releaseCommitish: ${{ github.sha }}
                   releaseDraft: true
+                  prerelease: false
                   uploadUpdaterJson: true
                   tauriScript: bun tauri
                   args: >-
@@ -188,7 +142,7 @@ jobs:
 
     publish-release:
         name: Publish GitHub Release
-        needs: [create-release, build-tauri]
+        needs: [validate-release, build-tauri]
         runs-on: ubuntu-latest
         permissions:
             contents: write
@@ -196,13 +150,20 @@ jobs:
             - name: Publish release
               uses: actions/github-script@v6
               env:
-                  release_id: ${{ needs.create-release.outputs.release_id }}
+                  RELEASE_TAG: ${{ needs.validate-release.outputs.tag_name }}
               with:
                   script: |
+                      const tag = process.env.RELEASE_TAG;
+                      const { data: release } = await github.rest.repos.getReleaseByTag({
+                        owner: context.repo.owner,
+                        repo: context.repo.repo,
+                        tag
+                      });
+
                       await github.rest.repos.updateRelease({
                         owner: context.repo.owner,
                         repo: context.repo.repo,
-                        release_id: Number(process.env.release_id),
+                        release_id: release.id,
                         draft: false,
                         prerelease: false
                       });
