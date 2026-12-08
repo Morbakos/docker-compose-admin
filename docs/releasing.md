@@ -52,7 +52,7 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-The publish workflow follows the official `tauri-action` `publish-to-manual-release` example, adapted to support both a pushed version tag and a manual GitHub Actions dispatch, and to use Bun:
+The publish workflow follows the official `tauri-action` automatic-release pattern, adapted to support both a pushed version tag and a manual GitHub Actions dispatch, and to use Bun:
 
 1. Validate the tag and verify all three application versions before any dependency installation.
 2. Let `tauri-action` create or reuse the tag and draft GitHub Release, then build Windows x64, macOS Intel (x64), macOS Apple Silicon (arm64), and Linux x64 in parallel. Each matrix job uploads its bundles and updater metadata to that release using the same `tagName`.
