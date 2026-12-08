@@ -17,6 +17,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         compose::cancel_compose_operation,
         compose::start_compose_logs,
         compose::stop_compose_logs,
+        compose::list_all_compose_stacks,
         docker::get_docker_engine_status,
         compose::get_compose_containers,
         compose::run_compose_service_action,

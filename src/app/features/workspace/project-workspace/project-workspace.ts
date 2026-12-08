@@ -4,7 +4,7 @@ import { ContainerList } from "../container-list/container-list";
 import { LogsPanel } from "../logs-panel/logs-panel";
 import type { ComposeProject, ComposeContainer } from "@bindings";
 import { ComposeAction, DockerService } from "@services";
-import { LucideIcon } from "../lucide-icon/lucide-icon";
+import { LucideIcon } from "@shared/lucide-icon/lucide-icon";
 import { findApplicationUrl, orderComposeFiles } from "./workspace-configuration";
 
 @Component({

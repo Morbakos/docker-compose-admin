@@ -1,14 +1,16 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from "@angular/core";
-import { ProjectWorkspace } from "./core/components/project-workspace/project-workspace";
-import { LucideIcon } from "./core/components/lucide-icon/lucide-icon";
-import { ApplicationUpdateService, ComposeAction, ComposeContainer, DockerEngineMonitorService, PersistedComposeProject, ProjectCatalogFacade, ProjectEnvironmentService } from "@services";
+import { ProjectWorkspace } from "@features/workspace/project-workspace/project-workspace";
+import { LucideIcon } from "@shared/lucide-icon/lucide-icon";
+import { ApplicationUpdateService, ComposeAction, ComposeContainer, DockerEngineMonitorService, PersistedComposeProject } from "@services";
+import { ProjectCatalogFacade, ProjectEnvironmentService } from "@features/projects";
+import { DockerDisconnected } from "@features/docker-engine/docker-disconnected/docker-disconnected";
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	selector: "app-root",
-	imports: [ProjectWorkspace, LucideIcon],
+	imports: [ProjectWorkspace, LucideIcon, DockerDisconnected],
 	templateUrl: "./app.component.html",
-	styleUrl: "./app.component.css",
+	styleUrl: "./app.component.scss",
 })
 export class AppComponent {
 	private readonly catalog = inject(ProjectCatalogFacade);

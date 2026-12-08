@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { appendComposeOutput, MAX_COMPOSE_OUTPUT_LINES } from "../src/app/core/components/compose-output-buffer";
-import type { ComposeOutput } from "../src/app/co@services";
+import { appendComposeOutput, MAX_COMPOSE_OUTPUT_LINES } from "../src/app/features/workspace/compose-output-buffer";
+import type { ComposeOutput } from "../src/app/core/services";
 
 function output(projectDirectory: string, source: ComposeOutput["source"], line: string): ComposeOutput {
 	return { projectDirectory, source, stream: "stdout", line, timestamp: 1 };

@@ -1,5 +1,4 @@
 import { Injectable } from "@angular/core";
-import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { commands, type ComposeContainer, type ComposeProject, type DockerEngineStatus } from "@bindings";
 
@@ -31,34 +30,35 @@ export interface ComposeOutput {
 	timestamp: number;
 }
 
+/** Single typed gateway to the Rust backend (generated `commands`) and the opener plugin. */
 @Injectable({ providedIn: "root" })
 export class DockerService {
 	getBuildInfo(): Promise<BuildInfo> {
-		return invoke("get_build_info");
+		return commands.getBuildInfo();
 	}
 	checkForUpdate(): Promise<UpdateInfo | null> {
-		return invoke("check_for_update");
+		return commands.checkForUpdate();
 	}
-	installUpdate(version: string): Promise<void> {
-		return invoke("install_update", { expectedVersion: version });
+	async installUpdate(version: string): Promise<void> {
+		await commands.installUpdate(version);
 	}
 	getEngineStatus(): Promise<DockerEngineStatusWithChecking> {
 		return commands.getDockerEngineStatus();
 	}
 	listRegisteredProjects(): Promise<PersistedComposeProject[]> {
-		return invoke<PersistedComposeProject[]>("list_registered_projects");
+		return commands.listRegisteredProjects() as Promise<PersistedComposeProject[]>;
 	}
 	addRegisteredProjects(directory: string): Promise<PersistedComposeProject[]> {
-		return invoke<PersistedComposeProject[]>("add_registered_projects", { directory });
+		return commands.addRegisteredProjects(directory) as Promise<PersistedComposeProject[]>;
 	}
-	removeRegisteredProject(directory: string): Promise<void> {
-		return invoke<void>("remove_registered_project", { directory });
+	async removeRegisteredProject(directory: string): Promise<void> {
+		await commands.removeRegisteredProject(directory);
 	}
 	saveProjectComposeFiles(directory: string, files: string[]): Promise<ComposeProject> {
 		return commands.saveProjectComposeFiles(directory, files);
 	}
-	saveProjectServices(directory: string, services: string[]): Promise<void> {
-		return invoke<void>("save_project_services", { directory, services });
+	async saveProjectServices(directory: string, services: string[]): Promise<void> {
+		await commands.saveProjectServices(directory, services);
 	}
 	chooseDirectory(): Promise<string | null> {
 		return commands.pickComposeDirectory();
@@ -85,17 +85,16 @@ export class DockerService {
 	): Promise<string> {
 		return commands.runComposeAction(rootDirectory, projectDirectory, action, services);
 	}
-	cancelComposeOperation(projectDirectory: string): Promise<void> {
-		return invoke<void>("cancel_compose_operation", { projectDirectory });
+	async cancelComposeOperation(projectDirectory: string): Promise<void> {
+		await commands.cancelComposeOperation(projectDirectory);
 	}
 	openExternalUrl(url: string): Promise<void> {
 		return openUrl(url);
 	}
-	startComposeLogs(rootDirectory: string, projectDirectory: string): Promise<void> {
-		return invoke<void>("start_compose_logs", { rootDirectory, projectDirectory });
+	async startComposeLogs(rootDirectory: string, projectDirectory: string): Promise<void> {
+		await commands.startComposeLogs(rootDirectory, projectDirectory);
 	}
-	stopComposeLogs(projectDirectory: string): Promise<void> {
-		return invoke<void>("stop_compose_logs", { projectDirectory });
+	async stopComposeLogs(projectDirectory: string): Promise<void> {
+		await commands.stopComposeLogs(projectDirectory);
 	}
-
 }

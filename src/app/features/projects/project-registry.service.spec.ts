@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { describe, expect, it, vi } from "vitest";
-import type { PersistedComposeProject } from "./docker.service";
-import { DockerService } from "./docker.service";
+import type { PersistedComposeProject } from "@services";
+import { DockerService } from "@services";
 import { ProjectRegistryService } from "./project-registry.service";
 
 function project(directory: string, name = directory): PersistedComposeProject {

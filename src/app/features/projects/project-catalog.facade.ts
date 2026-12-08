@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from "@angular/core";
-import { DockerService } from "./docker.service";
-import type { PersistedComposeProject } from "./docker.service";
+import { DockerService } from "@services";
+import type { PersistedComposeProject } from "@services";
 import { ProjectRegistryService } from "./project-registry.service";
 import { ProjectEnvironmentService } from "./project-environment.service";
 

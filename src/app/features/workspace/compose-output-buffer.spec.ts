@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ComposeOutput } from "../services/docker.service";
+import type { ComposeOutput } from "@services";
 import { appendComposeOutput } from "./compose-output-buffer";
 
 describe("appendComposeOutput", () => {

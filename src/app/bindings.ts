@@ -10,6 +10,7 @@ export const commands = {
 	cancelComposeOperation: (projectDirectory: string) => __TAURI_INVOKE<null>("cancel_compose_operation", { projectDirectory }),
 	startComposeLogs: (rootDirectory: string, projectDirectory: string) => __TAURI_INVOKE<null>("start_compose_logs", { rootDirectory, projectDirectory }),
 	stopComposeLogs: (projectDirectory: string) => __TAURI_INVOKE<null>("stop_compose_logs", { projectDirectory }),
+	listAllComposeStacks: () => __TAURI_INVOKE<string>("list_all_compose_stacks"),
 	getDockerEngineStatus: () => __TAURI_INVOKE<DockerEngineStatus_Serialize>("get_docker_engine_status"),
 	getComposeContainers: (rootDirectory: string, projectDirectory: string) => __TAURI_INVOKE<ComposeContainer_Serialize[]>("get_compose_containers", { rootDirectory, projectDirectory }),
 	runComposeServiceAction: (rootDirectory: string, projectDirectory: string, service: string, action: string) => __TAURI_INVOKE<string>("run_compose_service_action", { rootDirectory, projectDirectory, service, action }),

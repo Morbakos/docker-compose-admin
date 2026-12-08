@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { findApplicationUrl, orderComposeFiles } from "../src/app/core/components/project-workspace/workspace-configuration";
+import { findApplicationUrl, orderComposeFiles } from "../src/app/features/workspace/project-workspace/workspace-configuration";
 
 describe("orderComposeFiles", () => {
 	it("keeps selected files first in their configured order", () => {

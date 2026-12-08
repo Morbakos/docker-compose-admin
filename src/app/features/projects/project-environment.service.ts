@@ -1,8 +1,8 @@
 import { Injectable, inject, signal } from "@angular/core";
-import { DockerService } from "./docker.service";
-import type { ComposeAction, ComposeContainer } from "./docker.service";
+import { DockerService } from "@services";
+import type { ComposeAction, ComposeContainer } from "@services";
 import { ProjectRegistryService } from "./project-registry.service";
-import { AppErrorCatalogService } from "./app-error-catalog.service";
+import { AppErrorCatalogService } from "@services";
 
 export type NoticeKind = "success" | "error" | "info";
 export interface AppNotice {

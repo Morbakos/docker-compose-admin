@@ -12,7 +12,7 @@ import {
 	viewChild,
 } from "@angular/core";
 import type { ComposeOutput } from "@services";
-import { LucideIcon } from "../lucide-icon/lucide-icon";
+import { LucideIcon } from "@shared/lucide-icon/lucide-icon";
 import { groupConsoleEntries } from "./console-activity";
 
 interface ParsedConsoleLine {
