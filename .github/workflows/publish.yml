@@ -10,6 +10,11 @@ on:
                 description: "Semantic version to release (for example 1.2.3)"
                 required: true
                 type: string
+            prerelease:
+                description: "Is it a pre-release"
+                required: true
+                default: false
+                type: boolean
 
 permissions:
     contents: read
@@ -133,7 +138,7 @@ jobs:
                   releaseBody: "Download the installer for your operating system. Existing installations can update from within the application."
                   releaseCommitish: ${{ github.sha }}
                   releaseDraft: true
-                  prerelease: false
+                  prerelease: ${{ inputs.prerelease }} 
                   uploadUpdaterJson: true
                   tauriScript: bun tauri
                   args: >-
