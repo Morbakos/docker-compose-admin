@@ -1,4 +1,3 @@
-// Migrated from the former global stylesheets (cascade order preserved).
 .resource-view {
 	padding: 18px 21px 20px;
 }
@@ -8,6 +7,31 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
 	margin-bottom: 16px;
+
+	article {
+		display: grid;
+		gap: 7px;
+		padding: 13px 15px;
+		border: 1px solid #e8edf4;
+		border-radius: 10px;
+		background: #fbfcfe;
+	}
+
+	strong {
+		color: #2c4262;
+		font-size: 22px;
+	}
+
+	small {
+		color: #91a0b3;
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	article > span {
+		color: #8291a6;
+		font-size: 11px;
+	}
 }
 
 .resource-table {
@@ -24,6 +48,10 @@
 	border-top: 1px solid #edf1f6;
 	color: #596b84;
 	font-size: 12px;
+
+	strong {
+		color: #344862;
+	}
 }
 
 .resource-head {
@@ -51,35 +79,6 @@
 
 :host {
 	display: contents;
-}
-
-.resource-summary article {
-	display: grid;
-	gap: 7px;
-	padding: 13px 15px;
-	border: 1px solid #e8edf4;
-	border-radius: 10px;
-	background: #fbfcfe;
-}
-
-.resource-summary strong {
-	color: #2c4262;
-	font-size: 22px;
-}
-
-.resource-summary small {
-	color: #91a0b3;
-	font-size: 12px;
-	font-weight: 500;
-}
-
-.resource-row strong {
-	color: #344862;
-}
-
-.resource-summary article > span {
-	color: #8291a6;
-	font-size: 11px;
 }
 
 .resource-row:first-child {

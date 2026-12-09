@@ -1,4 +1,3 @@
-// Migrated from the former global stylesheets (cascade order preserved).
 :host {
 	display: block;
 	min-height: 100vh;
@@ -8,10 +7,14 @@
 .app-shell {
 	display: flex;
 	min-height: 100vh;
+	background: #f4f7fc;
+	color: var(--ca-ink);
 }
 
 .main-shell {
 	min-height: 100vh;
+	width: calc(100% - 238px);
+	margin-left: 238px;
 }
 
 .topbar {
@@ -20,6 +23,7 @@
 	justify-content: space-between;
 	gap: 14px;
 	border-bottom: 1px solid #e7ebf2;
+	background: #fff;
 }
 
 .breadcrumb {
@@ -28,6 +32,11 @@
 	gap: 10px;
 	color: #8b96a9;
 	white-space: nowrap;
+
+	strong {
+		color: #344056;
+		font-weight: 600;
+	}
 }
 
 .topbar-actions {
@@ -50,6 +59,13 @@
 	font-size: 10px;
 	font-weight: 800;
 	letter-spacing: 0.6px;
+
+	span {
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: #2cb77b;
+	}
 }
 
 .refresh-button {
@@ -65,6 +81,7 @@
 	font-size: 12px;
 	font-weight: 600;
 	cursor: pointer;
+	border-radius: 8px;
 }
 
 .notice {
@@ -77,6 +94,22 @@
 	border-radius: 8px;
 	color: #355c9a;
 	background: #f0f6ff;
+
+	p {
+		flex: 1;
+		margin: 0;
+		font-size: 12px;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+
+	button {
+		border: 0;
+		color: inherit;
+		background: transparent;
+		font-size: 22px;
+		cursor: pointer;
+	}
 }
 
 .notice-dot {
@@ -91,12 +124,20 @@
 	border-color: #f3d7d7;
 	color: #a53f43;
 	background: #fff6f5;
+
+	.notice-dot {
+		background: #db6267;
+	}
 }
 
 .notice-success {
 	border-color: #d1ebdf;
 	color: #287753;
 	background: #f3fbf6;
+
+	.notice-dot {
+		background: #37ac78;
+	}
 }
 
 .page-footer {
@@ -104,34 +145,13 @@
 	justify-content: space-between;
 	gap: 10px;
 	font-size: 10px;
-}
-
-.app-shell {
-	background: #f4f7fc;
-	color: var(--ca-ink);
-}
-
-.main-shell {
-	width: calc(100% - 238px);
-	margin-left: 238px;
-}
-
-.topbar {
-	background: #fff;
+	color: #98a5b7;
 }
 
 .new-content {
 	max-width: 1600px;
 	margin: 0 auto;
 	padding: 28px 34px 22px;
-}
-
-.refresh-button {
-	border-radius: 8px;
-}
-
-.page-footer {
-	color: #98a5b7;
 }
 
 @media (max-width: 640px) {
@@ -145,6 +165,10 @@
 
 	.app-shell {
 		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
 	}
 }
 
@@ -222,7 +246,6 @@
 
 	.app-shell {
 		height: 100vh;
-		min-height: 100vh;
 		overflow: hidden;
 	}
 
@@ -232,6 +255,11 @@
 		min-height: 0;
 		overflow: hidden;
 		flex-direction: column;
+
+		.topbar {
+			flex: 0 0 62px;
+			box-sizing: border-box;
+		}
 	}
 }
 
@@ -284,12 +312,49 @@
 	.app-shell.new-shell {
 		position: fixed;
 		inset: 0;
-		display: flex;
 		width: 100vw;
 		height: 100vh;
 		min-height: 0;
 		max-height: 100vh;
 		overflow: hidden;
+
+		> .new-main {
+			position: absolute;
+			inset: 0 0 0 158px;
+			display: flex;
+			width: auto;
+			min-width: 0;
+			height: 100%;
+			min-height: 0;
+			max-height: 100%;
+			margin: 0;
+			overflow: hidden;
+			flex-direction: column;
+		}
+
+		> .new-main > .topbar {
+			flex: 0 0 62px;
+			min-height: 62px;
+		}
+
+		> .new-main > .new-content {
+			display: flex;
+			width: 100%;
+			height: auto;
+			min-height: 0;
+			max-height: 100%;
+			flex: 1 1 0;
+			box-sizing: border-box;
+			flex-direction: column;
+			overflow: hidden;
+			margin: 0;
+		}
+
+		> .new-main > .new-content > app-project-workspace {
+			min-height: 0;
+			max-height: 100%;
+			overflow: hidden;
+		}
 	}
 }
 
@@ -322,6 +387,10 @@
 	.main-shell {
 		margin: 0;
 		min-height: 0;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
 	}
 
 	.breadcrumb {
@@ -331,16 +400,17 @@
 
 	.new-content {
 		padding: 18px 13px;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
 	}
 
 	.local-badge {
 		display: none;
 	}
 
-	.app-shell,
-	.main-shell,
-	.new-main,
-	.new-content {
+	.new-main {
 		box-sizing: border-box;
 		width: 100%;
 		max-width: 100%;
@@ -351,34 +421,16 @@
 .new-content {
 	padding-top: 22px;
 	padding-bottom: 16px;
-}
 
-.breadcrumb strong {
-	color: #344056;
-	font-weight: 600;
-}
+	.notice {
+		margin-bottom: 20px;
+	}
 
-.local-badge span {
-	width: 5px;
-	height: 5px;
-	border-radius: 50%;
-	background: #2cb77b;
-}
-
-.notice p {
-	flex: 1;
-	margin: 0;
-	font-size: 12px;
-	line-height: 1.5;
-	overflow-wrap: anywhere;
-}
-
-.notice button {
-	border: 0;
-	color: inherit;
-	background: transparent;
-	font-size: 22px;
-	cursor: pointer;
+	.page-footer {
+		margin-top: 28px;
+		padding-top: 16px;
+		border-top: 1px solid #e7ebf2;
+	}
 }
 
 .refresh-button:hover {
@@ -391,40 +443,28 @@
 	cursor: wait;
 }
 
-.notice-error .notice-dot {
-	background: #db6267;
-}
+.new-main {
+	.topbar {
+		min-height: 68px;
+		padding: 0 38px;
+	}
 
-.notice-success .notice-dot {
-	background: #37ac78;
-}
+	.breadcrumb {
+		font-size: 13px;
+	}
 
-.new-main .topbar {
-	min-height: 68px;
-	padding: 0 38px;
-}
-
-.new-main .breadcrumb {
-	font-size: 13px;
-}
-
-.new-content .notice {
-	margin-bottom: 20px;
-}
-
-.new-content .page-footer {
-	margin-top: 28px;
-	padding-top: 16px;
-	border-top: 1px solid #e7ebf2;
-}
-
-.new-main .breadcrumb span {
-	color: #bdc6d3;
+	.breadcrumb span {
+		color: #bdc6d3;
+	}
 }
 
 @media (min-width: 761px) {
 	.new-content {
 		padding: 14px 0 0;
+
+		.page-footer {
+			display: none;
+		}
 	}
 
 	.new-main {
@@ -432,11 +472,10 @@
 		margin-left: 158px;
 		padding-right: 4px;
 		box-sizing: border-box;
-	}
 
-	.new-main .topbar,
-	.new-content .page-footer {
-		display: none;
+		.topbar {
+			display: none;
+		}
 	}
 }
 
@@ -468,13 +507,16 @@
 		margin: 0;
 		padding: 12px;
 		box-sizing: border-box;
+
+		.page-footer {
+			display: none;
+		}
 	}
 
 	.app-shell.new-shell {
 		display: block;
 		width: 100%;
 		min-width: 0;
-		min-height: 100vh;
 	}
 }
 
@@ -488,7 +530,6 @@
 	.new-content {
 		display: flex;
 		width: 100%;
-		max-width: none;
 		height: auto;
 		min-height: 0;
 		flex: 1 1 0;
@@ -498,14 +539,11 @@
 		padding: 14px 18px 10px;
 	}
 
-	.new-main .topbar {
-		display: none;
-		flex: 0 0 0;
-		min-height: 0;
-	}
-
-	.new-content .page-footer {
-		display: none;
+	.new-main {
+		.topbar {
+			flex: 0 0 0;
+			min-height: 0;
+		}
 	}
 }
 
@@ -513,7 +551,6 @@
 	.new-content {
 		display: flex;
 		width: 100%;
-		max-width: none;
 		min-height: 0;
 		height: calc(100vh - 62px);
 		flex: 1 1 0;
@@ -522,22 +559,12 @@
 		overflow: hidden;
 		padding: 20px 28px 24px;
 	}
-
-	.new-main .topbar {
-		flex: 0 0 62px;
-		box-sizing: border-box;
-	}
-
-	.new-content .page-footer {
-		display: none;
-	}
 }
 
 @media (min-width: 1181px) and (max-width: 1399px) and (min-height: 560px) {
 	.new-content {
 		display: flex;
 		width: 100%;
-		max-width: none;
 		height: 100vh;
 		min-height: 0;
 		flex: 1 1 0;
@@ -547,91 +574,45 @@
 		padding: 18px 20px 10px;
 	}
 
-	.new-main .topbar {
-		display: none;
-		flex: 0 0 0;
-		min-height: 0;
-	}
-
-	.new-content .page-footer {
-		display: none;
+	.new-main {
+		.topbar {
+			flex: 0 0 0;
+			min-height: 0;
+		}
 	}
 }
 
 @media (max-width: 620px) {
-	.new-main .topbar {
-		padding: 10px 13px;
+	.new-main {
+		.topbar {
+			padding: 10px 13px;
+		}
 	}
 }
 
 @media (max-width: 760px) {
-	.new-main .topbar {
-		display: flex;
-		min-height: 40px;
-		padding: 0 13px;
-	}
+	.new-main {
+		.topbar {
+			min-height: 40px;
+			padding: 0 13px;
+		}
 
-	.new-main .breadcrumb {
-		min-width: 0;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-size: 11px;
-	}
+		.breadcrumb {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font-size: 11px;
+		}
 
-	.new-main .topbar-actions {
-		flex: 0 0 auto;
-	}
+		.topbar-actions {
+			flex: 0 0 auto;
+		}
 
-	.new-main .refresh-button {
-		min-height: 30px;
-		padding: 5px 8px;
-		font-size: 10px;
-	}
-
-	.new-content .page-footer {
-		display: none;
-	}
-}
-
-@media (min-width: 1181px) and (min-height: 560px) {
-	.app-shell.new-shell > .new-main {
-		position: absolute;
-		inset: 0 0 0 158px;
-		display: flex;
-		width: auto;
-		min-width: 0;
-		height: 100%;
-		min-height: 0;
-		max-height: 100%;
-		margin: 0;
-		overflow: hidden;
-		flex-direction: column;
-	}
-
-	.app-shell.new-shell > .new-main > .topbar {
-		flex: 0 0 62px;
-		min-height: 62px;
-	}
-
-	.app-shell.new-shell > .new-main > .new-content {
-		display: flex;
-		width: 100%;
-		max-width: none;
-		height: auto;
-		min-height: 0;
-		max-height: 100%;
-		flex: 1 1 0;
-		box-sizing: border-box;
-		flex-direction: column;
-		overflow: hidden;
-		margin: 0;
-	}
-
-	.app-shell.new-shell > .new-main > .new-content > app-project-workspace {
-		min-height: 0;
-		max-height: 100%;
-		overflow: hidden;
+		.refresh-button {
+			min-height: 30px;
+			padding: 5px 8px;
+			font-size: 10px;
+		}
 	}
 }
 

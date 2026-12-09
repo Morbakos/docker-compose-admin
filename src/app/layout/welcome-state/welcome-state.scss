@@ -1,4 +1,3 @@
-// Migrated from the former global stylesheets (cascade order preserved).
 .welcome-state {
 	display: grid;
 	min-height: 65vh;
@@ -6,6 +5,26 @@
 	justify-items: center;
 	padding: 32px;
 	text-align: center;
+
+	h1 {
+		max-width: 620px;
+		margin: 12px 0;
+		color: #1d2b42;
+		font-size: 34px;
+		letter-spacing: -0.8px;
+	}
+
+	p {
+		max-width: 530px;
+		margin: 0;
+		color: #7e8ba0;
+		font-size: 15px;
+		line-height: 1.7;
+	}
+
+	.eyebrow {
+		color: #6685bd;
+	}
 }
 
 .welcome-icon {
@@ -37,26 +56,6 @@
 	display: contents;
 }
 
-.welcome-state h1 {
-	max-width: 620px;
-	margin: 12px 0;
-	color: #1d2b42;
-	font-size: 34px;
-	letter-spacing: -0.8px;
-}
-
-.welcome-state p {
-	max-width: 530px;
-	margin: 0;
-	color: #7e8ba0;
-	font-size: 15px;
-	line-height: 1.7;
-}
-
-.welcome-state .eyebrow {
-	color: #6685bd;
-}
-
 .welcome-button:disabled {
 	opacity: 0.6;
 }
@@ -65,9 +64,9 @@
 	.welcome-state {
 		min-height: 60vh;
 		padding: 15px;
-	}
 
-	.welcome-state h1 {
-		font-size: 27px;
+		h1 {
+			font-size: 27px;
+		}
 	}
 }

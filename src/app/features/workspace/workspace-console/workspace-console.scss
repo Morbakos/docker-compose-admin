@@ -1,4 +1,3 @@
-// Migrated from the former global stylesheets (cascade order preserved).
 @media (min-width: 761px) {
 	.workspace-console {
 		position: relative;
@@ -18,60 +17,58 @@
 	gap: 4px;
 	padding: 0 18px;
 	border-bottom: 1px solid #e6ecf3;
+	overflow-x: auto;
+	scrollbar-width: thin;
+
+	button {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 43px;
+		padding: 0 13px;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		color: #7c8ba0;
+		background: transparent;
+		cursor: pointer;
+		font: inherit;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	button span {
+		display: grid;
+		min-width: 18px;
+		height: 18px;
+		place-items: center;
+		border-radius: 6px;
+		color: #7286a4;
+		background: #edf2f8;
+		font-size: 10px;
+	}
+
+	button.active {
+		border-bottom-color: #3972cf;
+		color: #2f65bd;
+	}
 }
 
 .console-tab-content {
 	min-height: 180px;
-}
 
-.console-tabs {
-	overflow-x: auto;
-	scrollbar-width: thin;
+	> app-logs-panel {
+		display: block;
+		padding: 12px 16px 16px;
+	}
+
+	> app-container-list {
+		display: block;
+		padding: 12px 16px 16px;
+	}
 }
 
 :host {
 	display: contents;
-}
-
-.console-tabs button {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	min-height: 43px;
-	padding: 0 13px;
-	border: 0;
-	border-bottom: 2px solid transparent;
-	color: #7c8ba0;
-	background: transparent;
-	cursor: pointer;
-}
-
-.console-tab-content > app-logs-panel,
-.console-tab-content > app-container-list {
-	display: block;
-	padding: 12px 16px 16px;
-}
-
-.console-tabs button {
-	font: inherit;
-	font-size: 12px;
-	font-weight: 600;
-}
-
-.console-tabs button span {
-	display: grid;
-	min-width: 18px;
-	height: 18px;
-	place-items: center;
-	border-radius: 6px;
-	color: #7286a4;
-	background: #edf2f8;
-	font-size: 10px;
-}
-
-.console-tabs button.active {
-	border-bottom-color: #3972cf;
-	color: #2f65bd;
 }
 
 @media (max-width: 640px) {
@@ -82,12 +79,37 @@
 }
 
 @media (max-width: 760px) {
-	.console-tabs button {
-		padding-inline: 9px;
+	.console-tabs {
+		min-height: 40px;
+		height: auto;
+		gap: 2px;
+		padding: 0 5px;
+		scrollbar-width: none;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+
+		button {
+			padding-inline: 9px;
+			flex: 0 0 auto;
+			min-height: 38px;
+			padding: 0 8px;
+			font-size: 10px;
+		}
 	}
 
-	.console-tab-content > app-container-list {
-		padding: 8px;
+	.console-tab-content {
+		min-width: 0;
+		min-height: 0;
+
+		> app-container-list {
+			padding: 8px;
+		}
+
+		> app-logs-panel {
+			padding: 0;
+		}
 	}
 
 	.workspace-console {
@@ -98,48 +120,12 @@
 		max-height: none;
 		margin: 0;
 		overflow: hidden;
-	}
-
-	.console-tabs {
-		display: flex;
-		min-height: 40px;
-		height: auto;
-		gap: 2px;
-		padding: 0 5px;
-		overflow-x: auto;
-		scrollbar-width: none;
-	}
-
-	.console-tab-content {
-		min-width: 0;
-		min-height: 0;
-	}
-
-	.workspace-console {
 		box-sizing: border-box;
-		min-width: 0;
-	}
-
-	.console-tabs {
-		box-sizing: border-box;
-		width: 100%;
-		max-width: 100%;
 		min-width: 0;
 	}
 
 	.console-tabs::-webkit-scrollbar {
 		display: none;
-	}
-
-	.console-tabs button {
-		flex: 0 0 auto;
-		min-height: 38px;
-		padding: 0 8px;
-		font-size: 10px;
-	}
-
-	.console-tab-content > app-logs-panel {
-		padding: 0;
 	}
 }
 
@@ -147,17 +133,6 @@
 	.workspace-console {
 		border-radius: 7px;
 		box-shadow: none;
-	}
-
-	.console-tabs {
-		padding-inline: 10px;
-	}
-
-	.console-tab-content {
-		min-height: 0;
-	}
-
-	.workspace-console {
 		overflow: hidden;
 		width: calc(100% - 11px);
 		margin-left: 11px;
@@ -166,75 +141,77 @@
 		min-height: 180px;
 		max-height: 180px;
 		margin-top: 6px;
+
+		.console-tabs .tab-button-content {
+			display: inline-flex;
+			align-items: center;
+		}
 	}
 
 	.console-tabs {
+		padding-inline: 10px;
 		height: 45px;
 		min-height: 45px;
 		background: linear-gradient( to bottom, transparent 0 12.5px, #e2e7f2 12.5px 13.3px, #f5f6fc 13.3px 100% );
+
+		button {
+			padding-inline: 9px;
+			font-size: 12px;
+			height: 44px;
+			min-height: 44px;
+			box-sizing: border-box;
+			padding-top: 14px;
+		}
+
+		app-lucide-icon {
+			width: 16px;
+			height: 16px;
+			flex: 0 0 16px;
+		}
+
+		button:nth-child(1) .tab-button-content {
+			transform: translate(7px, 0.6px);
+			gap: 4px;
+		}
+
+		button:nth-child(2) .tab-button-content {
+			transform: translate(14.5px, 0.6px);
+			gap: 4px;
+		}
+
+		button:nth-child(3) .tab-button-content {
+			transform: translate(16.5px, 0.6px);
+			gap: 5px;
+		}
+
+		button:nth-child(4) .tab-button-content {
+			transform: translate(13.5px, 0.6px);
+			gap: 4px;
+		}
+
+		button:nth-child(1) .tab-button-content app-lucide-icon {
+			transform: translate(-2.5px, 3px);
+		}
+
+		button:nth-child(2) .tab-button-content app-lucide-icon {
+			transform: translate(-2px, 3px);
+		}
+
+		button:nth-child(3) .tab-button-content app-lucide-icon {
+			transform: translate(1.7px, 2.7px);
+		}
+
+		button:nth-child(4) .tab-button-content app-lucide-icon {
+			transform: translateY(3px);
+		}
 	}
 
-	.console-tabs button {
-		padding-inline: 9px;
-	}
+	.console-tab-content {
+		min-height: 0;
 
-	.console-tab-content > app-logs-panel {
-		padding: 0 8px 8px;
-	}
-
-	.console-tabs button {
-		font-size: 12px;
-		height: 44px;
-		min-height: 44px;
-		box-sizing: border-box;
-		padding-top: 14px;
-	}
-
-	.console-tabs app-lucide-icon {
-		width: 16px;
-		height: 16px;
-		flex: 0 0 16px;
-	}
-
-	.workspace-console .console-tabs .tab-button-content {
-		display: inline-flex;
-		align-items: center;
-	}
-
-	.console-tabs button:nth-child(1) .tab-button-content {
-		transform: translate(7px, 0.6px);
-		gap: 4px;
-	}
-
-	.console-tabs button:nth-child(2) .tab-button-content {
-		transform: translate(14.5px, 0.6px);
-		gap: 4px;
-	}
-
-	.console-tabs button:nth-child(3) .tab-button-content {
-		transform: translate(16.5px, 0.6px);
-		gap: 5px;
-	}
-
-	.console-tabs button:nth-child(4) .tab-button-content {
-		transform: translate(13.5px, 0.6px);
-		gap: 4px;
-	}
-
-	.console-tabs button:nth-child(1) .tab-button-content app-lucide-icon {
-		transform: translate(-2.5px, 3px);
-	}
-
-	.console-tabs button:nth-child(2) .tab-button-content app-lucide-icon {
-		transform: translate(-2px, 3px);
-	}
-
-	.console-tabs button:nth-child(3) .tab-button-content app-lucide-icon {
-		transform: translate(1.7px, 2.7px);
-	}
-
-	.console-tabs button:nth-child(4) .tab-button-content app-lucide-icon {
-		transform: translateY(3px);
+		> app-logs-panel {
+			padding: 0 8px 8px;
+		}
 	}
 }
 
@@ -264,25 +241,24 @@
 	.console-tabs {
 		height: 40px;
 		min-height: 40px;
+
+		button {
+			height: 39px;
+			min-height: 39px;
+		}
 	}
 
 	.console-tab-content {
 		display: flex;
-		min-height: 0;
 		flex: 1 1 auto;
 		flex-direction: column;
-	}
 
-	.console-tabs button {
-		height: 39px;
-		min-height: 39px;
-	}
-
-	.console-tab-content > app-logs-panel {
-		display: flex;
-		min-height: 0;
-		flex: 1 1 auto;
-		flex-direction: column;
+		> app-logs-panel {
+			display: flex;
+			min-height: 0;
+			flex: 1 1 auto;
+			flex-direction: column;
+		}
 	}
 }
 
@@ -301,26 +277,25 @@
 		min-height: 46px;
 		height: 46px;
 		padding-inline: 16px;
+
+		button {
+			min-height: 45px;
+			padding-inline: 14px;
+			font-size: var(--font-size-body);
+		}
 	}
 
 	.console-tab-content {
 		display: flex;
-		min-height: 0;
 		flex: 1 1 auto;
 		flex-direction: column;
-	}
 
-	.console-tabs button {
-		min-height: 45px;
-		padding-inline: 14px;
-		font-size: var(--font-size-body);
-	}
-
-	.console-tab-content > app-logs-panel {
-		display: flex;
-		min-height: 0;
-		flex: 1 1 auto;
-		padding: 0;
+		> app-logs-panel {
+			display: flex;
+			min-height: 0;
+			flex: 1 1 auto;
+			padding: 0;
+		}
 	}
 }
 
@@ -337,24 +312,23 @@
 	.console-tabs {
 		height: 40px;
 		min-height: 40px;
+
+		button {
+			height: 39px;
+			min-height: 39px;
+		}
 	}
 
 	.console-tab-content {
 		display: flex;
-		min-height: 0;
 		flex: 1 1 auto;
 		flex-direction: column;
-	}
 
-	.console-tabs button {
-		height: 39px;
-		min-height: 39px;
-	}
-
-	.console-tab-content > app-logs-panel {
-		display: flex;
-		min-height: 0;
-		flex: 1 1 auto;
-		flex-direction: column;
+		> app-logs-panel {
+			display: flex;
+			min-height: 0;
+			flex: 1 1 auto;
+			flex-direction: column;
+		}
 	}
 }

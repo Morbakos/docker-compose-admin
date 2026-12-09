@@ -91,4 +91,4 @@ Alias TypeScript (`tsconfig.app.json` et `tsconfig.spec.json`, à garder synchro
 
 ## Dette connue (ne pas aggraver)
 
-- Le SCSS issu de la migration est surtout « à plat » (sélecteurs répétés, peu d'imbrication `&`, pas de mixins de breakpoints) et plusieurs composants dépassent encore le seuil d'avertissement de 4 kB (compose-files-panel, service-selection, action-console, app.component, action-bar). À condenser composant par composant en gardant le snapshot à zéro différence.
+- Plusieurs composants dépassent encore le seuil d'avertissement de 4 kB de style (aucun ne dépasse 8 kB) : compose-files-panel, service-selection, action-console, app.component, action-bar (~7 kB), puis project-header, workspace-console, sidebar et project-menu (~4-5 kB). La cause n'est plus la structure du CSS mais le nombre de paliers de « calibration » par taille de fenêtre (une quinzaine de `@media` par composant, issus de l'ancienne feuille globale) ; les réduire demande de choisir quels paliers garder, ce qui change le rendu de façon assumée. Le SCSS généré est déjà dédoublonné et imbriqué (`&`).

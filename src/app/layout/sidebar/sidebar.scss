@@ -1,10 +1,12 @@
-// Migrated from the former global stylesheets (cascade order preserved).
 .sidebar {
 	position: fixed;
 	inset: 0 auto 0 0;
 	z-index: 5;
 	display: flex;
 	flex-direction: column;
+	color: #536782;
+	background: #eaf1fb;
+	border-right: 1px solid #dfe8f4;
 }
 
 .brand {
@@ -12,6 +14,32 @@
 	align-items: center;
 	gap: 11px;
 	padding: 0 7px 36px;
+
+	strong {
+		display: block;
+	}
+
+	span {
+		display: block;
+	}
+
+	strong {
+		font-size: 17px;
+		font-weight: 700;
+	}
+
+	span {
+		margin-top: 3px;
+		font-size: 13px;
+	}
+
+	strong {
+		color: #233653;
+	}
+
+	span {
+		color: #8091aa;
+	}
 }
 
 .brand-mark {
@@ -22,6 +50,12 @@
 	color: #fff;
 	border-radius: 12px;
 	box-shadow: 0 7px 18px #2563eb40;
+	background: #3269c8;
+
+	svg {
+		width: 27px;
+		height: 27px;
+	}
 }
 
 .nav-item {
@@ -35,46 +69,8 @@
 	font-size: 14px;
 }
 
-.sidebar {
-	color: #536782;
-	background: #eaf1fb;
-	border-right: 1px solid #dfe8f4;
-}
-
-.brand-mark {
-	background: #3269c8;
-}
-
 :host {
 	display: contents;
-}
-
-.brand-mark svg {
-	width: 27px;
-	height: 27px;
-}
-
-.brand strong,
-.brand span {
-	display: block;
-}
-
-.brand strong {
-	font-size: 17px;
-	font-weight: 700;
-}
-
-.brand span {
-	margin-top: 3px;
-	font-size: 13px;
-}
-
-.brand strong {
-	color: #233653;
-}
-
-.brand span {
-	color: #8091aa;
 }
 
 @media (max-width: 850px) {
@@ -84,6 +80,10 @@
 
 	.brand {
 		padding: 0 0 30px;
+
+		> div:last-child {
+			display: none;
+		}
 	}
 
 	.nav-item {
@@ -118,6 +118,39 @@
 		display: grid;
 		gap: 3px;
 		margin-bottom: 16px;
+
+		.nav-item {
+			gap: 8px;
+			padding: 7px 8px;
+			border-radius: 7px;
+			color: #536985;
+			background: transparent;
+			font-size: 11px;
+			text-decoration: none;
+			min-width: 0;
+			white-space: nowrap;
+		}
+
+		.nav-item app-lucide-icon {
+			width: 15px;
+			height: 15px;
+		}
+
+		.nav-item.active {
+			color: #245eb9;
+			background: #dce9fb;
+			font-weight: 700;
+		}
+
+		.nav-item.is-disabled {
+			opacity: .65;
+			cursor: default;
+		}
+
+		.nav-item {
+			min-height: 30px;
+			padding-block: 6px;
+		}
 	}
 
 	.sidebar {
@@ -138,25 +171,16 @@
 	.sidebar {
 		width: 210px;
 	}
-
-	.brand > div:last-child {
-		display: none;
-	}
 }
 
 @media (max-width: 620px) {
 	.sidebar {
 		width: 64px;
-		align-items: center;
 		padding: 18px 7px;
 	}
 
 	.brand {
 		padding: 0 0 25px;
-	}
-
-	.brand > div:last-child {
-		display: none;
 	}
 }
 
@@ -169,43 +193,40 @@
 
 	.brand {
 		padding: 0 4px 12px;
-	}
 
-	.brand > div:last-child {
-		display: block;
+		> div:last-child {
+			display: block;
+		}
 	}
 }
 
 @media (min-width: 761px) {
 	.sidebar {
 		padding: 14px 10px 12px;
+		background-color: #f1f4fd;
+		width: 158px;
 	}
 
 	.brand {
 		padding: 0 4px 20px;
-	}
-
-	.sidebar-navigation .nav-item {
-		display: flex;
-		align-items: center;
 		gap: 8px;
-		padding: 7px 8px;
-		border-radius: 7px;
-		color: #536985;
-		background: transparent;
-		font-size: 11px;
-		text-decoration: none;
-		min-width: 0;
-		white-space: nowrap;
-	}
+		padding-bottom: 22px;
 
-	.sidebar {
-		background-color: #f1f4fd;
-	}
+		span {
+			font-size: 9px;
+		}
 
-	.brand {
-		align-items: center;
-		gap: 8px;
+		strong {
+			white-space: nowrap;
+		}
+
+		span {
+			display: none;
+		}
+
+		strong {
+			font-size: 11px;
+		}
 	}
 
 	.brand-mark {
@@ -214,51 +235,6 @@
 		border-radius: 0;
 		width: 18px;
 		height: 24px;
-	}
-
-	.brand {
-		padding-bottom: 22px;
-	}
-
-	.sidebar {
-		width: 158px;
-	}
-
-	.brand span {
-		font-size: 9px;
-	}
-
-	.sidebar-navigation .nav-item app-lucide-icon {
-		width: 15px;
-		height: 15px;
-	}
-
-	.brand strong {
-		white-space: nowrap;
-	}
-
-	.brand span {
-		display: none;
-	}
-
-	.brand strong {
-		font-size: 11px;
-	}
-
-	.sidebar-navigation .nav-item.active {
-		color: #245eb9;
-		background: #dce9fb;
-		font-weight: 700;
-	}
-
-	.sidebar-navigation .nav-item.is-disabled {
-		opacity: .65;
-		cursor: default;
-	}
-
-	.sidebar-navigation .nav-item {
-		min-height: 30px;
-		padding-block: 6px;
 	}
 }
 
@@ -269,20 +245,18 @@
 	}
 
 	.sidebar-navigation {
-		display: grid;
 		width: 100%;
 		justify-items: stretch;
 		gap: 4px;
 		overflow: visible;
-	}
 
-	.sidebar-navigation > .nav-item {
-		width: 100%;
-		min-width: 0;
-		box-sizing: border-box;
-		justify-content: flex-start;
-		padding-inline: 8px;
-		white-space: normal;
+		> .nav-item {
+			width: 100%;
+			box-sizing: border-box;
+			justify-content: flex-start;
+			padding-inline: 8px;
+			white-space: normal;
+		}
 	}
 }
 
@@ -301,11 +275,22 @@
 	}
 
 	.brand {
-		display: flex;
-		align-items: center;
 		justify-content: flex-start;
 		gap: 8px;
 		padding: 0 2px 9px;
+
+		strong {
+			font-size: 12px;
+		}
+
+		span {
+			display: none;
+		}
+
+		> div:last-child {
+			display: block;
+			min-width: 0;
+		}
 	}
 
 	.brand-mark {
@@ -325,37 +310,37 @@
 		max-width: 100%;
 		flex-wrap: nowrap;
 		gap: 8px;
+
+		> .nav-item {
+			display: inline-flex;
+			gap: 6px;
+			min-height: 32px;
+			padding: 6px 9px;
+			border: 0;
+			border-radius: 7px;
+			color: #536985;
+			background: transparent;
+			white-space: nowrap;
+			font-size: 11px;
+			text-decoration: none;
+			flex: 0 0 max-content;
+			width: max-content;
+		}
+
+		> .nav-item.active {
+			color: #245eb9;
+			background: #dce9fb;
+			font-weight: 700;
+		}
+
+		> .nav-item.is-disabled {
+			color: #718198;
+			opacity: .7;
+		}
 	}
 
-	.brand strong {
-		font-size: 12px;
-	}
-
-	.brand span,
 	.sidebar-navigation::-webkit-scrollbar {
 		display: none;
-	}
-
-	.sidebar-navigation > .nav-item {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		min-height: 32px;
-		padding: 6px 9px;
-		border: 0;
-		border-radius: 7px;
-		color: #536985;
-		background: transparent;
-		white-space: nowrap;
-		font-size: 11px;
-		text-decoration: none;
-		flex: 0 0 max-content;
-		width: max-content;
-	}
-
-	.brand > div:last-child {
-		display: block;
-		min-width: 0;
 	}
 }
 
@@ -366,64 +351,51 @@
 
 	.sidebar-navigation {
 		gap: 4px;
-	}
 
-	.sidebar-navigation app-lucide-icon {
-		width: 14px;
-		height: 14px;
-	}
+		app-lucide-icon {
+			width: 14px;
+			height: 14px;
+		}
 
-	.sidebar-navigation > .nav-item {
-		gap: 5px;
-		padding-inline: 6px;
-		font-size: 10px;
+		> .nav-item {
+			gap: 5px;
+			padding-inline: 6px;
+			font-size: 10px;
+		}
 	}
 }
 
 @media (min-width: 901px) and (max-width: 1399px) {
 	.sidebar-navigation {
 		gap: 6px;
-	}
 
-	.sidebar-navigation > .nav-item {
-		position: relative;
-		left: 3px;
-		width: calc(100% + 4px);
-		height: 30px;
-		min-height: 30px;
-		max-height: 30px;
-		box-sizing: border-box;
-		padding: 6px 8px;
-		line-height: 18px;
-	}
+		> .nav-item {
+			position: relative;
+			left: 3px;
+			width: calc(100% + 4px);
+			height: 30px;
+			max-height: 30px;
+			box-sizing: border-box;
+			padding: 6px 8px;
+			line-height: 18px;
+		}
 
-	.sidebar-navigation > .nav-item.active {
-		background: #dbe7fd;
+		> .nav-item.active {
+			background: #dbe7fd;
+		}
 	}
 }
 
 @media (min-width: 1181px) and (min-height: 560px) {
-	:host(:where(app-sidebar)) > .sidebar {
-		position: absolute;
-		inset: 0 auto 0 0;
-		width: 158px;
-		height: 100%;
-		min-height: 0;
-		max-height: 100%;
-		overflow: hidden;
-	}
-}
-
-@media (max-width: 760px) {
-	.sidebar-navigation > .nav-item.active {
-		color: #245eb9;
-		background: #dce9fb;
-		font-weight: 700;
-	}
-
-	.sidebar-navigation > .nav-item.is-disabled {
-		color: #718198;
-		opacity: .7;
+	:host(:where(app-sidebar)) {
+		> .sidebar {
+			position: absolute;
+			inset: 0 auto 0 0;
+			height: 100%;
+			min-height: 0;
+			max-height: 100%;
+			overflow: hidden;
+		}
 	}
 }
 

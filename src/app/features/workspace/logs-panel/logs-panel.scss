@@ -1,4 +1,3 @@
-// Migrated from the former global stylesheets (cascade order preserved).
 :host {
 	display: block;
 	min-width: 0;
@@ -14,33 +13,41 @@
 		--console-output-max-height: 145px;
 	}
 
-	.console-tab-content .action-console {
-		position: relative;
+	.console-tab-content {
+		.action-console {
+			position: relative;
+		}
 	}
 }
 
 @media (min-width: 901px) and (max-width: 1180px) and (min-height: 640px) {
-	:host app-action-console {
-		display: flex;
-		min-height: 0;
-		flex: 1 1 auto;
-		flex-direction: column;
+	:host {
+		app-action-console {
+			display: flex;
+			min-height: 0;
+			flex: 1 1 auto;
+			flex-direction: column;
+		}
 	}
 }
 
 @media (min-width: 1400px) and (min-height: 800px) {
-	:host app-action-console {
-		display: flex;
-		min-height: 0;
-		flex: 1 1 auto;
+	:host {
+		app-action-console {
+			display: flex;
+			min-height: 0;
+			flex: 1 1 auto;
+		}
 	}
 }
 
 @media (min-width: 1181px) and (max-width: 1399px) and (min-height: 560px) {
-	:host app-action-console {
-		display: flex;
-		min-height: 0;
-		flex: 1 1 auto;
-		flex-direction: column;
+	:host {
+		app-action-console {
+			display: flex;
+			min-height: 0;
+			flex: 1 1 auto;
+			flex-direction: column;
+		}
 	}
 }
