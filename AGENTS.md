@@ -19,9 +19,6 @@ Gestionnaire de paquets : **bun** (`bun.lock` est la référence, ne pas utilise
 | Snapshot des styles | `bun run visual:snapshot --out f.json` puis `--compare a.json b.json` : prouve qu'un refactor CSS ne change aucun rendu (voir `docs/visual-preview.md`) |
 
 Avant de conclure un changement : `bun run lint`, `bun run test`, `bun run build` et, si le Rust a changé, `cargo test`. La CI (`.github/workflows/ci.yml`) exécute exactement ces étapes.
-
-Environnement du mainteneur : repo dans WSL (`~/projects/docker-compose-admin`), `python` et non `python3` côté Windows.
-
 ## Architecture
 
 ```
@@ -76,7 +73,6 @@ Alias TypeScript (`tsconfig.app.json` et `tsconfig.spec.json`, à garder synchro
 ## Pièges connus
 
 - `bindings.ts` est régénéré à chaque lancement debug : ne pas le modifier à la main, et ne pas commiter un diff cosmétique inutile.
-- `git` sur le chemin UNC `\wsl$\…` depuis Windows échoue (« dubious ownership ») : lancer git/bun/cargo **dans WSL**.
 - Version et release : voir `docs/releasing.md` (tauri-action gère la création de release).
 - Le test visuel compare à `tests/visual/approved-reference-full.png` ; tout changement de layout doit le garder vert ou mettre la référence à jour de façon assumée.
 
