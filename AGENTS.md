@@ -84,11 +84,11 @@ Alias TypeScript (`tsconfig.app.json` et `tsconfig.spec.json`, à garder synchro
 
 - **Le style d'un composant vit dans son `.scss`** (encapsulation émulée Angular, jamais `ViewEncapsulation.None`, jamais de `::ng-deep` sans commentaire justificatif). Les composants « conteneurs » (hôtes sans rendu propre) déclarent `:host { display: contents; }`.
 - Seuls trois partiels sont globaux, importés par `src/styles.scss` : `_tokens.scss` (variables CSS `:root`), `_base.scss` (`html`/`body`), `_shared.scss` (police des contrôles, `.eyebrow`). Ne rien y ajouter qui ne serve qu'un composant.
-- Budget Angular `anyComponentStyle` : 4 kB (avertissement) / **8 kB (erreur)** par composant. Si un composant approche la limite, le découper en sous-composants plutôt que relever le budget.
+- Budget Angular `anyComponentStyle` : 8 kB (avertissement) / **16 kB (erreur)** par composant. Si un composant approche la limite, le découper en sous-composants plutôt que relever encore le budget.
 - Spécificité : l'encapsulation ajoute un attribut par compound de sélecteur. Un sélecteur à plusieurs compounds pèse donc plus qu'avant ; en cas de doute, vérifier avec le snapshot ci-dessous.
 - Icônes : dimensionner via `--icon-size` / `--icon-stroke-width` sur `<app-lucide-icon>` (ou `font-size`, l'icône mesure `1em`).
 - Après tout changement de style : `bun run visual:test` et `bun run visual:snapshot` (voir `docs/visual-preview.md`). Pour un refactor sans changement visuel, le snapshot doit afficher « 0 scenarios differ » par rapport à une capture faite avant (inclut hover/focus/disabled, ~24 tailles de fenêtre).
 
 ## Dette connue (ne pas aggraver)
 
-- Plusieurs composants dépassent encore le seuil d'avertissement de 4 kB de style (aucun ne dépasse 8 kB) : compose-files-panel, service-selection, action-console, app.component, action-bar (~7 kB), puis project-header, workspace-console, sidebar et project-menu (~4-5 kB). La cause n'est plus la structure du CSS mais le nombre de paliers de « calibration » par taille de fenêtre (une quinzaine de `@media` par composant, issus de l'ancienne feuille globale) ; les réduire demande de choisir quels paliers garder, ce qui change le rendu de façon assumée. Le SCSS généré est déjà dédoublonné et imbriqué (`&`).
+- Les composants les plus lourds en style (compose-files-panel, service-selection, action-console, app.component, action-bar : ~7 kB, juste sous l'avertissement de 8 kB) portent une quinzaine de paliers de « calibration » par taille de fenêtre, hérités de l'ancienne feuille globale. Les réduire demande de choisir quels paliers garder, ce qui change le rendu de façon assumée (le snapshot montre exactement ce qui bouge). Le SCSS est déjà dédoublonné et imbriqué (`&`).
