@@ -1,0 +1,47 @@
+<details class="sidebar-project-menu">
+	<summary class="nav-item">
+		<app-lucide-icon name="folder" /> Projets <span class="project-count">{{ projects().length }}</span>
+	</summary>
+	<div
+		class="sidebar-projects"
+		id="projects">
+		@for (project of projects(); track project.directory) {
+			<div class="sidebar-project-entry">
+				<button
+					class="sidebar-project"
+					[class.current]="selectedDirectory() === project.directory"
+					type="button"
+					(click)="projectSelect.emit(project.directory)"
+					[disabled]="busy()">
+					<span
+						class="mini-status"
+						[class.is-running]="project.status === 'running'"></span>
+					<span>{{ project.name }}</span>
+					@if (!project.accessible) {
+						<app-lucide-icon
+							name="alert-triangle"
+							title="Dossier introuvable" />
+					}
+				</button>
+				<button
+					class="remove-project"
+					type="button"
+					title="Retirer de Compose Admin"
+					[attr.aria-label]="'Retirer ' + project.name + ' de Compose Admin'"
+					(click)="projectRemove.emit(project)"
+					[disabled]="busy()">
+					<app-lucide-icon name="x" />
+				</button>
+			</div>
+		} @empty {
+			<p class="sidebar-empty">Aucun projet enregistré</p>
+		}
+	</div>
+	<button
+		class="add-project"
+		type="button"
+		(click)="projectAdd.emit()"
+		[disabled]="choosing() || busy()">
+		<app-lucide-icon name="plus" /> Ajouter un projet
+	</button>
+</details>

@@ -1,0 +1,21 @@
+<div class="app-build-info">
+	<strong>Compose Admin</strong>
+	<span>v{{ info().version }} · {{ info().commit }}</span>
+	<span class="compose-cli-version">Docker Compose CLI v2</span>
+	@if (update(); as update) {
+		<div class="update-available">Version {{ update.version }} disponible</div>
+		<button
+			type="button"
+			(click)="install.emit()"
+			[disabled]="installing()">
+			{{ installing() ? "Installation…" : "Installer la mise à jour" }}
+		</button>
+	} @else if (info().updaterEnabled) {
+		<button
+			type="button"
+			(click)="check.emit()"
+			[disabled]="checking()">
+			{{ checking() ? "Vérification…" : "Vérifier les mises à jour" }}
+		</button>
+	}
+</div>

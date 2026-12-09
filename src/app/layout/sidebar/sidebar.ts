@@ -2,11 +2,14 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { ProjectCatalogFacade, ProjectEnvironmentService, confirmProjectRemoval } from "@features/projects";
 import { ApplicationUpdateService, DockerEngineMonitorService, PersistedComposeProject } from "@services";
 import { LucideIcon } from "@shared/lucide-icon/lucide-icon";
+import { BuildInfo } from "./build-info/build-info";
+import { EngineStatus } from "./engine-status/engine-status";
+import { ProjectMenu } from "./project-menu/project-menu";
 
 /** Application sidebar: navigation, registered projects, Docker engine state and update controls. */
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [LucideIcon],
+	imports: [BuildInfo, EngineStatus, LucideIcon, ProjectMenu],
 	selector: "app-sidebar",
 	styleUrl: "./sidebar.scss",
 	templateUrl: "./sidebar.html",

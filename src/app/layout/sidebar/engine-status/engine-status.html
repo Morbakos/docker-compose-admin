@@ -1,0 +1,16 @@
+<div class="sidebar-footer">
+	<span
+		class="connection-indicator"
+		[class.is-connected]="status().connected"
+		[class.is-disconnected]="!status().connected && !status().checking"></span>
+	<div class="connection-copy">
+		<strong>Docker Engine</strong
+		><span>{{
+			status().connected
+				? "Connecté · v" + status().version
+				: status().checking
+					? "Vérification…"
+					: "Indisponible"
+		}}</span>
+	</div>
+</div>

@@ -1,0 +1,17 @@
+<div class="welcome-state">
+	<div class="welcome-icon"><app-lucide-icon [name]="icon()" /></div>
+	@if (eyebrow(); as label) {
+		<span class="eyebrow">{{ label }}</span>
+	}
+	<h1>{{ heading() }}</h1>
+	<p>{{ message() }}</p>
+	@if (actionLabel(); as label) {
+		<button
+			class="welcome-button"
+			type="button"
+			[disabled]="actionDisabled()"
+			(click)="action.emit()">
+			{{ label }}
+		</button>
+	}
+</div>

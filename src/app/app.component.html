@@ -59,44 +59,27 @@
 							(containerLoadError)="environment.setNotice('error', $event)"
 							(openApplication)="environment.openApplication($event)" />
 					} @else {
-						<div class="welcome-state">
-							<div class="welcome-icon"><app-lucide-icon name="alert-triangle" /></div>
-							<h1>Projet inaccessible</h1>
-							<p>
-								Le dossier « {{ project.directory }} » est introuvable ou ne contient plus de
-								configuration Compose reconnue.
-							</p>
-							<button
-								class="welcome-button"
-								type="button"
-								(click)="removeProject(project)">
-								Retirer de Compose Admin
-							</button>
-						</div>
+						<app-welcome-state
+							icon="alert-triangle"
+							heading="Projet inaccessible"
+							[message]="'Le dossier « ' + project.directory + ' » est introuvable ou ne contient plus de configuration Compose reconnue.'"
+							actionLabel="Retirer de Compose Admin"
+							(action)="removeProject(project)" />
 					}
 				} @else if (scanning()) {
-					<div class="welcome-state">
-						<div class="welcome-icon"><app-lucide-icon name="loader-circle" /></div>
-						<h1>Analyse de votre projet…</h1>
-						<p>Recherche des fichiers de configuration.</p>
-					</div>
+					<app-welcome-state
+						icon="loader-circle"
+						heading="Analyse de votre projet…"
+						message="Recherche des fichiers de configuration." />
 				} @else {
-					<div class="welcome-state">
-						<div class="welcome-icon"><app-lucide-icon name="layout-grid" /></div>
-						<span class="eyebrow">VOTRE ENVIRONNEMENT LOCAL</span>
-						<h1>Un espace dédié à votre application.</h1>
-						<p>
-							Sélectionnez le dossier de votre projet pour afficher ses services, les démarrer et ouvrir
-							votre application.
-						</p>
-						<button
-							class="welcome-button"
-							type="button"
-							(click)="catalog.chooseDirectory()"
-							[disabled]="choosingDirectory() || busyDirectory() !== null">
-							{{ choosingDirectory() ? "Ouverture…" : "Choisir le dossier du projet" }}
-						</button>
-					</div>
+					<app-welcome-state
+						icon="layout-grid"
+						eyebrow="VOTRE ENVIRONNEMENT LOCAL"
+						heading="Un espace dédié à votre application."
+						message="Sélectionnez le dossier de votre projet pour afficher ses services, les démarrer et ouvrir votre application."
+						[actionLabel]="choosingDirectory() ? 'Ouverture…' : 'Choisir le dossier du projet'"
+						[actionDisabled]="choosingDirectory() || busyDirectory() !== null"
+						(action)="catalog.chooseDirectory()" />
 				}
 				<footer class="page-footer">
 					<span>Compose Admin · v{{ buildInfo().version }} · {{ buildInfo().commit }}</span

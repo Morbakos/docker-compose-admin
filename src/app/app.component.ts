@@ -5,13 +5,14 @@ import { ApplicationUpdateService, DockerEngineMonitorService, PersistedComposeP
 import { ProjectCatalogFacade, ProjectEnvironmentService, confirmProjectRemoval } from "@features/projects";
 import { DockerDisconnected } from "@features/docker-engine/docker-disconnected/docker-disconnected";
 import { Sidebar } from "./layout/sidebar/sidebar";
+import { WelcomeState } from "./layout/welcome-state/welcome-state";
 
 const PROJECT_REFRESH_INTERVAL_MS = 15000;
 
 @Component({
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	selector: "app-root",
-	imports: [ProjectWorkspace, LucideIcon, DockerDisconnected, Sidebar],
+	imports: [ProjectWorkspace, LucideIcon, DockerDisconnected, Sidebar, WelcomeState],
 	templateUrl: "./app.component.html",
 	styleUrl: "./app.component.scss",
 })
