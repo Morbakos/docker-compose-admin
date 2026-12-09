@@ -26,7 +26,7 @@ Environnement du mainteneur : repo dans WSL (`~/projects/docker-compose-admin`),
 
 ```
 src/app/
-  app.component.*       Shell de l'application (sidebar, bannières, orchestration de haut niveau)
+  app.component.*       Shell de l'application (topbar, notices, zone principale, orchestration de haut niveau)
   bindings.ts           GÉNÉRÉ par tauri-specta — ne jamais éditer à la main
   core/services/        Infrastructure transverse : DockerService (unique passerelle vers Rust),
                         SseService (événements Tauri), mises à jour, moniteur Docker, catalogue d'erreurs.
@@ -34,10 +34,14 @@ src/app/
   features/
     projects/           État et logique des projets : registry (signaux), environment (actions/notices),
                         facade ; barrel `@features/projects`
-    workspace/          Écran de travail d'un projet : project-workspace, service-selection,
-                        container-list, logs-panel, action-console, compose-progress
-    docker-engine/      Écran « Docker indisponible »
-  shared/               Composants/utilitaires réutilisables sans logique métier (lucide-icon)
+    workspace/          Écran de travail d'un projet : project-workspace (composition + chargement des conteneurs),
+                        project-header, action-bar, environment-status-banner, compose-files-panel,
+                        service-selection, workspace-console (onglets) + logs-panel / container-list /
+                        resources-tab / details-tab, action-console, compose-progress
+    docker-engine/      Écran « Docker indisponible » (docker-disconnected)
+  layout/               Cadre de l'application : sidebar (project-menu, engine-status, build-info), welcome-state
+  shared/               Composants/utilitaires réutilisables sans logique métier (lucide-icon : façade <app-lucide-icon name="…">
+                        alimentée par le paquet `lucide` ; ajouter une icône = l'importer et l'ajouter à la table ICONS)
 src-tauri/src/
   lib.rs                Enregistrement des commandes (collect_commands!), export des bindings en debug
   compose.rs            Commandes Tauri Compose + registre des processus (watch/logs/opérations)
@@ -59,7 +63,7 @@ Alias TypeScript (`tsconfig.app.json` et `tsconfig.spec.json`, à garder synchro
 - Les dépendances vont dans un seul sens : `features` → `core` / `shared` ; `core` et `shared` n'importent jamais `features`. Pas d'import relatif qui remonte hors de sa feature (`../../..`) : utiliser les alias.
 - Le frontend n'appelle **jamais** `invoke("…")` directement : tout passe par `commands` de `@bindings`, encapsulé dans `DockerService`. Ajouter une commande = voir ci-dessous.
 - Textes UI en **français**, messages d'erreur utilisateur via `AppErrorCatalogService` (pas d'erreur technique brute à l'écran).
-- Style : indentation par tabulations, guillemets doubles (Prettier). Styles de composant en SCSS ; le CSS global (`src/styles.css`) ne doit pas grossir — voir « Dette connue ».
+- Style : indentation par tabulations, guillemets doubles (Prettier).
 
 ## Règles Tauri / Rust
 
@@ -78,9 +82,13 @@ Alias TypeScript (`tsconfig.app.json` et `tsconfig.spec.json`, à garder synchro
 
 ## Styles
 
-- `src/styles.css` n'est qu'une liste d'`@import` ; le CSS global vit dans `src/styles/01-…` à `09-…`, **dans un ordre significatif** (les couches tardives écrasent les précédentes : ne pas réordonner, ne pas insérer au milieu sans vérifier). Un `.css` de composant (`*.scss`) est préférable pour tout nouveau style.
-- Avant de supprimer du CSS, vérifier que la classe n'est plus référencée dans aucun `.html`/`.ts`. Après tout changement de style : `bun run visual:test` (nécessite `bunx playwright install chromium`).
+- **Le style d'un composant vit dans son `.scss`** (encapsulation émulée Angular, jamais `ViewEncapsulation.None`, jamais de `::ng-deep` sans commentaire justificatif). Les composants « conteneurs » (hôtes sans rendu propre) déclarent `:host { display: contents; }`.
+- Seuls trois partiels sont globaux, importés par `src/styles.scss` : `_tokens.scss` (variables CSS `:root`), `_base.scss` (`html`/`body`), `_shared.scss` (police des contrôles, `.eyebrow`). Ne rien y ajouter qui ne serve qu'un composant.
+- Budget Angular `anyComponentStyle` : 4 kB (avertissement) / **8 kB (erreur)** par composant. Si un composant approche la limite, le découper en sous-composants plutôt que relever le budget.
+- Spécificité : l'encapsulation ajoute un attribut par compound de sélecteur. Un sélecteur à plusieurs compounds pèse donc plus qu'avant ; en cas de doute, vérifier avec le snapshot ci-dessous.
+- Icônes : dimensionner via `--icon-size` / `--icon-stroke-width` sur `<app-lucide-icon>` (ou `font-size`, l'icône mesure `1em`).
+- Après tout changement de style : `bun run visual:test` et `bun run visual:snapshot` (voir `docs/visual-preview.md`). Pour un refactor sans changement visuel, le snapshot doit afficher « 0 scenarios differ » par rapport à une capture faite avant (inclut hover/focus/disabled, ~24 tailles de fenêtre).
 
 ## Dette connue (ne pas aggraver)
 
-- Le CSS global (`src/styles/*.css`, ~2800 lignes) reste une pile de couches de « calibration » avec beaucoup d'overrides et de `!important`. À migrer composant par composant vers les `.scss` des composants, en validant chaque étape par `bun run visual:test`.
+- Le SCSS issu de la migration est surtout « à plat » (sélecteurs répétés, peu d'imbrication `&`, pas de mixins de breakpoints) et plusieurs composants dépassent encore le seuil d'avertissement de 4 kB (compose-files-panel, service-selection, action-console, app.component, action-bar). À condenser composant par composant en gardant le snapshot à zéro différence.

@@ -91,6 +91,8 @@ async function capture(out) {
           [rect.x, rect.y, rect.width, rect.height].map((value) => Math.round(value * 100) / 100).join(","),
           props.map((name) => style.getPropertyValue(name)).join("|"),
         ]);
+        // The inner shapes of an icon come from the icon set (not from our styles): only its box is compared.
+        if (element.tagName.toLowerCase() === "svg" && element.closest("app-lucide-icon")) return;
         logicalChildren(element).forEach((child, index) => walk(child, path + ">" + element.tagName.toLowerCase() + "[" + index + "]"));
       };
       walk(document.body, "");
