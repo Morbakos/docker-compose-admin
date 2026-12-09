@@ -1,5 +1,360 @@
+// Migrated from the former global stylesheets (cascade order preserved).
+.manage-compose-selection {
+	display: flex;
+	width: 100%;
+	min-height: 31px;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 8px;
+	border: 1px solid #dfe7f1;
+	border-radius: 6px;
+	color: #526984;
+	background: #f8fafd;
+	font: inherit;
+	font-size: 10px;
+	font-weight: 650;
+	cursor: pointer;
+}
+
+.compose-order {
+	display: grid;
+	width: 21px;
+	height: 21px;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 6px;
+	color: #3269c8;
+	background: #e8f0fd;
+	font-size: 10px;
+	font-weight: 750;
+}
+
+.compose-file-name {
+	min-width: 0;
+}
+
+.primary-file-badge {
+	flex: 0 0 auto;
+	padding: 3px 6px;
+	border-radius: 5px;
+	color: #597493;
+	background: #eef3f8;
+	font-size: 9px;
+	font-weight: 700;
+}
+
 :host {
 	display: contents;
+}
+
+.manage-compose-selection span {
+	margin-left: auto;
+	color: #8190a4;
+	font-size: 9px;
+	font-weight: 500;
+}
+
+.compose-file-choice label {
+	flex: 1;
+}
+
+.manage-compose-selection:hover {
+	border-color: #b9cce9;
+	background: #f1f6fd;
+}
+
+.compose-order.inactive {
+	color: #a0adbd;
+	background: #f0f3f7;
+}
+
+@media (min-width: 761px) {
+	.compose-panel {
+		box-shadow: none;
+	}
+
+	.manage-compose-selection {
+		padding-block: 3px;
+	}
+
+	.compose-panel {
+		box-sizing: border-box;
+		overflow: hidden;
+	}
+
+	.compose-help {
+		font-size: 10px !important;
+	}
+
+	.compose-file-list {
+		gap: 3px !important;
+		margin-bottom: 8px !important;
+	}
+
+	.compose-file-choice {
+		min-height: 29px;
+		padding: 3px 5px !important;
+	}
+
+	.manage-compose-selection {
+		min-height: 29px;
+		padding: 4px 10px;
+	}
+
+	.compose-drag-handle {
+		display: inline-flex;
+		align-items: center;
+		color: #7e8ba0;
+		margin-right: 3px;
+	}
+
+	.file-order-actions {
+		align-items: center;
+	}
+
+	.compose-panel {
+		padding: 9px 19px !important;
+	}
+
+	.manage-compose-selection {
+		width: 142px;
+		justify-content: center;
+	}
+
+	.compose-panel {
+		height: 192px;
+		min-height: 192px;
+	}
+
+	.compose-panel h2 {
+		margin: 0 0 9px;
+	}
+
+	.compose-file-choice input {
+		display: none;
+	}
+
+	.compose-file-choice label {
+		gap: 7px !important;
+	}
+
+	.file-order-actions button {
+		width: 17px !important;
+		height: 17px !important;
+	}
+
+	.compose-drag-handle app-lucide-icon {
+		width: 11px;
+		height: 15px;
+	}
+
+	.manage-compose-selection span {
+		display: none;
+	}
+
+	.compose-panel h2 {
+		font-size: 15px;
+	}
+
+	.compose-file-choice label {
+		font-size: 12px !important;
+	}
+
+	.compose-panel .compose-help {
+		display: none;
+	}
+
+	.compose-file-choice .compose-order {
+		min-width: 15px;
+		text-align: center;
+	}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+	.compose-panel {
+		height: auto;
+		min-height: 0;
+		overflow: visible;
+	}
+}
+
+@media (max-width: 760px) {
+	.compose-panel {
+		display: block;
+		width: 100%;
+		height: auto;
+		min-height: 0;
+		max-height: none;
+		overflow: visible;
+		box-sizing: border-box;
+		padding: 13px !important;
+	}
+
+	.compose-file-list {
+		gap: 6px !important;
+		margin-bottom: 9px !important;
+	}
+
+	.compose-file-choice {
+		min-width: 0;
+		min-height: 38px;
+		padding: 6px !important;
+	}
+
+	.file-order-actions {
+		flex: 0 0 auto;
+		gap: 2px !important;
+	}
+
+	.compose-drag-handle {
+		display: none;
+	}
+
+	.manage-compose-selection {
+		width: 100%;
+		min-height: 36px;
+		justify-content: flex-start;
+		padding: 7px 9px;
+		font-size: 10px;
+	}
+
+	.compose-panel h2 {
+		margin: 0 0 8px;
+		font-size: 15px;
+	}
+
+	.compose-file-choice label {
+		flex: 1 1 auto;
+		gap: 6px !important;
+		font-size: 10px !important;
+	}
+
+	.compose-file-choice input {
+		display: inline-block;
+	}
+
+	.file-order-actions button {
+		width: 25px !important;
+		height: 25px !important;
+	}
+
+	.manage-compose-selection span {
+		display: inline;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1180px) and (min-height: 640px) {
+	.compose-panel {
+		height: auto;
+		min-height: 0;
+		overflow: auto;
+		padding: 12px 14px !important;
+	}
+}
+
+@media (min-width: 1400px) and (min-height: 800px) {
+	.compose-panel {
+		height: auto;
+		min-height: 0;
+		overflow: auto;
+		padding: 18px 20px !important;
+	}
+
+	.compose-file-list {
+		gap: 8px !important;
+		margin-bottom: 12px !important;
+	}
+
+	.compose-file-choice {
+		min-height: 42px;
+		padding: 6px 9px !important;
+	}
+
+	.manage-compose-selection {
+		width: 100%;
+		min-height: 38px;
+		box-sizing: border-box;
+		justify-content: flex-start;
+		padding: 7px 12px;
+		font-size: 12px;
+	}
+
+	.compose-panel h2 {
+		font-size: var(--font-size-card);
+	}
+
+	.compose-file-choice label {
+		gap: 9px !important;
+		font-size: var(--font-size-body) !important;
+	}
+
+	.file-order-actions button {
+		width: 28px !important;
+		height: 28px !important;
+	}
+}
+
+@media (min-width: 1181px) and (max-width: 1399px) and (min-height: 560px) {
+	.compose-panel {
+		min-height: 0;
+		height: auto;
+		overflow: auto;
+		padding: 12px 14px !important;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	.compose-panel {
+		height: 184px;
+		min-height: 184px;
+		max-height: 184px;
+		position: relative;
+		box-sizing: border-box;
+		padding: 9px 8px !important;
+	}
+}
+
+@media (min-width: 960px) and (max-width: 980px) and (max-height: 680px) {
+	.compose-panel {
+		height: 100%;
+		min-height: 0;
+		max-height: 100%;
+		box-sizing: border-box;
+		overflow: auto;
+	}
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+	.compose-panel {
+		height: calc(100% - 8px);
+		min-height: 0;
+		max-height: none;
+		padding: 7px 8px !important;
+		overflow: hidden;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	.compose-panel::before {
+		content: "";
+		position: absolute;
+		top: 14px;
+		width: 2px;
+		height: 13px;
+		border-radius: 2px;
+		background: #2476e8;
+		left: -4px;
+	}
+
+	.compose-panel h2 {
+		margin: 0 0 5px;
+	}
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+	.compose-panel h2 {
+		margin-bottom: 3px;
+	}
 }
 
 .compose-panel {
@@ -8,17 +363,20 @@
 	border-radius: 14px;
 	background: #fff;
 }
+
 .compose-help {
 	margin: -6px 0 14px;
 	color: #8995a7;
 	font-size: 12px;
 	line-height: 1.5;
 }
+
 .compose-file-list {
 	display: grid;
 	gap: 8px;
 	margin-bottom: 16px;
 }
+
 .compose-file-choice {
 	display: flex;
 	align-items: center;
@@ -29,10 +387,144 @@
 	border-radius: 8px;
 	background: #fbfcfe;
 }
-.compose-file-choice.active {
+
+.file-order-actions {
+	display: flex;
+	gap: 4px;
+}
+
+@media (max-width: 760px) {
+	.compose-panel .compose-help {
+		display: block;
+		margin: 0 0 9px;
+		font-size: 10px;
+	}
+
+	.compose-file-choice .compose-file-name {
+		min-width: 0;
+	}
+}
+
+@media (min-width: 1400px) and (min-height: 800px) {
+	.compose-panel .compose-help {
+		display: block;
+		margin: 0 0 12px;
+		font-size: var(--font-size-secondary) !important;
+	}
+
+	.compose-file-choice .compose-order {
+		min-width: 22px;
+		font-size: var(--font-size-secondary);
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	.compose-panel .compose-file-list {
+		gap: 4px !important;
+		margin-bottom: 26px !important;
+	}
+
+	.compose-panel .compose-file-choice {
+		position: relative;
+		top: 5px;
+		display: flex;
+		height: 29px;
+		min-height: 29px;
+		max-height: 29px;
+		box-sizing: border-box;
+		padding: 3px 5px !important;
+		border: 0;
+		border-bottom: 1px solid #e8edf4 !important;
+		border-radius: 0;
+		background: transparent;
+	}
+
+	.compose-panel .compose-file-name {
+		transform: translateX(-5px);
+		font-weight: 600;
+	}
+
+	.compose-panel .compose-order {
+		transform: translateX(-12px);
+		width: 15px;
+		min-width: 15px;
+		height: 18px;
+		border-radius: 0;
+		color: #697386;
+		background: transparent;
+		font-size: 10px;
+		font-weight: 500;
+	}
+
+	.compose-panel .primary-file-badge {
+		padding: 2px 5px;
+		border-radius: 10px;
+		color: #3269c8;
+		background: #e8f0fd;
+		font-size: 9px;
+		font-weight: 650;
+	}
+
+	.compose-panel .manage-compose-selection {
+		margin-left: -12px;
+		transform: translateY(-8px);
+	}
+
+	.compose-panel .file-order-actions {
+		align-items: center;
+		gap: 2px;
+	}
+
+	.compose-panel .compose-file-choice label {
+		gap: 7px !important;
+		color: #30394b !important;
+		font-size: 11px !important;
+	}
+
+	.compose-panel .file-order-actions button {
+		display: inline-flex;
+		width: 15px !important;
+		height: 17px !important;
+		align-items: center;
+		justify-content: center;
+		padding: 0;
+		border: 0 !important;
+		border-radius: 0 !important;
+		color: #738096 !important;
+		background: transparent !important;
+	}
+
+	.compose-panel .file-order-actions app-lucide-icon {
+		width: 11px;
+		height: 11px;
+	}
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+	.compose-panel .compose-file-list {
+		gap: 2px !important;
+		margin-bottom: 8px !important;
+	}
+
+	.compose-panel .compose-file-choice {
+		height: 24px;
+		min-height: 24px;
+		max-height: 24px;
+		padding: 2px 4px !important;
+	}
+
+	.compose-panel .manage-compose-selection {
+		min-height: 24px;
+		height: 24px;
+		padding-block: 2px;
+	}
+}
+
+.compose-file-list .compose-file-choice.active {
 	border-color: #cbdaf4;
 	background: #f5f8ff;
 }
+
 .compose-file-choice label {
 	display: flex;
 	align-items: center;
@@ -42,11 +534,11 @@
 	font-size: 12px;
 	cursor: pointer;
 }
-.compose-file-choice label span {
-	overflow-wrap: anywhere;
+
+.compose-file-choice input {
+	flex: 0 0 auto;
 }
-.compose-file-choice input { flex: 0 0 auto; }
-.file-order-actions { display: flex; gap: 4px; }
+
 .file-order-actions button {
 	width: 25px;
 	height: 25px;
@@ -56,4 +548,19 @@
 	background: #fff;
 	cursor: pointer;
 }
-.file-order-actions button:disabled { opacity: .35; cursor: default; }
+
+.file-order-actions button:disabled {
+	opacity: .35;
+	cursor: default;
+}
+
+.compose-file-choice label span {
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	.compose-panel .compose-file-choice.active {
+		border-color: #e8edf4 !important;
+		background: transparent;
+	}
+}

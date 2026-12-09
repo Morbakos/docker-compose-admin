@@ -1,3 +1,73 @@
+// Migrated from the former global stylesheets (cascade order preserved).
+.welcome-state {
+	display: grid;
+	min-height: 65vh;
+	align-content: center;
+	justify-items: center;
+	padding: 32px;
+	text-align: center;
+}
+
+.welcome-icon {
+	display: grid;
+	width: 72px;
+	height: 72px;
+	place-items: center;
+	margin-bottom: 22px;
+	border-radius: 20px;
+	color: #3568bb;
+	background: #eaf1ff;
+	font-size: 37px;
+}
+
+.welcome-button {
+	margin-top: 24px;
+	padding: 13px 18px;
+	border: 0;
+	border-radius: 8px;
+	color: white;
+	background: #2862cd;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
 :host {
 	display: contents;
+}
+
+.welcome-state h1 {
+	max-width: 620px;
+	margin: 12px 0;
+	color: #1d2b42;
+	font-size: 34px;
+	letter-spacing: -0.8px;
+}
+
+.welcome-state p {
+	max-width: 530px;
+	margin: 0;
+	color: #7e8ba0;
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.welcome-state .eyebrow {
+	color: #6685bd;
+}
+
+.welcome-button:disabled {
+	opacity: 0.6;
+}
+
+@media (max-width: 620px) {
+	.welcome-state {
+		min-height: 60vh;
+		padding: 15px;
+	}
+
+	.welcome-state h1 {
+		font-size: 27px;
+	}
 }

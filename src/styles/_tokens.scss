@@ -1,0 +1,29 @@
+// Design tokens (CSS custom properties) shared by every component.
+:root {
+	--font-family-ui: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--font-family-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+	--font-size-badge: 12px;
+	--font-size-secondary: 14px;
+	--font-size-body: 16px;
+	--font-size-control: 16px;
+	--font-size-card: 18px;
+	--font-size-status: 20px;
+	--font-size-title: 28px;
+	font-family: var(--font-family-ui);
+	font-size: 14px;
+	line-height: 1.5;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+	color-scheme: light;
+	--ca-ink: #20304a;
+	--ca-muted: #78879d;
+	--ca-line: #e4eaf2;
+	--ca-blue: #3269c8;
+	--ca-blue-soft: #edf4ff;
+	--ca-panel: #fff;
+}

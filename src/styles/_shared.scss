@@ -1,0 +1,12 @@
+// Rules shared by several components (form controls font, .eyebrow label).
+button,
+input {
+	font-family: inherit;
+}
+
+.eyebrow {
+	color: #8c98ad;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 1.15px;
+}

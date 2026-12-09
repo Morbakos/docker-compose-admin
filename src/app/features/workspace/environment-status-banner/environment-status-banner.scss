@@ -1,3 +1,182 @@
+// Migrated from the former global stylesheets (cascade order preserved).
+@media (min-width: 761px) {
+	.environment-status-banner {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		border: 1px solid #d5efdf;
+		border-radius: 8px;
+		color: #286d49;
+		background: #eaf8ef;
+	}
+
+	.status-banner-icon {
+		display: grid;
+		flex: 0 0 auto;
+		place-items: center;
+		border-radius: 50%;
+		color: #fff;
+		background: #35a86e;
+	}
+
+	.environment-status-banner {
+		line-height: 1.15;
+		padding-block: 4px;
+	}
+
+	.environment-status-banner strong {
+		display: block;
+	}
+
+	.environment-status-banner p {
+		color: #538168;
+	}
+
+	.environment-status-banner {
+		box-sizing: border-box;
+		overflow: hidden;
+	}
+
+	.status-banner-icon {
+		width: 19px;
+		height: 19px;
+	}
+
+	.environment-status-banner {
+		margin-inline: 10px;
+		margin-left: 11px;
+		margin-right: 0;
+		width: calc(100% - 11px);
+		height: 44px;
+		min-height: 44px;
+		max-height: 44px;
+		padding: 6px 12px;
+		margin-top: 2px;
+	}
+
+	.environment-status-banner p {
+		margin: 0;
+	}
+
+	.environment-status-banner strong {
+		font-size: 11px;
+		line-height: 14px;
+	}
+
+	.environment-status-banner p {
+		font-size: 9px;
+		line-height: 12px;
+	}
+}
+
+@media (max-width: 760px) {
+	.environment-status-banner {
+		align-items: center;
+		gap: 10px;
+		border: 1px solid #d5efdf;
+		border-radius: 8px;
+		color: #286d49;
+		background: #eaf8ef;
+	}
+
+	.status-banner-icon {
+		display: grid;
+		width: 20px;
+		height: 20px;
+		place-items: center;
+		border-radius: 50%;
+		color: #fff;
+		background: #35a86e;
+	}
+
+	.environment-status-banner p {
+		margin: 1px 0 0;
+	}
+
+	.environment-status-banner {
+		display: flex;
+		width: 100%;
+		height: auto;
+		min-height: 48px;
+		max-height: none;
+		margin: 0;
+		padding: 9px 11px;
+		box-sizing: border-box;
+		overflow: visible;
+	}
+
+	.environment-status-banner strong {
+		font-size: 11px;
+		line-height: 1.25;
+	}
+
+	.environment-status-banner p {
+		font-size: 9px;
+		line-height: 1.35;
+	}
+}
+
 :host {
 	display: contents;
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+	.environment-status-banner {
+		width: 100%;
+		max-width: 100%;
+		margin-inline: 0;
+		height: auto;
+		min-height: 44px;
+		max-height: none;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1180px) and (min-height: 640px) {
+	.environment-status-banner {
+		height: auto;
+		min-height: 48px;
+		max-height: none;
+		padding: 6px 12px;
+	}
+}
+
+@media (min-width: 1400px) and (min-height: 800px) {
+	.environment-status-banner {
+		width: 100%;
+		height: auto;
+		min-height: 58px;
+		max-height: none;
+		margin: 0;
+		padding: 9px 16px;
+		gap: 12px;
+	}
+
+	.status-banner-icon {
+		width: 26px;
+		height: 26px;
+	}
+
+	.environment-status-banner strong {
+		font-size: var(--font-size-status);
+		line-height: 1.3;
+	}
+
+	.environment-status-banner p {
+		font-size: var(--font-size-secondary);
+		line-height: 1.35;
+	}
+}
+
+@media (min-width: 1181px) and (max-width: 1399px) and (min-height: 560px) {
+	.environment-status-banner {
+		min-height: 48px;
+		height: auto;
+		padding: 6px 12px;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	.environment-status-banner {
+		background-color: #e8f5e8;
+	}
 }

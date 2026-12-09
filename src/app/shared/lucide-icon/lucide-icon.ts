@@ -41,7 +41,7 @@ export type LucideIconName = "layers" | "box" | "folder" | "layout-dashboard" | 
 			}
 		</svg>
 	`,
-	styles: [`:host { display:inline-flex; width:1em; height:1em; flex:0 0 auto; vertical-align:-0.15em; } svg { display:block; width:100%; height:100%; }`],
+	styles: [`:host { display:inline-flex; width:1em; height:1em; flex:0 0 auto; vertical-align:-0.15em; } svg { display:block; width:var(--icon-size, 100%); height:var(--icon-size, 100%); stroke-width:var(--icon-stroke-width, 1.8); }`],
 })
 export class LucideIcon {
 	readonly name = input.required<LucideIconName>();

@@ -1,20 +1,179 @@
+// Migrated from the former global stylesheets (cascade order preserved).
+@media (max-width: 640px) {
+	.workspace-configuration {
+		min-width: 0;
+		max-width: 100%;
+	}
+}
+
 :host {
 	display: grid;
 	gap: 8px;
 }
+
+@media (min-width: 761px) {
+	:host .services-panel {
+		box-sizing: border-box;
+		overflow: hidden;
+	}
+
+	:host .workspace-configuration {
+		gap: 11px !important;
+		width: calc(100% - 11px);
+		margin-left: 11px;
+		margin-right: 0;
+		height: 192px;
+		min-height: 192px;
+		margin-top: 5px;
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
+	}
+
+	:host .services-panel {
+		height: 192px;
+		min-height: 192px;
+	}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+	:host .workspace-configuration {
+		width: 100%;
+		max-width: 100%;
+		margin-inline: 0;
+		height: auto;
+		min-height: 0;
+		margin-top: 0;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 12px !important;
+	}
+
+	:host .services-panel {
+		height: auto;
+		min-height: 0;
+		overflow: visible;
+	}
+}
+
+@media (max-width: 760px) {
+	:host .workspace-configuration {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		width: 100%;
+		height: auto;
+		min-height: 0;
+		gap: 12px !important;
+		margin: 0;
+	}
+
+	:host .services-panel {
+		display: block;
+		width: 100%;
+		height: auto;
+		min-height: 0;
+		max-height: none;
+		overflow: visible;
+		box-sizing: border-box;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1180px) and (min-height: 640px) {
+	:host .workspace-configuration {
+		height: auto;
+		min-height: 0;
+		grid-template-columns: minmax(0, 1.5fr) minmax(300px, .9fr) !important;
+		gap: 10px !important;
+	}
+
+	:host .services-panel {
+		height: auto;
+		min-height: 0;
+		overflow: auto;
+	}
+}
+
+@media (min-width: 1400px) and (min-height: 800px) {
+	:host .workspace-configuration {
+		width: 100%;
+		height: auto;
+		min-height: 0;
+		margin: 0;
+		grid-template-columns: minmax(0, 1.6fr) minmax(360px, 1fr) !important;
+		gap: 14px !important;
+	}
+
+	:host .services-panel {
+		height: auto;
+		min-height: 0;
+		overflow: auto;
+	}
+}
+
+@media (min-width: 1181px) and (max-width: 1399px) and (min-height: 560px) {
+	:host .workspace-configuration {
+		min-height: 0;
+		height: auto;
+		grid-template-columns: minmax(0, 1.5fr) minmax(300px, .9fr) !important;
+		gap: 10px !important;
+	}
+
+	:host .services-panel {
+		min-height: 0;
+		height: auto;
+		overflow: auto;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	:host .workspace-configuration {
+		box-sizing: border-box;
+		padding: 8px 0 0 15px;
+		grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr) !important;
+		column-gap: 29px !important;
+	}
+
+	:host .services-panel {
+		height: 184px;
+		min-height: 184px;
+		max-height: 184px;
+	}
+}
+
+@media (min-width: 960px) and (max-width: 980px) and (max-height: 680px) {
+	:host .workspace-configuration {
+		min-height: 0;
+		height: auto;
+	}
+
+	:host .services-panel {
+		height: 100%;
+		min-height: 0;
+		max-height: 100%;
+		box-sizing: border-box;
+		overflow: auto;
+	}
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+	:host .workspace-configuration {
+		min-height: 0;
+	}
+
+	:host .services-panel {
+		height: calc(100% - 8px);
+		min-height: 0;
+		max-height: none;
+		overflow: hidden;
+	}
+}
+
 .workspace-configuration {
 	display: grid;
 	grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
 	gap: 18px;
 	align-items: stretch;
 }
+
 @media (max-width: 1180px) {
 	.workspace-configuration {
 		grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
-	}
-}
-@media (max-width: 760px) {
-	.workspace-configuration {
-		grid-template-columns: 1fr;
 	}
 }

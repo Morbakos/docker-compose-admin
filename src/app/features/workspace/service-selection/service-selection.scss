@@ -1,6 +1,14 @@
+// Migrated from the former global stylesheets (cascade order preserved).
 :host {
 	display: block;
 }
+
+h2 {
+	margin: 5px 0;
+	color: #1d2b42;
+	font-size: 21px;
+}
+
 .services-card {
 	padding: 20px 22px;
 	border: 1px solid #dfe7f2;
@@ -8,29 +16,27 @@
 	background: #fff;
 	box-shadow: 0 5px 18px #233c5b08;
 }
+
 .card-heading {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
 	gap: 16px;
 }
+
 .eyebrow {
 	color: #6685bd;
 	font-size: 11px;
 	font-weight: 750;
 	letter-spacing: 1px;
 }
-h2 {
-	margin: 5px 0;
-	color: #1d2b42;
-	font-size: 21px;
-}
-.card-heading p,
+
 .empty-copy {
 	margin: 0;
 	color: #7e8ba0;
 	font-size: 14px;
 }
+
 .selection-count {
 	padding: 7px 11px;
 	border-radius: 20px;
@@ -40,25 +46,18 @@ h2 {
 	font-weight: 700;
 	white-space: nowrap;
 }
+
 .selection-toolbar {
 	display: flex;
 	gap: 16px;
 	margin: 22px 0 12px;
 }
-.selection-toolbar button {
-	padding: 0;
-	border: 0;
-	color: #3568bb;
-	background: none;
-	font: inherit;
-	font-size: 13px;
-	font-weight: 650;
-	cursor: pointer;
-}
+
 .service-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 }
+
 .service-choice {
 	display: flex;
 	min-width: 0;
@@ -72,18 +71,7 @@ h2 {
 	cursor: pointer;
 	transition: 0.15s;
 }
-.service-choice:hover {
-	background: #f7faff;
-}
-.service-choice.checked {
-	background: #f8faff;
-}
-.service-choice input {
-	position: absolute;
-	opacity: 0;
-	width: 1px;
-	height: 1px;
-}
+
 .checkmark {
 	display: grid;
 	width: 19px;
@@ -94,32 +82,12 @@ h2 {
 	border-radius: 5px;
 	background: #fff;
 }
-.checked .checkmark {
-	border-color: #1871fe;
-	background: #1871fe;
-}
-.checked .checkmark:after {
-	content: "";
-	width: 8px;
-	height: 4px;
-	border: 2px solid white;
-	border-top: 0;
-	border-right: 0;
-	transform: rotate(-45deg) translateY(-1px);
-}
+
 .service-name {
 	overflow-wrap: anywhere;
 	color: #2f4059;
 	font-size: 14px;
 	font-weight: 650;
-}
-@media (max-width: 600px) {
-	.card-heading {
-		flex-direction: column;
-	}
-	.services-card {
-		padding: 18px;
-	}
 }
 
 .watch-badge {
@@ -133,71 +101,475 @@ h2 {
 	letter-spacing: .3px;
 }
 
-@media (min-width: 761px) {
+@media (max-width: 600px) {
+	.card-heading {
+		flex-direction: column;
+	}
+
 	.services-card {
-		padding: 15px 17px;
+		padding: 18px;
+	}
+}
+
+@media (min-width: 761px) {
+	.card-heading {
+		gap: 8px;
 	}
 
-	.card-heading h2 {
-		font-size: 18px;
+	.eyebrow {
+		font-size: 8px;
+		letter-spacing: .6px;
 	}
 
-	.card-heading p {
-		font-size: 12px;
+	.empty-copy {
+		font-size: 9px;
+		line-height: 1.3;
 	}
 
-	.selection-toolbar {
-		gap: 12px;
-		margin: 12px 0 7px;
-	}
-
-	.service-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: 14px;
+	.selection-count {
+		padding: 4px 7px;
+		font-size: 9px;
 	}
 
 	.service-choice {
-		gap: 8px;
-		padding: 7px 4px;
+		gap: 7px;
 	}
 
-	.service-name {
-		font-size: 12px;
+	.checkmark {
+		border-radius: 3px;
+	}
+
+	.watch-badge {
+		padding: 2px 5px;
+		font-size: 8px;
+	}
+
+	.services-card {
+		min-height: 100%;
+		border-radius: 8px;
+		box-shadow: none;
+	}
+
+	.service-grid {
+		column-gap: 0;
+	}
+
+	.service-choice {
+		border-bottom: 1px solid #edf1f6;
+	}
+
+	:host(.services-panel) .services-card {
+		height: 100%;
+		box-sizing: border-box;
+	}
+
+	:host(.services-panel) .card-heading {
+		align-items: center;
+	}
+
+	:host(.services-panel) .eyebrow {
+		display: none;
+	}
+
+	:host(.services-panel) .selection-toolbar {
+		margin: 0;
+		gap: 7px;
+	}
+
+	:host(.services-panel) .service-grid {
+		grid-template-columns: 1fr;
+	}
+
+	:host(.services-panel) .service-choice {
+		min-height: 27px;
+		padding: 4px 3px;
+	}
+
+	:host(.services-panel) .checkmark {
+		width: 16px;
+		height: 16px;
+	}
+
+	:host(.services-panel) .service-name {
+		font-size: 11px;
+	}
+
+	:host(.services-panel) .service-choice {
+		display: flex;
+	}
+
+	:host(.services-panel) .service-description {
+		margin-left: auto;
+		color: #27364d;
+		white-space: nowrap;
+	}
+
+	:host(.services-panel) .watch-badge {
+		margin-left: 0;
+	}
+
+	:host(.services-panel) .service-choice {
+		background: transparent;
+	}
+
+	:host(.services-panel) .service-description {
+		font-size: 10px;
+	}
+
+	:host(.services-panel) .services-card {
+		padding: 9px 19px;
+	}
+
+	:host(.services-panel) .card-heading p {
+		display: none;
+	}
+
+	:host(.services-panel) .card-heading h2 {
+		font-size: 14px;
+	}
+
+	:host(.services-panel) .selection-toolbar button {
+		display: inline-flex;
+		min-height: 24px;
+		align-items: center;
+		gap: 5px;
+		font-size: 9px !important;
+		padding: 3px 8px !important;
+		border: 1px solid #d5deeb !important;
+		border-radius: 7px;
+		background: #fff !important;
+		color: #263d5c !important;
+	}
+
+	:host(.services-panel) .selection-toolbar button app-lucide-icon {
+		width: 11px;
+		height: 11px;
+		flex: 0 0 11px;
+		color: #2476e8;
+	}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+	:host(.services-panel) .services-card {
+		height: auto;
+		min-height: 0;
+	}
+
+	:host(.services-panel) .service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (max-width: 760px) {
-	.service-grid {
+	:host(.services-panel) .services-card {
+		width: 100%;
+		height: auto;
+		min-height: 0;
+		padding: 13px;
+		box-sizing: border-box;
+	}
+
+	:host(.services-panel) .card-heading {
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	:host(.services-panel) .selection-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin: 9px 0;
+	}
+
+	:host(.services-panel) .service-grid {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:host(.services-panel) .service-choice {
+		min-height: 38px;
+		padding: 6px 3px;
+	}
+
+	:host(.services-panel) .service-name {
+		font-size: 12px;
+	}
+
+	:host(.services-panel) .service-description {
+		margin-left: auto;
+		max-width: 48%;
+		font-size: 10px;
+		text-align: right;
+		white-space: normal;
+	}
+
+	:host(.services-panel) .card-heading h2 {
+		font-size: 15px;
+	}
+
+	:host(.services-panel) .selection-toolbar button {
+		min-height: 28px;
+		font-size: 10px !important;
 	}
 }
 
-@media (min-width: 761px) {
-	.services-card { padding: 9px 10px; border-radius: 8px; box-shadow: none; }
-	.card-heading { gap: 8px; }
-	.eyebrow { font-size: 8px; letter-spacing: .6px; }
-	h2 { margin: 3px 0; font-size: 13px; }
-	.card-heading p, .empty-copy { font-size: 9px; line-height: 1.3; }
-	.selection-count { padding: 4px 7px; font-size: 9px; }
-	.selection-toolbar { gap: 10px; margin: 9px 0 5px; }
-	.selection-toolbar button { font-size: 9px; }
-	.service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
-	.service-choice { gap: 7px; padding: 4px 3px; }
-	.checkmark { width: 14px; height: 14px; border-radius: 3px; }
-	.service-name { font-size: 10px; }
-	.watch-badge { padding: 2px 5px; font-size: 8px; }
+@media (min-width: 901px) and (max-width: 1180px) and (min-height: 640px) {
+	:host(.services-panel) .services-card {
+		height: 100%;
+		min-height: 0;
+		padding: 12px 14px;
+	}
+
+	:host(.services-panel) .service-choice {
+		min-height: 34px;
+		padding: 4px;
+	}
+}
+
+@media (min-width: 1400px) and (min-height: 800px) {
+	:host(.services-panel) .services-card {
+		height: 100%;
+		min-height: 0;
+		padding: 18px 22px;
+	}
+
+	:host(.services-panel) .selection-toolbar {
+		gap: 12px;
+	}
+
+	:host(.services-panel) .service-choice {
+		min-height: 42px;
+		padding: 7px 5px;
+		gap: 10px;
+	}
+
+	:host(.services-panel) .checkmark {
+		width: 20px;
+		height: 20px;
+	}
+
+	:host(.services-panel) .service-name {
+		font-size: var(--font-size-body);
+	}
+
+	:host(.services-panel) .service-description {
+		font-size: var(--font-size-secondary);
+	}
+
+	:host(.services-panel) .watch-badge {
+		font-size: var(--font-size-badge);
+		padding: 4px 8px;
+	}
+
+	:host(.services-panel) .card-heading h2 {
+		font-size: var(--font-size-card);
+	}
+
+	:host(.services-panel) .selection-toolbar button {
+		min-height: 34px;
+		padding: 6px 12px !important;
+		font-size: var(--font-size-body) !important;
+	}
+}
+
+@media (min-width: 1181px) and (max-width: 1399px) and (min-height: 560px) {
+	:host(.services-panel) .services-card {
+		min-height: 0;
+		height: 100%;
+		padding: 12px 14px;
+	}
+
+	:host(.services-panel) .service-choice {
+		min-height: 34px;
+		padding: 4px;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	:host(.services-panel) .services-card {
+		height: 100%;
+		min-height: 0;
+		box-sizing: border-box;
+		padding: 5px 7px;
+	}
+
+	:host(.services-panel) .service-grid {
+		margin-top: 9px;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+
+	:host(.services-panel) .services-card {
+		position: relative;
+	}
+
+	:host(.services-panel) .service-choice {
+		position: relative;
+		height: 29px;
+		min-height: 29px;
+		max-height: 29px;
+		box-sizing: border-box;
+		padding: 0 3px;
+		gap: 15px;
+	}
+
+	:host(.services-panel) .service-description {
+		position: absolute;
+		left: 331px;
+		top: 50%;
+		margin: 0;
+		max-width: none;
+		white-space: nowrap;
+		text-align: left;
+		transform: translateY(calc(-50% + 3px));
+	}
+
+	:host(.services-panel) .checkmark {
+		width: 17px;
+		height: 17px;
+		flex: 0 0 17px;
+		box-sizing: border-box;
+	}
+
+	:host(.services-panel) .watch-badge {
+		margin-left: 2px;
+	}
+
+	:host(.services-panel) .selection-hint {
+		display: flex;
+		min-height: 20px;
+		align-items: center;
+		gap: 7px;
+		margin: 4px 0 0;
+		padding: 2px 6px;
+		border-radius: 4px;
+		color: #355279;
+		background: #e8f0ff;
+		font-size: 9px;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	:host(.services-panel) .card-heading h2 {
+		padding-left: 3px;
+	}
+}
+
+@media (min-width: 960px) and (max-width: 980px) and (max-height: 680px) {
+	:host(.services-panel) .services-card {
+		height: auto;
+		min-height: 100%;
+		box-sizing: border-box;
+	}
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+	:host(.services-panel) .services-card {
+		height: 100%;
+		min-height: 0;
+		padding: 5px 7px;
+		overflow: hidden;
+	}
+
+	:host(.services-panel) .service-grid {
+		margin-top: 5px;
+	}
+
+	:host(.services-panel) .service-choice {
+		height: 25px;
+		min-height: 25px;
+		max-height: 25px;
+		padding: 0 3px;
+	}
+
+	:host(.services-panel) .selection-hint {
+		min-height: 16px;
+		margin-top: 2px;
+		padding-block: 0;
+		font-size: 8px;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	:host(.services-panel) .services-card::before {
+		content: "";
+		position: absolute;
+		top: 14px;
+		width: 2px;
+		height: 13px;
+		border-radius: 2px;
+		background: #2476e8;
+		left: 0;
+	}
+
+	:host(.services-panel) .selection-hint app-lucide-icon {
+		width: 12px;
+		height: 12px;
+		flex: 0 0 12px;
+		color: #2476e8;
+	}
+}
+
+.service-grid .service-choice:hover {
+	background: #f7faff;
+}
+
+.service-grid .service-choice.checked {
+	background: #f8faff;
+}
+
+.card-heading p {
+	margin: 0;
+	color: #7e8ba0;
+	font-size: 14px;
+}
+
+.selection-toolbar button {
+	padding: 0;
+	border: 0;
+	color: #3568bb;
+	background: none;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 650;
+	cursor: pointer;
+}
+
+.service-choice input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.checked .checkmark {
+	border-color: #1871fe;
+	background: #1871fe;
+}
+
+.checked .checkmark:after {
+	content: "";
+	width: 8px;
+	height: 4px;
+	border: 2px solid white;
+	border-top: 0;
+	border-right: 0;
+	transform: rotate(-45deg) translateY(-1px);
 }
 
 @media (min-width: 761px) {
-  .services-card { min-height: 100%; padding: 12px 14px; border-radius: 8px; box-shadow: none; }
-  .card-heading h2 { margin: 3px 0; font-size: 14px; }
-  .card-heading p { font-size: 10px; }
-  .selection-toolbar { margin: 9px 0 5px; }
-  .selection-toolbar button { font-size: 10px; }
-  .service-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
-  .selection-toolbar { gap: 7px; margin: 0; }
-  .selection-toolbar button { font-size: 8px; }
-  .service-choice { min-height: 18px; padding: 2px 3px; border-bottom: 1px solid #edf1f6; }
-  .checkmark { width: 12px; height: 12px; }
-  .service-name { font-size: 10px; }
+	:host(.services-panel) .service-choice.checked {
+		background: transparent;
+	}
+
+	.card-heading p {
+		line-height: 1.3;
+	}
+
+	.card-heading h2 {
+		margin: 3px 0;
+	}
+
+	.card-heading p {
+		font-size: 10px;
+	}
 }

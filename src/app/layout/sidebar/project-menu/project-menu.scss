@@ -1,3 +1,415 @@
+// Migrated from the former global stylesheets (cascade order preserved).
+.nav-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 12px;
+	border-radius: 8px;
+	color: #fff;
+	background: #263650;
+	font-size: 14px;
+}
+
+.sidebar-projects {
+	display: grid;
+	overflow-y: auto;
+}
+
+.sidebar-project {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	gap: 10px;
+	border: 0;
+	border-radius: 7px;
+	text-align: left;
+	background: transparent;
+	font: inherit;
+	cursor: pointer;
+}
+
+.mini-status {
+	width: 7px;
+	height: 7px;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	background: #788397;
+}
+
+.sidebar-empty {
+	padding: 0 11px;
+	color: #8490a4;
+	font-size: 13px;
+}
+
+.project-count {
+	padding: 2px 7px;
+}
+
+.remove-project {
+	min-width: 30px;
+	font-size: 19px;
+}
+
+.project-count {
+	display: grid;
+	place-items: center;
+	min-width: 21px;
+	height: 21px;
+	border-radius: 7px;
+	color: #58739d;
+	background: #dce8f8;
+	letter-spacing: 0;
+}
+
+.sidebar-project-entry {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.sidebar-project {
+	color: #60728c;
+}
+
+.remove-project {
+	display: grid;
+	width: 27px;
+	height: 27px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 0;
+	border-radius: 7px;
+	color: #8a9ab0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.add-project {
+	margin: 14px 2px;
+	min-height: 39px;
+}
+
 :host {
 	display: contents;
+}
+
+.mini-status.is-running {
+	background: #37c98b;
+	box-shadow: 0 0 0 3px #37c98b20;
+}
+
+.sidebar-projects {
+	gap: 5px;
+}
+
+.sidebar-project-entry .sidebar-project {
+	min-width: 0;
+	flex: 1;
+}
+
+.sidebar-project {
+	min-height: 43px;
+	padding: 10px 12px;
+	font-size: 14px;
+}
+
+@media (max-width: 850px) {
+	.sidebar-projects {
+		display: none;
+	}
+
+	.nav-item {
+		width: 42px;
+		justify-content: center;
+		padding: 12px;
+		font-size: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.sidebar-projects {
+		padding-bottom: 4px;
+	}
+
+	.sidebar-project-entry {
+		flex: 0 0 auto;
+	}
+
+	.sidebar-project {
+		width: auto;
+		max-width: 190px;
+	}
+
+	.add-project {
+		margin: 7px 0;
+	}
+}
+
+@media (min-width: 761px) {
+	.sidebar-project-menu {
+		min-width: 0;
+	}
+
+	.sidebar-project-menu > summary {
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.sidebar-project-menu > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.sidebar-project {
+		padding: 7px 8px;
+	}
+}
+
+.add-project {
+	margin-top: 14px;
+	padding: 11px;
+	border: 1px dashed #52627b;
+	border-radius: 8px;
+	color: #c8d5e8;
+	background: transparent;
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.sidebar-project:hover {
+	color: #285bb0;
+	background: #dce9fb;
+}
+
+.remove-project:hover {
+	color: #a54c4c;
+	background: #f9e9e9;
+}
+
+.add-project app-lucide-icon {
+	width: 16px;
+	height: 16px;
+}
+
+.sidebar-project.current {
+	background: #263b5c;
+	color: #fff;
+}
+
+.add-project:hover {
+	border-color: #8ba9dc;
+	color: #fff;
+}
+
+@media (max-width: 620px) {
+	.sidebar-projects {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.sidebar-projects {
+		display: flex;
+		flex-direction: row;
+		overflow-x: auto;
+	}
+
+	.add-project {
+		display: flex;
+	}
+
+	.sidebar-project.current {
+		color: #285bb0;
+		background: #dce9fb;
+	}
+}
+
+@media (min-width: 761px) {
+	.add-project {
+		margin: 8px 0;
+		min-height: 31px;
+		padding: 7px;
+		font-size: 10px;
+	}
+
+	.sidebar-project-menu .add-project {
+		width: 100%;
+	}
+
+	.nav-item {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 8px;
+		border-radius: 7px;
+		color: #536985;
+		background: transparent;
+		font-size: 11px;
+		text-decoration: none;
+		min-width: 0;
+		white-space: nowrap;
+	}
+
+	.project-count {
+		margin-left: auto;
+		min-width: 16px;
+		height: 16px;
+		font-size: 9px;
+	}
+
+	.sidebar-project {
+		min-height: 32px;
+		font-size: 11px;
+	}
+
+	.nav-item app-lucide-icon {
+		width: 15px;
+		height: 15px;
+	}
+
+	.sidebar-project-menu[open] .sidebar-projects {
+		display: grid;
+		margin: 4px 0;
+	}
+
+	.project-count {
+		display: none;
+	}
+
+	.nav-item {
+		min-height: 30px;
+		padding-block: 6px;
+	}
+}
+
+@media (max-width: 760px) {
+	.sidebar-project-menu {
+		min-width: 0;
+	}
+
+	.sidebar-project {
+		min-height: 34px;
+		max-width: none;
+		font-size: 11px;
+	}
+
+	.sidebar-project-menu {
+		flex: 0 0 max-content;
+		width: max-content;
+	}
+
+	.sidebar-project-menu > summary {
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		gap: 6px;
+		min-height: 32px;
+		padding: 6px 9px;
+		border: 0;
+		border-radius: 7px;
+		color: #536985;
+		background: transparent;
+		white-space: nowrap;
+		font-size: 11px;
+		text-decoration: none;
+		cursor: pointer;
+		width: max-content;
+		box-sizing: border-box;
+	}
+
+	.sidebar-project-menu > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.sidebar-project-menu[open] {
+		position: relative;
+	}
+
+	.sidebar-project-menu .add-project {
+		display: flex;
+		width: 100%;
+		margin: 6px 0 0;
+	}
+
+	.sidebar-project-menu > summary .project-count {
+		display: inline-grid;
+		min-width: 17px;
+		height: 17px;
+		place-items: center;
+		margin-left: 2px;
+		border-radius: 9px;
+		color: #536985;
+		background: #e9eef6;
+		font-size: 9px;
+		line-height: 1;
+	}
+
+	.sidebar-project-menu[open] .sidebar-projects {
+		position: absolute;
+		z-index: 20;
+		top: 100%;
+		left: 0;
+		display: grid;
+		width: min(280px, calc(100vw - 28px));
+		max-height: 45vh;
+		overflow: auto;
+		padding: 8px;
+		border: 1px solid #dfe7f2;
+		border-radius: 9px;
+		background: #fff;
+		box-shadow: 0 10px 30px #233c5b20;
+	}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+	.sidebar-project-menu {
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+
+	.sidebar-project-menu > summary {
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+		justify-content: flex-start;
+		padding-inline: 8px;
+		white-space: normal;
+	}
+}
+
+@media (max-width: 360px) {
+	.sidebar-project-menu > summary {
+		gap: 5px;
+		padding-inline: 6px;
+		font-size: 10px;
+	}
+
+	.sidebar-project-menu app-lucide-icon {
+		width: 14px;
+		height: 14px;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	.sidebar-project-menu > summary {
+		position: relative;
+		left: 3px;
+		width: calc(100% + 4px);
+		height: 30px;
+		min-height: 30px;
+		max-height: 30px;
+		box-sizing: border-box;
+		padding: 6px 8px;
+		line-height: 18px;
+	}
+}
+
+.nav-item app-lucide-icon {
+	--icon-stroke-width: 1.7;
 }

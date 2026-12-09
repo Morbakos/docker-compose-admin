@@ -1,3 +1,432 @@
+// Migrated from the former global stylesheets (cascade order preserved).
+.sidebar {
+	position: fixed;
+	inset: 0 auto 0 0;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	padding: 0 7px 36px;
+}
+
+.brand-mark {
+	display: grid;
+	width: 39px;
+	height: 39px;
+	place-items: center;
+	color: #fff;
+	border-radius: 12px;
+	box-shadow: 0 7px 18px #2563eb40;
+}
+
+.nav-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 12px;
+	border-radius: 8px;
+	color: #fff;
+	background: #263650;
+	font-size: 14px;
+}
+
+.sidebar {
+	color: #536782;
+	background: #eaf1fb;
+	border-right: 1px solid #dfe8f4;
+}
+
+.brand-mark {
+	background: #3269c8;
+}
+
 :host {
 	display: contents;
+}
+
+.brand-mark svg {
+	width: 27px;
+	height: 27px;
+}
+
+.brand strong,
+.brand span {
+	display: block;
+}
+
+.brand strong {
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.brand span {
+	margin-top: 3px;
+	font-size: 13px;
+}
+
+.brand strong {
+	color: #233653;
+}
+
+.brand span {
+	color: #8091aa;
+}
+
+@media (max-width: 850px) {
+	.sidebar {
+		align-items: center;
+	}
+
+	.brand {
+		padding: 0 0 30px;
+	}
+
+	.nav-item {
+		width: 42px;
+		justify-content: center;
+		padding: 12px;
+		font-size: 0;
+	}
+}
+
+@media (max-width: 900px) {
+	.sidebar {
+		padding-inline: 12px;
+	}
+}
+
+@media (max-width: 640px) {
+	.sidebar {
+		position: relative;
+		inset: auto;
+		min-height: 0;
+	}
+
+	.brand-mark {
+		width: 34px;
+		height: 34px;
+	}
+}
+
+@media (min-width: 761px) {
+	.sidebar-navigation {
+		display: grid;
+		gap: 3px;
+		margin-bottom: 16px;
+	}
+
+	.sidebar {
+		box-sizing: border-box;
+	}
+}
+
+.sidebar {
+	width: 255px;
+	padding: 27px 18px 20px;
+}
+
+.brand {
+	padding-bottom: 34px;
+}
+
+@media (max-width: 850px) {
+	.sidebar {
+		width: 210px;
+	}
+
+	.brand > div:last-child {
+		display: none;
+	}
+}
+
+@media (max-width: 620px) {
+	.sidebar {
+		width: 64px;
+		align-items: center;
+		padding: 18px 7px;
+	}
+
+	.brand {
+		padding: 0 0 25px;
+	}
+
+	.brand > div:last-child {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.sidebar {
+		width: auto;
+		align-items: stretch;
+		padding: 12px 14px;
+	}
+
+	.brand {
+		padding: 0 4px 12px;
+	}
+
+	.brand > div:last-child {
+		display: block;
+	}
+}
+
+@media (min-width: 761px) {
+	.sidebar {
+		padding: 14px 10px 12px;
+	}
+
+	.brand {
+		padding: 0 4px 20px;
+	}
+
+	.sidebar-navigation .nav-item {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 8px;
+		border-radius: 7px;
+		color: #536985;
+		background: transparent;
+		font-size: 11px;
+		text-decoration: none;
+		min-width: 0;
+		white-space: nowrap;
+	}
+
+	.sidebar {
+		background-color: #f1f4fd;
+	}
+
+	.brand {
+		align-items: center;
+		gap: 8px;
+	}
+
+	.brand-mark {
+		background: transparent;
+		color: #1871fe;
+		border-radius: 0;
+		width: 18px;
+		height: 24px;
+	}
+
+	.brand {
+		padding-bottom: 22px;
+	}
+
+	.sidebar {
+		width: 158px;
+	}
+
+	.brand span {
+		font-size: 9px;
+	}
+
+	.sidebar-navigation .nav-item app-lucide-icon {
+		width: 15px;
+		height: 15px;
+	}
+
+	.brand strong {
+		white-space: nowrap;
+	}
+
+	.brand span {
+		display: none;
+	}
+
+	.brand strong {
+		font-size: 11px;
+	}
+
+	.sidebar-navigation .nav-item.active {
+		color: #245eb9;
+		background: #dce9fb;
+		font-weight: 700;
+	}
+
+	.sidebar-navigation .nav-item.is-disabled {
+		opacity: .65;
+		cursor: default;
+	}
+
+	.sidebar-navigation .nav-item {
+		min-height: 30px;
+		padding-block: 6px;
+	}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+	.sidebar {
+		width: 142px;
+		padding-inline: 8px;
+	}
+
+	.sidebar-navigation {
+		display: grid;
+		width: 100%;
+		justify-items: stretch;
+		gap: 4px;
+		overflow: visible;
+	}
+
+	.sidebar-navigation > .nav-item {
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+		justify-content: flex-start;
+		padding-inline: 8px;
+		white-space: normal;
+	}
+}
+
+@media (max-width: 760px) {
+	.sidebar {
+		position: relative;
+		inset: auto;
+		display: block;
+		width: 100%;
+		min-height: 0;
+		height: auto;
+		padding: 10px 12px 8px;
+		border-right: 0;
+		border-bottom: 1px solid #dfe7f2;
+		box-sizing: border-box;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 8px;
+		padding: 0 2px 9px;
+	}
+
+	.brand-mark {
+		width: 27px;
+		height: 27px;
+		flex: 0 0 auto;
+	}
+
+	.sidebar-navigation {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+		width: 100%;
+		max-width: 100%;
+		flex-wrap: nowrap;
+		gap: 8px;
+	}
+
+	.brand strong {
+		font-size: 12px;
+	}
+
+	.brand span,
+	.sidebar-navigation::-webkit-scrollbar {
+		display: none;
+	}
+
+	.sidebar-navigation > .nav-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 32px;
+		padding: 6px 9px;
+		border: 0;
+		border-radius: 7px;
+		color: #536985;
+		background: transparent;
+		white-space: nowrap;
+		font-size: 11px;
+		text-decoration: none;
+		flex: 0 0 max-content;
+		width: max-content;
+	}
+
+	.brand > div:last-child {
+		display: block;
+		min-width: 0;
+	}
+}
+
+@media (max-width: 360px) {
+	.sidebar {
+		padding-inline: 8px;
+	}
+
+	.sidebar-navigation {
+		gap: 4px;
+	}
+
+	.sidebar-navigation app-lucide-icon {
+		width: 14px;
+		height: 14px;
+	}
+
+	.sidebar-navigation > .nav-item {
+		gap: 5px;
+		padding-inline: 6px;
+		font-size: 10px;
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1399px) {
+	.sidebar-navigation {
+		gap: 6px;
+	}
+
+	.sidebar-navigation > .nav-item {
+		position: relative;
+		left: 3px;
+		width: calc(100% + 4px);
+		height: 30px;
+		min-height: 30px;
+		max-height: 30px;
+		box-sizing: border-box;
+		padding: 6px 8px;
+		line-height: 18px;
+	}
+
+	.sidebar-navigation > .nav-item.active {
+		background: #dbe7fd;
+	}
+}
+
+@media (min-width: 1181px) and (min-height: 560px) {
+	:host(:where(app-sidebar)) > .sidebar {
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 158px;
+		height: 100%;
+		min-height: 0;
+		max-height: 100%;
+		overflow: hidden;
+	}
+}
+
+@media (max-width: 760px) {
+	.sidebar-navigation > .nav-item.active {
+		color: #245eb9;
+		background: #dce9fb;
+		font-weight: 700;
+	}
+
+	.sidebar-navigation > .nav-item.is-disabled {
+		color: #718198;
+		opacity: .7;
+	}
+}
+
+.nav-item app-lucide-icon {
+	--icon-stroke-width: 1.7;
 }

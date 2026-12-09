@@ -1,3 +1,71 @@
+// Migrated from the former global stylesheets (cascade order preserved).
+.details-view {
+	padding: 18px 21px 20px;
+}
+
+.details-compose-files {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding-left: 20px;
+	text-align: left;
+}
+
 :host {
 	display: contents;
+}
+
+.details-view > p {
+	margin: 13px 0 0;
+	color: #8a98ab;
+	font-size: 11px;
+}
+
+.details-view h3 {
+	margin: 0 0 12px;
+	color: #30435e;
+	font-size: 14px;
+}
+
+.details-view dl {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 24px;
+	margin: 0;
+}
+
+.details-view dt {
+	color: #8391a5;
+}
+
+.details-view dd {
+	margin: 0;
+	color: #405571;
+	font-weight: 600;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.details-compose-files li {
+	overflow-wrap: anywhere;
+	padding-left: 4px;
+}
+
+.details-view dl > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #edf1f6;
+	font-size: 12px;
+}
+
+.details-view .details-wide {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+	.details-view dl {
+		grid-template-columns: 1fr;
+	}
 }
