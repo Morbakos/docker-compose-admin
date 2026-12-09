@@ -1,0 +1,61 @@
+<div class="action-bar">
+	<div
+		class="action-group environment-actions"
+		role="group"
+		aria-label="Environnement">
+		<span class="action-group-label">Environnement</span>
+		<div class="action-group-buttons">
+			<button class="primary" type="button" [disabled]="busy() || project().status === 'running' || selectedServices().length === 0" (click)="projectAction.emit('start')">
+				<app-lucide-icon name="play" /> Démarrer
+			</button>
+			<button class="secondary stop" type="button" [disabled]="busy() || project().status !== 'running'" (click)="projectAction.emit('stop')">
+				<app-lucide-icon name="square" /> Arrêter
+			</button>
+			<button class="secondary" type="button" [disabled]="busy() || project().status !== 'running' || selectedServices().length === 0" (click)="projectAction.emit('restart')">
+				<app-lucide-icon name="rotate-cw" /> Redémarrer
+			</button>
+			<button class="cancel-action" type="button" [disabled]="!cancellable()" (click)="cancelAction.emit()">
+				<app-lucide-icon name="x" /> Annuler
+			</button>
+		</div>
+	</div>
+	<div
+		class="action-group image-actions"
+		role="group"
+		aria-label="Images">
+		<span class="action-group-label">Images</span>
+		<div class="action-group-buttons">
+			<button
+				class="secondary"
+				type="button"
+				[disabled]="busy() || selectedServices().length === 0"
+				(click)="projectAction.emit('build')">
+				<app-lucide-icon name="package" /> Construire
+			</button>
+			<button
+				class="secondary"
+				type="button"
+				[disabled]="busy()"
+				(click)="projectAction.emit('pull')">
+				<app-lucide-icon name="download" /> Récupérer
+			</button>
+		</div>
+	</div>
+	<div
+		class="action-group maintenance-actions"
+		role="group"
+		aria-label="Maintenance">
+		<span class="action-group-label">Maintenance</span>
+		<div class="action-group-buttons">
+			<button
+				class="secondary purge"
+				type="button"
+				[disabled]="busy() || project().status === 'running'"
+				title="Supprime conteneurs, réseau et images Compose ; conserve les volumes"
+				(click)="purgeImages()">
+				<app-lucide-icon name="trash-2" /> Purger
+			</button>
+		</div>
+	</div>
+
+</div>

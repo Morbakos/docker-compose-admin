@@ -76,6 +76,12 @@ async function capture(out) {
 
     const snapshot = (page) => page.evaluate((props) => {
       const rows = [];
+      // `display: contents` hosts take no part in layout: they are transparent so that extracting a
+      // component (which adds such a host) does not change the snapshot.
+      const logicalChildren = (element) => Array.from(element.children).flatMap((child) => {
+        if (["SCRIPT", "STYLE", "LINK", "META", "TITLE"].includes(child.tagName)) return [];
+        return getComputedStyle(child).display === "contents" ? logicalChildren(child) : [child];
+      });
       const walk = (element, path) => {
         const style = getComputedStyle(element);
         const rect = element.getBoundingClientRect();
@@ -85,9 +91,7 @@ async function capture(out) {
           [rect.x, rect.y, rect.width, rect.height].map((value) => Math.round(value * 100) / 100).join(","),
           props.map((name) => style.getPropertyValue(name)).join("|"),
         ]);
-        Array.from(element.children).forEach((child, index) => {
-          if (!["SCRIPT", "STYLE", "LINK", "META", "TITLE"].includes(child.tagName)) walk(child, path + ">" + element.tagName.toLowerCase() + "[" + index + "]");
-        });
+        logicalChildren(element).forEach((child, index) => walk(child, path + ">" + element.tagName.toLowerCase() + "[" + index + "]"));
       };
       walk(document.body, "");
       return rows;

@@ -1,0 +1,25 @@
+<div class="project-header">
+	<div class="project-title">
+		<div class="project-icon" aria-hidden="true">
+			<svg viewBox="0 0 48 48" focusable="false">
+				<path d="M24 2 45 13.5 24 25 3 13.5 24 2Z" fill="#2475ed" />
+				<path d="M3 13.5 24 25v22L3 35.5v-22Z" fill="#1764d5" />
+				<path d="M45 13.5 24 25v22l21-11.5v-22Z" fill="#0e55c3" />
+			</svg>
+		</div>
+		<div>
+			<span class="eyebrow">VOTRE ENVIRONNEMENT LOCAL</span>
+			<h1>{{ project().name }}</h1>
+			<p class="project-path"><app-lucide-icon name="monitor" /> {{ project().directory }}</p>
+		</div>
+	</div>
+	<span
+		class="status"
+		[class.running]="project().status === 'running'"
+		><i></i>{{ project().status === 'running' ? 'Environnement disponible' : project().status === 'stopped' ?
+		'Environnement arrêté' : 'État inconnu' }}</span
+	>
+	<button class="open-app" type="button" [disabled]="!applicationUrl()" (click)="openApp.emit()">
+		Ouvrir l’application <app-lucide-icon name="external-link" />
+	</button>
+</div>

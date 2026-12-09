@@ -1,0 +1,55 @@
+		<div class="details-view">
+			<h3>Configuration active</h3>
+			<dl>
+				<div>
+					<dt>Projet</dt>
+					<dd>{{ project().name }}</dd>
+				</div>
+				<div>
+					<dt>Répertoire</dt>
+					<dd>{{ project().directory }}</dd>
+				</div>
+				<div>
+					<dt>Fichiers Compose actifs</dt>
+					<dd>{{ project().composeFiles.length }}</dd>
+				</div>
+				<div>
+					<dt>Services détectés</dt>
+					<dd>{{ project().services.length }}</dd>
+				</div>
+				<div>
+					<dt>Services sélectionnés</dt>
+					<dd>{{ selectedServices().length }}</dd>
+				</div>
+				<div>
+					<dt>Services avec Watch</dt>
+					<dd>{{ watchServices().length }}</dd>
+				</div>
+				<div class="details-wide">
+					<dt>Ordre Compose</dt>
+					<dd>
+						<ol class="details-compose-files">
+							@for (file of project().composeFiles; track file) {
+							<li>{{ file }}</li>
+							}
+						</ol>
+					</dd>
+				</div>
+				<div class="details-wide">
+					<dt>Services sélectionnés</dt>
+					<dd>{{ selectedServices().join(', ') || 'Aucun' }}</dd>
+				</div>
+				<div class="details-wide">
+					<dt>Services avec Watch</dt>
+					<dd>{{ watchServices().join(', ') || 'Aucun' }}</dd>
+				</div>
+				<div>
+					<dt>État</dt>
+					<dd>
+						{{ project().status === 'running' ? 'En cours' : project().status === 'stopped' ? 'Arrêté' :
+						'Inconnu' }}
+					</dd>
+				</div>
+			</dl>
+			<p>Les fichiers du projet ne sont jamais modifiés par la sélection effectuée dans Compose Admin.</p>
+		</div>

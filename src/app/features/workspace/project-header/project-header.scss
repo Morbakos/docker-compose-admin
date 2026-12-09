@@ -1,0 +1,77 @@
+:host {
+	display: contents;
+}
+
+.project-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+.project-title {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+.project-icon {
+	display: grid;
+	width: 54px;
+	height: 54px;
+	place-items: center;
+	border-radius: 14px;
+	color: #3568bb;
+	background: #eaf1ff;
+	font-size: 27px;
+}
+.eyebrow {
+	color: #6685bd;
+	font-size: 11px;
+	font-weight: 750;
+	letter-spacing: 1px;
+}
+h1 {
+	margin: 4px 0;
+	color: #1d2b42;
+	font-size: 30px;
+	letter-spacing: -0.6px;
+}
+.project-title p {
+	margin: 0;
+	color: #8995a7;
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+.status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-radius: 20px;
+	color: #a17c44;
+	background: #fff5e8;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.status i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #d69c4d;
+}
+.status.running {
+	color: #25875e;
+	background: #eaf8f1;
+}
+.status.running i {
+	background: #35b77c;
+}
+@media (max-width: 600px) {
+	.project-header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+	h1 {
+		font-size: 25px;
+	}
+}

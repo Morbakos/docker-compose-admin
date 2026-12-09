@@ -1,0 +1,32 @@
+		<div class="resource-view">
+			<div class="resource-summary">
+				<article>
+					<span>Services actifs</span
+					><strong>{{ runningContainers().length }} <small>/ {{ containers().length }}</small></strong>
+				</article>
+				<article>
+					<span>Services avec métriques</span
+					><strong>{{ resourceSummary().measured }} <small>/ {{ resourceSummary().total }}</small></strong>
+				</article>
+			</div>
+			@if (runningContainers().length) {
+			<div class="resource-table">
+				<div class="resource-row resource-head"><span>Service</span><span>CPU</span><span>Mémoire</span></div>
+				@for (container of runningContainers(); track container.id) {
+				<div class="resource-row">
+					<strong>{{ container.service || container.name }}</strong
+					><span>{{ container.cpu ?? 'Non disponible' }}</span
+					><span>{{ container.memory ?? 'Non disponible' }}</span>
+				</div>
+				}
+			</div>
+			} @else {
+			<p class="tab-empty">
+				Aucune ressource à mesurer : aucun conteneur n’est actuellement en cours d’exécution.
+			</p>
+			}
+			<p class="resource-note">
+				Les valeurs proviennent de Docker Stats au moment de la dernière lecture. Aucun historique ni graphique
+				n’est simulé.
+			</p>
+		</div>

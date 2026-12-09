@@ -1,0 +1,61 @@
+<section
+	class="workspace-console"
+	aria-label="Console de l’environnement">
+	<nav
+		class="console-tabs"
+		aria-label="Sections de la console"
+		role="tablist">
+		<button
+			type="button"
+			role="tab"
+			[attr.aria-selected]="consoleTab() === 'logs'"
+			[class.active]="consoleTab() === 'logs'"
+			(click)="consoleTab.set('logs')">
+			<span class="tab-button-content"><app-lucide-icon name="scroll-text" /><span class="tab-label">Logs</span></span>
+		</button>
+		<button
+			type="button"
+			role="tab"
+			[attr.aria-selected]="consoleTab() === 'services'"
+			[class.active]="consoleTab() === 'services'"
+			(click)="consoleTab.set('services')">
+			<span class="tab-button-content"><app-lucide-icon name="box" /><span class="tab-label">Services</span></span>
+		</button>
+		<button
+			type="button"
+			role="tab"
+			[attr.aria-selected]="consoleTab() === 'resources'"
+			[class.active]="consoleTab() === 'resources'"
+			(click)="consoleTab.set('resources')">
+			<span class="tab-button-content"><app-lucide-icon name="download" /><span class="tab-label">Ressources</span></span>
+		</button>
+		<button
+			type="button"
+			role="tab"
+			[attr.aria-selected]="consoleTab() === 'details'"
+			[class.active]="consoleTab() === 'details'"
+			(click)="consoleTab.set('details')">
+			<span class="tab-button-content"><app-lucide-icon name="info" /><span class="tab-label">Détails</span></span>
+		</button>
+	</nav>
+	<div class="console-tab-content">
+			@if (consoleTab() === 'logs') {
+			<app-logs-panel
+				[rootDirectory]="project().rootDirectory"
+				[projectDirectory]="project().directory" />
+			} @else if (consoleTab() === 'services') {
+			<app-container-list
+				[containers]="containers()"
+				[loading]="loading()"
+				[busy]="busy()"
+				(action)="serviceAction.emit($event)" />
+			} @else if (consoleTab() === 'resources') {
+			<app-resources-tab [containers]="containers()" />
+			} @else {
+			<app-details-tab
+				[project]="project()"
+				[selectedServices]="selectedServices()"
+				[watchServices]="watchServices()" />
+			}
+		</div>
+	</section>

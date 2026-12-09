@@ -1,0 +1,62 @@
+	<aside class="compose-panel">
+		<h2>Fichiers Compose</h2>
+		<p class="compose-help">
+			L’ordre de ces fichiers définit la configuration finale, sans modifier les fichiers du projet.
+		</p>
+		<div class="compose-file-list">
+			@for (file of visibleComposeFiles(); track file) {
+			<div
+				class="compose-file-choice"
+				[class.active]="project().composeFiles.includes(file)">
+				<label>
+					@if (project().composeFiles.includes(file)) {
+					<span class="compose-order">{{ project().composeFiles.indexOf(file) + 1 }}</span>
+					} @else {
+					<span class="compose-order inactive">—</span>
+					}
+					<input
+						type="checkbox"
+						[checked]="project().composeFiles.includes(file)"
+						[disabled]="project().composeFiles.length === 1 && project().composeFiles.includes(file)"
+						(change)="toggleComposeFile(file, $any($event.target).checked)" />
+					<span
+						class="compose-file-name"
+						[title]="file"
+						>{{ composeFileName(file) }}</span
+					>
+					@if (isPrimaryComposeFile(file)) { <span class="primary-file-badge">Principal</span> }
+				</label>
+				@if (project().composeFiles.includes(file)) {
+				<div class="file-order-actions">
+					<span class="compose-drag-handle" aria-hidden="true"><app-lucide-icon name="grip-vertical" /></span>
+					<button
+						type="button"
+						title="Monter"
+						aria-label="Monter le fichier"
+						[disabled]="project().composeFiles.indexOf(file) === 0"
+						(click)="moveComposeFile(file, -1)">
+						<app-lucide-icon name="chevron-up" />
+					</button>
+					<button
+						type="button"
+						title="Descendre"
+						aria-label="Descendre le fichier"
+						[disabled]="project().composeFiles.indexOf(file) === project().composeFiles.length - 1"
+						(click)="moveComposeFile(file, 1)">
+						<app-lucide-icon name="chevron-down" />
+					</button>
+				</div>
+				}
+			</div>
+			}
+		</div>
+		<button
+			class="manage-compose-selection"
+			type="button"
+			[attr.aria-expanded]="showAllComposeFiles()"
+			(click)="toggleComposeFileVisibility()">
+			<app-lucide-icon name="settings" />
+			{{ showAllComposeFiles() ? 'Gérer la sélection' : 'Afficher tous les fichiers' }}
+			<span>{{ project().composeFiles.length }} actifs</span>
+		</button>
+	</aside>

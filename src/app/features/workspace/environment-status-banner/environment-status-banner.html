@@ -1,0 +1,7 @@
+<div class="environment-status-banner" [class.is-running]="status() === 'running'">
+	<span class="status-banner-icon"><app-lucide-icon name="check" /></span>
+	<div>
+		<strong>{{ status() === 'running' ? 'Environnement démarré' : status() === 'stopped' ? 'Environnement arrêté' : 'État de l’environnement inconnu' }}</strong>
+		<p>{{ status() === 'running' ? 'Votre environnement est prêt. Vous pouvez ouvrir l’application.' : status() === 'stopped' ? 'L’environnement est actuellement arrêté.' : 'Compose Admin ne peut pas confirmer l’état actuel.' }}</p>
+	</div>
+</div>
