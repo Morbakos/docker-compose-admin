@@ -19,7 +19,7 @@ export class AppComponent {
 	protected readonly catalog = inject(ProjectCatalogFacade);
 	protected readonly environment = inject(ProjectEnvironmentService);
 	protected readonly updates = inject(ApplicationUpdateService);
-	private readonly engineMonitor = inject(DockerEngineMonitorService);
+	protected readonly engineMonitor = inject(DockerEngineMonitorService);
 
 	readonly projects = this.catalog.projects;
 	readonly scanning = this.catalog.scanning;

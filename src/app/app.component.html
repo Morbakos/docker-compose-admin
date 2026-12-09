@@ -123,7 +123,10 @@
 	<main class="main-shell new-main">
 		@let dockerStatus = dockerEngine().connected;
 		@if (!dockerStatus) {
-			<app-docker-disconnected />
+			<app-docker-disconnected
+				[error]="dockerEngine().error ?? null"
+				[checking]="dockerEngine().checking ?? false"
+				(retry)="engineMonitor.refresh()" />
 		} @else {
 			<header class="topbar">
 				<div class="breadcrumb">
