@@ -44,3 +44,15 @@ Les données sont fictives. Les commandes Tauri sont simulées : aucune commande
 5. Exécuter les tests, le lint et le build habituels.
 
 Ce scénario valide le rendu web Angular, pas le rendu natif exact de la fenêtre Tauri (chrome de fenêtre, menus natifs, comportement OS).
+
+## Snapshot des styles calculés (refactor CSS/SCSS)
+
+Pour prouver qu'un changement de styles ne modifie pas le rendu, `scripts/style-snapshot.mjs` capture, pour chaque élément de l'interface, sa boîte (x, y, largeur, hauteur) et ~110 propriétés CSS calculées. Les scénarios combinent des états simulés (projet arrêté/démarré, mise à jour disponible, aucun projet, projet inaccessible, Docker indisponible, notice), ~24 tailles de fenêtre, les onglets de la console et les états `:hover` / `:focus` / `:active` / `disabled` forcés via le protocole Chrome. Tauri est simulé par `scripts/tauri-mock.mjs` (options : `status`, `noProjects`, `accessible`, `docker`, `update`, `pickDirectory`).
+
+```sh
+bun run visual:snapshot --out ~/.cache/compose-admin/snap-baseline.json   # référence (avant le changement)
+bun run visual:snapshot --out /tmp/snap-after.json                       # après le changement
+bun run visual:snapshot --compare ~/.cache/compose-admin/snap-baseline.json /tmp/snap-after.json
+```
+
+La comparaison affiche les éléments et propriétés qui diffèrent, et sort en erreur s'il y en a. Deux captures du même commit doivent être identiques ; régénérer la référence uniquement pour un changement de rendu voulu. Durée : ~2 à 3 minutes.

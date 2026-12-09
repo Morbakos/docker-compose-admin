@@ -16,6 +16,7 @@ Gestionnaire de paquets : **bun** (`bun.lock` est la référence, ne pas utilise
 | Tests front | `bun test tests` (tests purs, bun) puis `bunx ng test --watch=false` (Vitest/Angular) ; `bun run test` fait les deux |
 | Tests Rust | `cargo test --manifest-path src-tauri/Cargo.toml --lib` |
 | Test visuel | `bun run visual:test` (voir `docs/visual-preview.md`) |
+| Snapshot des styles | `bun run visual:snapshot --out f.json` puis `--compare a.json b.json` : prouve qu'un refactor CSS ne change aucun rendu (voir `docs/visual-preview.md`) |
 
 Avant de conclure un changement : `bun run lint`, `bun run test`, `bun run build` et, si le Rust a changé, `cargo test`. La CI (`.github/workflows/ci.yml`) exécute exactement ces étapes.
 

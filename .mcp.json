@@ -1,0 +1,11 @@
+{
+	"mcpServers": {
+		"mcp-penpot": {
+			"url": "https://rust.team-gie.com/penpot/mcp/stream?userToken=${PENPOT_TOKEN}",
+			"type": "http",
+			"env": {
+				"PENPOT_TOKEN": "${PENPOT_TOKEN}"
+			}
+		}
+	}
+}
